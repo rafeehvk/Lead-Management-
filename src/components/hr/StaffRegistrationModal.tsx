@@ -59,18 +59,9 @@ import { ProfilePhotoUploader } from '../ProfilePhotoUploader';
 import { generateHrPdfFromElement, printHrDocument } from '../../utils/hrPdfGenerator';
 import { hrStorage } from '../../services/hrStorageService';
 import { storage } from '../../services/storageService';
-import { ONBOARDING_ASSIGNABLE_MODULES } from '../../utils/menuPermissions';
+import { ONBOARDING_ASSIGNABLE_MODULES, normalizeAssignedModulesForUser } from '../../utils/menuPermissions';
 
-export interface StaffRegistrationModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSave: (staffData: Partial<StaffMember>) => void;
-  existingStaffCount: number;
-  staffToEdit?: StaffMember | null;
-  prefillStaffData?: Partial<StaffMember> | null;
-}
-
-type TabKey =
+export type StaffTabKey =
   | 'personal'
   | 'address'
   | 'employment'
@@ -81,6 +72,18 @@ type TabKey =
   | 'documents'
   | 'systemAccess'
   | 'verification';
+
+export type TabKey = StaffTabKey;
+
+export interface StaffRegistrationModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSave: (staffData: Partial<StaffMember>) => void;
+  existingStaffCount: number;
+  staffToEdit?: StaffMember | null;
+  prefillStaffData?: Partial<StaffMember> | null;
+  initialTab?: StaffTabKey;
+}
 
 interface TabConfig {
   key: TabKey;
@@ -109,10 +112,11 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
   existingStaffCount,
   staffToEdit,
   prefillStaffData,
+  initialTab = 'personal',
 }) => {
   const isEditMode = Boolean(staffToEdit);
   const isPrefillMode = Boolean(!staffToEdit && prefillStaffData);
-  const [activeTab, setActiveTab] = useState<TabKey>('personal');
+  const [activeTab, setActiveTab] = useState<TabKey>(initialTab || 'personal');
 
   // Department Master table integration & continuous ID generation: CB/{DeptCode}/{ContinuesNumber}
   const [departmentsList] = useState<DepartmentMaster[]>(() => {
@@ -248,7 +252,6 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
   const [accessLevel, setAccessLevel] = useState<'Read-Only' | 'Standard' | 'Manager' | 'Administrator' | 'Super Admin'>('Standard');
   const [assignedModules, setAssignedModules] = useState<string[]>([
     'Dashboard',
-    'HR & Staff Directory',
     'Attendance & Leave',
   ]);
   const [systemBranchAccess, setSystemBranchAccess] = useState('Kochi Corporate HQ');
@@ -272,7 +275,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
     setBranchesList(safeBranches);
     const defaultBranchName = safeBranches[0]?.branchName || 'Kochi Corporate HQ';
 
-    setActiveTab('personal');
+    setActiveTab(initialTab || 'personal');
     const sourceData = staffToEdit || prefillStaffData;
 
     if (sourceData) {
@@ -470,31 +473,38 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
       // System Access
       if (sourceData.systemAccess) {
         setEnableLogin(sourceData.systemAccess.enableLogin ?? true);
-        setSystemUserType(sourceData.systemAccess.userType || linkedUser?.userType || 'Staff');
+        setSystemUserType(sourceData.systemAccess.userType || linkedUser?.userType || sourceData.employeeCategory || 'Staff');
         setSystemUsername(existingUsername);
         setSystemPassword(existingPassword);
         setSystemRole(sourceData.systemAccess.role || linkedUser?.role || 'Staff');
         setAccessLevel(sourceData.systemAccess.accessLevel || linkedUser?.accessLevel || 'Standard');
-        if (sourceData.systemAccess.assignedModules) {
-          setAssignedModules(sourceData.systemAccess.assignedModules);
-        } else if (linkedUser?.assignedModules) {
-          setAssignedModules(linkedUser.assignedModules);
-        }
+        const rawMods =
+          (sourceData.systemAccess.assignedModules && sourceData.systemAccess.assignedModules.length > 0)
+            ? sourceData.systemAccess.assignedModules
+            : (linkedUser?.assignedModules && linkedUser.assignedModules.length > 0)
+            ? linkedUser.assignedModules
+            : ['Dashboard', 'Attendance & Leave'];
+        const resolvedRole = sourceData.systemAccess.role || linkedUser?.role || 'Staff';
+        const resolvedLevel = sourceData.systemAccess.accessLevel || linkedUser?.accessLevel || 'Standard';
+        setAssignedModules(normalizeAssignedModulesForUser(resolvedRole, resolvedLevel, rawMods) || ['Dashboard', 'Attendance & Leave']);
         setSystemBranchAccess(sourceData.systemAccess.branchAccess || sourceData.branchLocation || defaultBranchName);
         setAccountStatus(sourceData.systemAccess.accountStatus || (linkedUser?.status === 'Active' ? 'Active' : 'Suspended'));
       } else {
-        setSystemBranchAccess(sourceData.branchLocation || defaultBranchName);
+        setEnableLogin(linkedUser ? linkedUser.status !== 'Inactive' : true);
+        setSystemUserType(linkedUser?.userType || sourceData.employeeCategory || 'Staff');
         setSystemUsername(existingUsername);
         setSystemPassword(existingPassword);
-        if (linkedUser) {
-          setEnableLogin(linkedUser.status !== 'Inactive');
-          setSystemUserType(linkedUser.userType || 'Staff');
-          setSystemRole(linkedUser.role || 'Staff');
-          setAccessLevel(linkedUser.accessLevel || 'Standard');
-          if (linkedUser.assignedModules) {
-            setAssignedModules(linkedUser.assignedModules);
-          }
-        }
+        const resolvedRole = linkedUser?.role || 'Staff';
+        const resolvedLevel = linkedUser?.accessLevel || 'Standard';
+        setSystemRole(resolvedRole);
+        setAccessLevel(resolvedLevel);
+        const rawMods =
+          (linkedUser?.assignedModules && linkedUser.assignedModules.length > 0)
+            ? linkedUser.assignedModules
+            : ['Dashboard', 'Attendance & Leave'];
+        setAssignedModules(normalizeAssignedModulesForUser(resolvedRole, resolvedLevel, rawMods) || ['Dashboard', 'Attendance & Leave']);
+        setSystemBranchAccess(sourceData.branchLocation || defaultBranchName);
+        setAccountStatus(linkedUser?.status === 'Inactive' ? 'Suspended' : 'Active');
       }
 
       // Verification - Do NOT fill with dummy/demo names or remarks
@@ -597,7 +607,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
       setSystemPassword('');
       setSystemRole('Staff');
       setAccessLevel('Standard');
-      setAssignedModules(['Dashboard', 'HR & Staff Directory', 'Attendance & Leave']);
+      setAssignedModules(['Dashboard', 'Attendance & Leave']);
       setAccountStatus('Active');
       setRegistrationRemarks('');
       setRegisteredBy('');
@@ -3477,7 +3487,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                     </button>
                     <button
                       type="button"
-                      onClick={() => setAssignedModules(['Dashboard'])}
+                      onClick={() => setAssignedModules(['Dashboard', 'Attendance & Leave'])}
                       className="text-[11px] font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 cursor-pointer"
                     >
                       Reset Default

@@ -224,47 +224,22 @@ export const PrintableProposalDocument: React.FC<PrintableProposalDocumentProps>
       .replace(/\{\{SPECIAL_PRICE\}\}/g, String(agreement.specialPrice ?? 65));
   };
 
-  // Multi-tier alternative packages for commercial table
+  // Commercial plans configured for this proposal (no unadded extra plans)
   const pricingItemsToDisplay = (() => {
-    if (proposal.pricingItems && proposal.pricingItems.length > 1) {
+    if (proposal.pricingItems && proposal.pricingItems.length > 0) {
       return proposal.pricingItems;
     }
-    if (proposal.pricingItems && proposal.pricingItems.length === 1) {
-      const primary = proposal.pricingItems[0];
-      if (primary.pricingType === 'School Premium with ID') {
-        return [
-          primary,
-          {
-            id: 'plan-secondary-1',
-            pricingType: 'School Premium',
-            description: 'Complete School ERP + Student & Staff Mobile Apps + Attendance + Fees + Academic Reports',
-            pricePerStudent: 100,
-            studentCount: proposal.studentCount || 920,
-            totalAmount: 100 * (proposal.studentCount || 920),
-            isPrimary: false,
-          },
-        ];
-      }
-      return proposal.pricingItems;
-    }
+    const fallbackStudents = proposal.studentCount || 0;
+    const fallbackRate = proposal.pricePerStudent ?? 150;
     return [
       {
         id: 'plan-default-1',
         pricingType: proposal.pricingType || 'School Premium with ID',
-        description: 'School ERP + Smart RFID/NFC Student Cards & Instant Gate Synchronization',
-        pricePerStudent: proposal.pricePerStudent || 150,
-        studentCount: proposal.studentCount || 920,
-        totalAmount: proposal.totalAmount || (proposal.pricePerStudent || 150) * (proposal.studentCount || 920),
+        description: '',
+        pricePerStudent: fallbackRate,
+        studentCount: fallbackStudents,
+        totalAmount: proposal.totalAmount ?? fallbackRate * fallbackStudents,
         isPrimary: true,
-      },
-      {
-        id: 'plan-default-2',
-        pricingType: 'School Premium',
-        description: 'Complete School ERP + Student & Staff Mobile Apps + Attendance + Fees + Academic Reports',
-        pricePerStudent: 100,
-        studentCount: proposal.studentCount || 920,
-        totalAmount: 100 * (proposal.studentCount || 920),
-        isPrimary: false,
       },
     ];
   })();
@@ -935,89 +910,53 @@ export const PrintableProposalDocument: React.FC<PrintableProposalDocumentProps>
               </p>
             </div>
 
-            <div className="space-y-3.5">
-              {/* Configured Multi-Tier Options Table */}
-              {pricingItemsToDisplay && pricingItemsToDisplay.length > 1 && (
-                <div className="border border-gray-200 rounded-xl overflow-hidden shadow-2xs bg-white text-xs">
-                  <div className="bg-slate-50 border-b border-gray-200 px-3.5 py-2 font-bold text-slate-700 uppercase tracking-wider text-[10px]">
-                    Alternative Commercial Plans & Packages
-                  </div>
-                  <div className="divide-y divide-gray-100">
-                    {pricingItemsToDisplay.map((item, idx) => (
-                      <div key={item.id || idx} className="p-3 flex items-center justify-between gap-3">
-                        <div>
-                          <div className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+            {/* Commercial Pricing Table Only */}
+            <div className="border border-slate-300 rounded-lg overflow-hidden bg-white">
+              <table className="w-full text-xs border-collapse">
+                <thead>
+                  <tr className="bg-[#168A45] text-white font-bold">
+                    <th className="py-2.5 px-4 text-left tracking-wide">Commercial Plan &amp; Scope</th>
+                    <th className="py-2.5 px-3 text-right w-24 tracking-wide">Students</th>
+                    <th className="py-2.5 px-4 text-right w-36 tracking-wide">Rate / Student</th>
+                    <th className="py-2.5 px-4 text-right w-36 tracking-wide">Annual Total</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-800">
+                  {pricingItemsToDisplay.map((item, idx) => {
+                    const effectiveStudents = item.studentCount || proposal.studentCount || 0;
+                    const rowTotal = item.totalAmount || item.pricePerStudent * effectiveStudents;
+                    return (
+                      <tr
+                        key={item.id || idx}
+                        className={item.isPrimary ? 'bg-[#EAF7EF]/60' : 'bg-white'}
+                      >
+                        <td className="py-3 px-4 align-top">
+                          <div className="font-bold text-slate-900 text-xs">
                             <span>{item.pricingType}</span>
                             {item.isPrimary && (
-                              <span className="text-[9px] bg-emerald-100 text-[#0B5D2A] font-bold px-1.5 py-0.2 rounded">
-                                Selected
-                              </span>
+                              <span className="text-[#0B5D2A] font-semibold"> · Selected</span>
                             )}
                           </div>
                           {item.description && (
-                            <div className="text-[10.5px] text-slate-500 mt-0.5">{item.description}</div>
+                            <div className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                              {item.description}
+                            </div>
                           )}
-                        </div>
-                        <div className="text-right shrink-0">
-                          <div className="font-extrabold text-[#0B5D2A] text-xs">
-                            ₹{item.pricePerStudent} / student
-                          </div>
-                          <div className="text-[10px] text-slate-400">
-                            {formatINR(item.totalAmount || item.pricePerStudent * (proposal.studentCount || 500))} / yr
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Standard Pricing Breakdown */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-[#F7FAF8] p-3.5 rounded-xl border border-gray-200 text-xs">
-                  <h4 className="font-bold text-slate-900 text-xs">Standard School Payment</h4>
-                  <p className="text-[#168A45] font-bold mt-0.5 text-xs">
-                    {content.pricingNotes.schoolPaymentNote}
-                  </p>
-                  <p className="text-slate-500 text-[10.5px] mt-1.5 leading-relaxed">
-                    Institutional billing option where the school manages licensing directly for all enrolled students.
-                  </p>
-                </div>
-
-                <div className="bg-[#F7FAF8] p-3.5 rounded-xl border border-gray-200 text-xs">
-                  <h4 className="font-bold text-slate-900 text-xs">Standard Parent Payment</h4>
-                  <p className="text-[#168A45] font-bold mt-0.5 text-xs">
-                    {content.pricingNotes.parentPaymentNote}
-                  </p>
-                  <p className="text-slate-500 text-[10.5px] mt-1.5 leading-relaxed">
-                    Direct parent subscription model with secure integrated payment gateway.
-                  </p>
-                </div>
-              </div>
-
-              {content.pricingNotes.trialOfferNote && (
-                <div className="bg-[#F7FAF8] p-3 rounded-xl border border-gray-200 text-xs">
-                  <h4 className="font-bold text-slate-900 text-xs">Introductory Trial Offer</h4>
-                  <p className="text-[#168A45] font-bold mt-0.5 text-xs">
-                    {content.pricingNotes.trialOfferNote}
-                  </p>
-                </div>
-              )}
-
-              {proposal.notes && (
-                <div className="bg-amber-50/70 p-3 rounded-xl border border-amber-200 text-xs text-amber-900">
-                  <strong className="font-bold">Special Custom Terms: </strong>
-                  <span>{proposal.notes}</span>
-                </div>
-              )}
-
-              <div className="p-3 bg-emerald-50/70 border border-emerald-200/80 rounded-xl text-xs text-emerald-900 flex items-start gap-2 mt-1">
-                <span className="w-2 h-2 rounded-full bg-[#168A45] shrink-0 mt-0.5" />
-                <div className="text-[11px] leading-relaxed text-emerald-800">
-                  <strong className="font-bold text-emerald-950">Proposal Authorization: </strong>
-                  The finalized commercial student rate and official investment schedule for <strong>{proposal.instituteName}</strong> are formalized in the dedicated <strong>Proposal Acceptance & Signatories</strong> document (Section 9).
-                </div>
-              </div>
+                        </td>
+                        <td className="py-3 px-3 text-right align-top font-mono tabular-nums text-slate-700 font-semibold whitespace-nowrap">
+                          {effectiveStudents.toLocaleString('en-IN')}
+                        </td>
+                        <td className="py-3 px-4 text-right align-top font-mono tabular-nums font-bold text-[#0B5D2A] whitespace-nowrap">
+                          ₹{item.pricePerStudent} / yr
+                        </td>
+                        <td className="py-3 px-4 text-right align-top font-mono tabular-nums font-extrabold text-slate-900 whitespace-nowrap">
+                          {formatINR(rowTotal)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
 

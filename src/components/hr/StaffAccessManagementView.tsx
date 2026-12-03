@@ -44,6 +44,7 @@ import { storage } from '../../services/storageService';
 import {
   ONBOARDING_ASSIGNABLE_MODULES,
   resolveAssignedModulesToNavTabs,
+  normalizeAssignedModulesForUser,
   SIDE_MENU_DEFINITIONS,
   UserSideMenuPermission,
   getUserMenuPermissions,
@@ -196,6 +197,49 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
   const [assignedModules, setAssignedModules] = useState<string[]>(['Dashboard']);
   const [sideMenuPerms, setSideMenuPerms] = useState<Record<string, UserSideMenuPermission>>({});
 
+  const [copiedPass, setCopiedPass] = useState(false);
+
+  const handleGeneratePassword = () => {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789@#$';
+    let res = '';
+    for (let i = 0; i < 9; i++) {
+      res += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    setPassword(res + '1!');
+  };
+
+  const handleAutoSuggestUsername = () => {
+    if (!selectedStaff) return;
+    const nameBased = selectedStaff.fullName
+      ? selectedStaff.fullName.trim().toLowerCase().replace(/[^a-z0-9]/g, '.').replace(/\.+/g, '.')
+      : selectedStaff.email
+      ? selectedStaff.email.split('@')[0].toLowerCase()
+      : 'staff.user';
+    setUsername(nameBased);
+  };
+
+  const handleCopyCurrentCredentials = () => {
+    if (!selectedStaff) return;
+    const credText = `MYSAR ERP Portal Access:\nUser ID / Username: ${username || selectedStaff.id.toLowerCase()}\nPassword: ${password}\nUser Type: ${userType}\nRole: ${systemRole}\nAccess Level: ${accessLevel}\nEmployee ID: ${selectedStaff.id}\nBranch: ${branchAccess}`;
+    navigator.clipboard?.writeText(credText);
+    setCopiedPass(true);
+    setTimeout(() => setCopiedPass(false), 2000);
+  };
+
+  const handleUserTypeChange = (newType: string) => {
+    setUserType(newType);
+    if (newType === 'Manager') {
+      setSystemRole('Manager');
+      setAccessLevel('Manager');
+    } else if (newType === 'Executive') {
+      setSystemRole('Executive');
+      setAccessLevel('Standard');
+    } else {
+      setSystemRole('Staff');
+      setAccessLevel('Standard');
+    }
+  };
+
   useEffect(() => {
     if (!selectedStaff) return;
     const sa = selectedStaff.systemAccess;
@@ -234,10 +278,15 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
     setAccountStatus(
       selectedStaff.employmentStatus === 'Active' ? sa?.accountStatus || 'Active' : 'Suspended'
     );
-    const resolvedMods =
+    const rawMods =
       sa?.assignedModules && sa.assignedModules.length > 0
         ? sa.assignedModules
-        : ['Dashboard', 'HR & Staff Directory', 'Attendance & Leave'];
+        : ['Dashboard', 'Attendance & Leave'];
+    const resolvedMods =
+      normalizeAssignedModulesForUser(sa?.role || 'Staff', resolvedLevel, rawMods) || [
+        'Dashboard',
+        'Attendance & Leave',
+      ];
     setAssignedModules(resolvedMods);
 
     // Find or build linked user to load granular side menu permissions
@@ -497,10 +546,15 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
         entry.elevatedAdminCount += 1;
       }
 
-      const mods =
+      const rawMods =
         s.systemAccess?.assignedModules && s.systemAccess.assignedModules.length > 0
           ? s.systemAccess.assignedModules
-          : ['Dashboard', 'HR & Staff Directory', 'Attendance & Leave'];
+          : ['Dashboard', 'Attendance & Leave'];
+      const mods =
+        normalizeAssignedModulesForUser(s.systemAccess?.role || 'Staff', level, rawMods) || [
+          'Dashboard',
+          'Attendance & Leave',
+        ];
 
       mods.forEach((m) => {
         entry.totalAuthorizations += 1;
@@ -915,7 +969,12 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
             {filteredStaff.map((s) => {
               const isSelected = selectedStaff?.id === s.id;
               const isLoginActive = s.employmentStatus === 'Active' && s.systemAccess?.enableLogin !== false;
-              const mods = s.systemAccess?.assignedModules || ['Dashboard', 'HR & Staff Directory', 'Attendance & Leave'];
+              const mods =
+                normalizeAssignedModulesForUser(
+                  s.systemAccess?.role || 'Staff',
+                  s.systemAccess?.accessLevel || 'Standard',
+                  s.systemAccess?.assignedModules
+                ) || ['Dashboard', 'Attendance & Leave'];
               const uId =
                 s.systemAccess?.username ||
                 (s.email ? s.email.split('@')[0].toLowerCase() : s.fullName.toLowerCase().replace(/\s+/g, '.'));
@@ -1129,119 +1188,197 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                 </label>
               </div>
 
-              {/* Credentials & Branch Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
-                <div>
-                  <label className="font-semibold text-slate-700">User ID / Login ID *</label>
-                  <input
-                    type="text"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-mono font-bold"
-                  />
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label className="font-semibold text-slate-700">Login Password *</label>
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="text-[10px] text-emerald-700 font-semibold flex items-center space-x-1 cursor-pointer"
-                    >
-                      {showPassword ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
-                      <span>{showPassword ? 'Hide' : 'Show'}</span>
-                    </button>
+              {enableLogin && (
+                <div className="space-y-4">
+                  {/* User Account Link Notice */}
+                  <div className="p-3.5 bg-emerald-50/80 rounded-xl border border-emerald-200 flex items-start space-x-3">
+                    <Key className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                    <div className="text-xs">
+                      <div className="font-bold text-emerald-950">
+                        Integrated Master User Creation &amp; Staff Onboarding
+                      </div>
+                      <p className="text-emerald-800/90 mt-0.5 leading-relaxed">
+                        Updating this staff member&apos;s access will automatically synchronize their ERP User Account with the specified <b>User Type</b>, <b>User ID</b>, <b>Password</b>, and <b>Assigned Modules</b>.
+                        If this staff member is marked inactive, their access is restricted automatically.
+                      </p>
+                    </div>
                   </div>
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-mono"
-                  />
-                </div>
 
-                <div>
-                  <label className="font-semibold text-slate-700">User Type Profile</label>
-                  <select
-                    value={userType}
-                    onChange={(e) => setUserType(e.target.value)}
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-semibold"
-                  >
-                    <option value="Manager">Manager</option>
-                    <option value="Executive">Executive</option>
-                    <option value="Staff">Staff</option>
-                  </select>
-                </div>
+                  {/* Credentials & Branch Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                    {/* User Type */}
+                    <div>
+                      <label className="font-semibold text-slate-700">User Type (Access Profile) *</label>
+                      <select
+                        value={userType}
+                        onChange={(e) => handleUserTypeChange(e.target.value)}
+                        className="w-full mt-1 border border-emerald-300 bg-white rounded-xl px-3 py-2 text-slate-900 font-semibold focus:ring-2 focus:ring-emerald-500"
+                      >
+                        <option value="Manager">Manager</option>
+                        <option value="Executive">Executive</option>
+                        <option value="Staff">Staff</option>
+                      </select>
+                      <p className="text-[10px] text-slate-500 mt-1">Defines dashboard views &amp; permissions</p>
+                    </div>
 
-                <div>
-                  <label className="font-semibold text-slate-700">Access Level Tier</label>
-                  <select
-                    value={accessLevel}
-                    onChange={(e) => setAccessLevel(e.target.value as any)}
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-semibold text-emerald-800"
-                  >
-                    <option value="Standard">Standard User (Assigned Modules Only)</option>
-                    <option value="Read-Only">Read-Only Observer</option>
-                    <option value="Manager">Department Manager</option>
-                    <option value="Administrator">Administrator</option>
-                    <option value="Super Admin">Super Admin (All Modules)</option>
-                  </select>
-                </div>
+                    {/* User Name / Login ID */}
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <label className="font-semibold text-slate-700">User Name / Login ID *</label>
+                        <button
+                          type="button"
+                          onClick={handleAutoSuggestUsername}
+                          className="text-[10px] text-emerald-700 hover:underline font-semibold cursor-pointer"
+                        >
+                          Auto-Suggest
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        placeholder="e.g. rafeeh.vk or meera.g"
+                        className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-mono font-semibold"
+                      />
+                      <p className="text-[10px] text-slate-500 mt-1">Login identifier for ERP Portal</p>
+                    </div>
 
-                <div>
-                  <label className="font-semibold text-slate-700">Assigned Branch / Location *</label>
-                  <select
-                    value={branchAccess}
-                    onChange={(e) => setBranchAccess(e.target.value)}
-                    className="w-full mt-1 border border-emerald-300 bg-emerald-50/30 rounded-xl px-3 py-2 text-slate-900 font-semibold"
-                  >
-                    {branches.map((b) => (
-                      <option key={b.id} value={b.branchName}>
-                        [{b.branchCode}] {b.branchName}
-                      </option>
-                    ))}
-                    {!branches.some((b) => b.branchName === branchAccess) && branchAccess && (
-                      <option value={branchAccess}>{branchAccess}</option>
-                    )}
-                  </select>
-                </div>
+                    {/* Password */}
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <label className="font-semibold text-slate-700">Password *</label>
+                        <button
+                          type="button"
+                          onClick={handleGeneratePassword}
+                          className="text-[10px] text-emerald-700 hover:underline font-semibold flex items-center space-x-1 cursor-pointer"
+                        >
+                          <RefreshCw className="w-2.5 h-2.5" />
+                          <span>Generate</span>
+                        </button>
+                      </div>
+                      <div className="relative mt-1">
+                        <input
+                          type={showPassword ? 'text' : 'password'}
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          placeholder="Enter password or click Generate"
+                          className="w-full border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-mono pr-16"
+                        />
+                        <div className="absolute right-1.5 top-1.5 flex items-center space-x-0.5">
+                          <button
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer"
+                            title={showPassword ? 'Hide password' : 'Show password'}
+                          >
+                            {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleCopyCurrentCredentials}
+                            className="p-1.5 text-slate-400 hover:text-emerald-700 rounded-lg cursor-pointer"
+                            title="Copy credentials"
+                          >
+                            {copiedPass ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                          </button>
+                        </div>
+                      </div>
+                      <p className="text-[10px] text-slate-500 mt-1">
+                        {copiedPass ? (
+                          <span className="text-emerald-700 font-semibold">Credentials copied!</span>
+                        ) : (
+                          'Enter password or click "Generate" to create one'
+                        )}
+                      </p>
+                    </div>
 
-                <div>
-                  <label className="font-semibold text-slate-700">Account Status</label>
-                  <select
-                    value={accountStatus}
-                    onChange={(e) => setAccountStatus(e.target.value as any)}
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-semibold"
-                  >
-                    <option value="Active">Active (Granted Access)</option>
-                    <option value="Pending">Pending First Login</option>
-                    <option value="Suspended">Suspended / Restricted</option>
-                  </select>
-                </div>
-              </div>
+                    {/* System Role Designation */}
+                    <div>
+                      <label className="font-semibold text-slate-700">System Role Designation</label>
+                      <select
+                        value={systemRole}
+                        onChange={(e) => setSystemRole(e.target.value)}
+                        className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white"
+                      >
+                        <option value="Manager">Manager</option>
+                        <option value="Executive">Executive</option>
+                        <option value="Staff">Staff</option>
+                      </select>
+                    </div>
 
-              {/* Feature: Dedicated Attendance Marking & Leave Request Access */}
-              <div className="bg-emerald-50/70 border border-emerald-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-                <div className="flex items-start space-x-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#168A45] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <Clock className="w-5 h-5" />
+                    {/* Access Level Tier */}
+                    <div>
+                      <label className="font-semibold text-slate-700">Access Level Tier</label>
+                      <select
+                        value={accessLevel}
+                        onChange={(e) => setAccessLevel(e.target.value as any)}
+                        className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-semibold text-emerald-800"
+                      >
+                        <option value="Standard">Standard User (Self Service)</option>
+                        <option value="Read-Only">Read-Only Observer</option>
+                        <option value="Manager">Department Manager</option>
+                        <option value="Administrator">Administrator</option>
+                        <option value="Super Admin">Super Admin</option>
+                      </select>
+                    </div>
+
+                    {/* Account Status */}
+                    <div>
+                      <label className="font-semibold text-slate-700">Account Access Status</label>
+                      <select
+                        value={accountStatus}
+                        onChange={(e) => setAccountStatus(e.target.value as any)}
+                        className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-semibold"
+                      >
+                        <option value="Active">Active (Granted Access)</option>
+                        <option value="Pending">Pending First Login</option>
+                        <option value="Suspended">Suspended / Restricted</option>
+                      </select>
+                    </div>
+
+                    {/* Assigned Branch / Location */}
+                    <div className="sm:col-span-2 md:col-span-3">
+                      <label className="font-semibold text-slate-700">Assigned Branch / Location *</label>
+                      <select
+                        value={branchAccess}
+                        onChange={(e) => setBranchAccess(e.target.value)}
+                        className="w-full mt-1 border border-emerald-300 bg-emerald-50/30 rounded-xl px-3 py-2 text-slate-900 font-semibold"
+                      >
+                        {branches.map((b) => (
+                          <option key={b.id} value={b.branchName}>
+                            [{b.branchCode}] {b.branchName}
+                          </option>
+                        ))}
+                        {!branches.some((b) => b.branchName === branchAccess) && branchAccess && (
+                          <option value={branchAccess}>{branchAccess}</option>
+                        )}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Dedicated Attendance Marking & Leave Request Access */}
+              <div className="bg-emerald-50/70 border border-emerald-300 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                <div className="flex items-start space-x-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#168A45] text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+                    <Clock className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="text-xs font-bold text-emerald-950 flex items-center gap-2">
-                      <span>Attendance Marking & Leave Request Access</span>
+                      <span>Attendance Marking &amp; Leave Request Access</span>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
                           assignedModules.includes('Attendance & Leave')
                             ? 'bg-emerald-200 text-emerald-900 border border-emerald-300'
                             : 'bg-slate-200 text-slate-700 border border-slate-300'
                         }`}
                       >
-                        {assignedModules.includes('Attendance & Leave') ? 'ACCESS GRANTED' : 'ACCESS OFF'}
+                        {assignedModules.includes('Attendance & Leave') ? 'ENABLED' : 'DISABLED'}
                       </span>
                     </div>
                     <p className="text-[11px] text-emerald-800/80 mt-0.5 leading-relaxed">
-                      Allows <b>{selectedStaff.fullName}</b> to punch in/out daily (Check-In & Check-Out) and submit staff Leave Requests directly from their self-service account.
+                      Allows staff to punch in/out daily (Check-In &amp; Check-Out) and apply for leaves directly through their self-service portal.
                     </p>
                   </div>
                 </div>
@@ -1260,79 +1397,71 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                       }));
                     }
                   }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer shadow-xs ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer shadow-xs ${
                     assignedModules.includes('Attendance & Leave')
                       ? 'bg-white hover:bg-rose-50 text-rose-700 border border-rose-300'
                       : 'bg-[#168A45] hover:bg-[#0B5D2A] text-white active:scale-98'
                   }`}
                 >
                   {assignedModules.includes('Attendance & Leave')
-                    ? 'Revoke Attendance & Leave'
-                    : '+ Grant Attendance & Leave Access'}
+                    ? 'Revoke Access'
+                    : '+ Enable Attendance & Leaves'}
                 </button>
               </div>
 
-              {/* Assigned Corporate Modules Selector */}
-              <div className="pt-3 border-t border-slate-200 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              {/* Assigned Corporate Modules (Staff Access Control) */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-bold text-slate-900 flex items-center space-x-1.5 text-xs">
-                      <Layers className="w-4 h-4 text-[#168A45]" />
-                      <span>
-                        Assigned System Modules ({assignedModules.length} selected • {resolvedNavTabsCount} screens authorized)
-                      </span>
-                    </h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      When <b>{selectedStaff.fullName}</b> logs in with <code>@{username}</code>, the sidebar and workspace will restrict access strictly to these assigned modules.
+                    <label className="font-bold text-slate-800">
+                      Assigned Corporate Modules (Staff Access Control)
+                    </label>
+                    <p className="text-[11px] text-slate-500">
+                      When this staff member logs in, they will only view and access the modules selected below.
                     </p>
                   </div>
-
-                  <div className="flex items-center space-x-2 shrink-0">
+                  <div className="flex items-center space-x-2">
                     <button
                       type="button"
                       onClick={() => setAssignedModules(ONBOARDING_ASSIGNABLE_MODULES.map((m) => m.id))}
-                      className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px] cursor-pointer"
+                      className="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 cursor-pointer"
                     >
-                      Assign All Modules
+                      Select All
                     </button>
                     <button
                       type="button"
                       onClick={() => setAssignedModules(['Dashboard', 'Attendance & Leave'])}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-semibold text-[11px] cursor-pointer"
+                      className="text-[11px] font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 cursor-pointer"
                     >
-                      Self-Service Only
+                      Reset Default
                     </button>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                   {ONBOARDING_ASSIGNABLE_MODULES.map((modObj) => {
-                    const isChecked = assignedModules.includes(modObj.id);
+                    const mod = modObj.id;
+                    const isSelected = assignedModules.includes(mod);
                     return (
                       <button
-                        key={modObj.id}
+                        key={mod}
                         type="button"
-                        onClick={() => handleToggleModule(modObj.id)}
-                        className={`p-3 rounded-xl border text-left flex items-start justify-between gap-2 cursor-pointer transition-all ${
-                          isChecked
-                            ? 'bg-emerald-50/90 border-emerald-400 text-emerald-950 shadow-2xs'
+                        onClick={() => handleToggleModule(mod)}
+                        className={`p-2.5 rounded-xl border text-left flex items-center justify-between cursor-pointer transition-all ${
+                          isSelected
+                            ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold shadow-2xs'
                             : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
-                        <div className="min-w-0">
-                          <div className="font-bold text-xs truncate">{modObj.label}</div>
-                          <div className="text-[10px] text-slate-400 font-medium mt-0.5">{modObj.category}</div>
-                          <div className="text-[9px] text-emerald-700 font-mono mt-1">
-                            {modObj.navTabs.length} screen{modObj.navTabs.length > 1 ? 's' : ''}
-                          </div>
+                        <div>
+                          <div className="text-[11px] font-bold">{modObj.label}</div>
+                          <div className="text-[9px] text-slate-400 font-medium">{modObj.category}</div>
                         </div>
-                        <div
-                          className={`w-4 h-4 rounded-md flex items-center justify-center shrink-0 mt-0.5 ${
-                            isChecked ? 'bg-[#168A45] text-white' : 'border border-slate-300 bg-white'
-                          }`}
-                        >
-                          {isChecked && <Check className="w-3 h-3" />}
-                        </div>
+                        {isSelected ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                        ) : (
+                          <span className="w-3.5 h-3.5 border border-slate-300 rounded-sm shrink-0" />
+                        )}
                       </button>
                     );
                   })}

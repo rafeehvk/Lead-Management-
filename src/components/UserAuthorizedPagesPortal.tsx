@@ -135,7 +135,10 @@ export const UserAuthorizedPagesPortal: React.FC<UserAuthorizedPagesPortalProps>
     return (
       allStaff.find(
         (s) =>
-          (targetUser.staffId && s.staffId === targetUser.staffId) ||
+          (targetUser.staffId &&
+            (s.id === targetUser.staffId ||
+              s.staffId === targetUser.staffId ||
+              s.staffCode === targetUser.staffId)) ||
           (targetUser.userId &&
             s.systemAccess?.username?.toLowerCase() === targetUser.userId.toLowerCase()) ||
           (targetUser.email && s.email?.toLowerCase() === targetUser.email.toLowerCase())

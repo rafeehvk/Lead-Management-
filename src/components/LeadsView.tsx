@@ -25,6 +25,8 @@ import {
   History,
   RefreshCw,
   Check,
+  ArrowLeft,
+  Clock,
 } from 'lucide-react';
 import { Lead, LeadPriority, LeadStatus, User as UserType } from '../types';
 import { StatusBadge } from './StatusBadge';
@@ -33,6 +35,7 @@ import { hasPermission } from '../utils/rbac';
 import { UserSideMenuPermission } from '../utils/menuPermissions';
 import { PrintLeadModal } from './PrintLeadModal';
 import { LeadHistoryLogModal } from './LeadHistoryLogModal';
+import { LeadActivityTimeline } from './LeadActivityTimeline';
 
 interface LeadsViewProps {
   leads: Lead[];
@@ -84,8 +87,36 @@ export const LeadsView: React.FC<LeadsViewProps> = ({
     canViewAll ? 'all' : 'my'
   );
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
+  const [viewMobileTab, setViewMobileTab] = useState<'details' | 'timeline'>('details');
+  const [timelineKey, setTimelineKey] = useState(0);
   const [leadToPrint, setLeadToPrint] = useState<Lead | null>(null);
   const [leadForHistoryLog, setLeadForHistoryLog] = useState<Lead | null>(null);
+
+  useEffect(() => {
+    setViewMobileTab('details');
+  }, [selectedLead?.id]);
+
+  useEffect(() => {
+    if (!selectedLead) return;
+    const latest = leads.find((l) => l.id === selectedLead.id);
+    if (latest && latest !== selectedLead) {
+      setSelectedLead(latest);
+    }
+  }, [leads, selectedLead?.id]);
+
+  useEffect(() => {
+    if (!selectedLead) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !leadToPrint && !leadForHistoryLog) {
+        const activeTag = (document.activeElement?.tagName || '').toLowerCase();
+        if (activeTag !== 'input' && activeTag !== 'textarea' && activeTag !== 'select') {
+          setSelectedLead(null);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedLead, leadToPrint, leadForHistoryLog]);
 
   // Sync viewScope if currentUser changes or switches role
   useEffect(() => {
@@ -622,174 +653,425 @@ export const LeadsView: React.FC<LeadsViewProps> = ({
         </div>
       </div>
 
-      {/* Lead Detail Drawer / Modal when clicked */}
+      {/* Full-Screen Lead View Page (Shows all fields entered in Add New Lead) */}
       {selectedLead && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-lg shadow-xl overflow-hidden animate-in fade-in duration-150">
-            <div className="bg-[#168A45] text-white p-5 flex items-center justify-between">
-              <div>
-                <span className="text-xs font-semibold text-white/80 uppercase tracking-wider">
-                  Lead Profile ({selectedLead.id})
-                </span>
-                <h3 className="text-lg font-bold text-white mt-0.5">
-                  {selectedLead.instituteName}
-                </h3>
-              </div>
+        <div className="fixed inset-0 z-50 bg-[#F7FAF8] flex flex-col w-full h-full overflow-hidden animate-in fade-in duration-150">
+          {/* Top Full-Screen Header */}
+          <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4 shrink-0">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
               <button
+                type="button"
                 onClick={() => setSelectedLead(null)}
-                className="text-white/80 hover:text-white p-1 rounded-lg"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-50 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                ✕
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to Leads</span>
               </button>
+
+              <div className="h-6 w-px bg-slate-200 hidden sm:block shrink-0" />
+
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-[#168A45] text-white hidden sm:flex items-center justify-center font-bold text-sm shrink-0">
+                  <Building2 className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2.5">
+                    <h1 className="text-base sm:text-lg font-bold text-slate-900 truncate">
+                      {selectedLead.instituteName}
+                    </h1>
+                    <StatusBadge status={selectedLead.status} />
+                  </div>
+                  <p className="text-xs text-slate-500 truncate">
+                    Lead ID: <span className="font-mono font-semibold text-slate-700">{selectedLead.id}</span> · Lead Date:{' '}
+                    <span className="font-mono tabular-nums">{selectedLead.leadDate || selectedLead.createdDate || '—'}</span> · Created by{' '}
+                    {selectedLead.createdBy || 'Staff'}
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="p-6 space-y-4 text-xs">
-              <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                <div>
-                  <span className="text-slate-500 font-medium">Pipeline Status:</span>
-                  <div className="mt-1">
-                    <StatusDropdown
-                      status={selectedLead.status}
-                      onChange={(newStatus) => {
-                        onUpdateStatus(selectedLead.id, newStatus);
-                        setSelectedLead((prev) => (prev ? { ...prev, status: newStatus } : null));
-                      }}
-                      disabled={!hasPermission.canEditLead(currentUser, selectedLead)}
-                      size="md"
-                    />
-                  </div>
-                </div>
-                <div className="text-right">
-                  <span className="text-slate-500">Total Student Strength:</span>
-                  <div className="text-base font-bold text-[#0B5D2A]">
-                    {selectedLead.studentCount} Students
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center space-x-2 text-slate-700">
-                  <UserIcon className="w-4 h-4 text-[#168A45]" />
-                  <span>
-                    <strong>Contact:</strong> {selectedLead.contactPerson}
-                  </span>
-                </div>
-                <div className="flex items-center space-x-2 text-slate-700">
-                  <Phone className="w-4 h-4 text-[#168A45]" />
-                  <span>
-                    <strong>Phone:</strong> {selectedLead.mobile}
-                  </span>
-                </div>
-                {selectedLead.email && (
-                  <div className="flex items-center space-x-2 text-slate-700">
-                    <Mail className="w-4 h-4 text-[#168A45]" />
-                    <span>
-                      <strong>Email:</strong> {selectedLead.email}
-                    </span>
-                  </div>
-                )}
-                {selectedLead.address && (
-                  <div className="flex items-start space-x-2 text-slate-700">
-                    <MapPin className="w-4 h-4 text-[#168A45] mt-0.5" />
-                    <span>
-                      <strong>Address:</strong> {selectedLead.address}
-                    </span>
-                  </div>
-                )}
-                <div className="flex items-center space-x-2 text-slate-700">
-                  <ShieldAlert className="w-4 h-4 text-[#168A45]" />
-                  <span>
-                    <strong>Assigned Sales Representative:</strong> {selectedLead.assignedTo}
-                  </span>
-                </div>
-              </div>
-
-              {selectedLead.remarks && (
-                <div className="bg-[#F7FAF8] p-3 rounded-lg border border-gray-200">
-                  <div className="font-bold text-slate-800 mb-1">Remarks / Requirements:</div>
-                  <p className="text-slate-600 leading-relaxed">{selectedLead.remarks}</p>
-                </div>
-              )}
-
-              <div className="pt-3 border-t border-gray-100 flex items-center justify-end space-x-2.5">
-                {onOpenGmailForLead && (
-                  <button
-                    onClick={() => {
-                      const l = selectedLead;
-                      setSelectedLead(null);
-                      onOpenGmailForLead(l);
-                    }}
-                    className="px-3.5 py-1.5 border border-emerald-200 text-[#0B5D2A] bg-[#EAF7EF] hover:bg-emerald-100 rounded-lg font-bold flex items-center space-x-1.5"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>Send Email</span>
-                  </button>
-                )}
-
-                {onScheduleMeetForLead && (
-                  <button
-                    onClick={() => {
-                      const l = selectedLead;
-                      setSelectedLead(null);
-                      onScheduleMeetForLead(l);
-                    }}
-                    className="px-3.5 py-1.5 border border-emerald-300 text-[#0B5D2A] bg-white hover:bg-emerald-50 rounded-lg font-bold flex items-center space-x-1.5"
-                  >
-                    <Video className="w-3.5 h-3.5 text-[#168A45]" />
-                    <span>Google Meet</span>
-                  </button>
-                )}
-
+            <div className="flex items-center gap-2 shrink-0">
+              {canEditOption && hasPermission.canEditLead(currentUser, selectedLead) && (
                 <button
+                  type="button"
                   onClick={() => {
                     const l = selectedLead;
                     setSelectedLead(null);
-                    setLeadForHistoryLog(l);
+                    onEditLead(l);
                   }}
-                  className="px-3.5 py-1.5 border border-emerald-200 text-[#0B5D2A] bg-[#EAF7EF] hover:bg-emerald-100 rounded-lg font-bold flex items-center space-x-1.5 transition-colors"
-                  title="View Lead History & Date-wise Status Log"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <History className="w-3.5 h-3.5" />
-                  <span>Status History & Log</span>
+                  <Edit2 className="w-3.5 h-3.5" />
+                  <span>Edit Lead</span>
                 </button>
+              )}
 
+              {canEntryOption && (
                 <button
-                  onClick={() => {
-                    const l = selectedLead;
-                    setLeadToPrint(l);
-                  }}
-                  className="px-3.5 py-1.5 border border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100 rounded-lg font-bold flex items-center space-x-1.5 transition-colors"
-                  title="Print Lead Summary Dossier"
-                >
-                  <Printer className="w-3.5 h-3.5" />
-                  <span>Print Summary</span>
-                </button>
-
-                <button
+                  type="button"
                   onClick={() => {
                     const l = selectedLead;
                     setSelectedLead(null);
                     onAddFollowUp(l);
                   }}
-                  className="px-3.5 py-1.5 border border-gray-200 text-slate-700 hover:bg-[#F7FAF8] rounded-lg font-semibold"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  Log Follow-up
+                  <CalendarPlus className="w-3.5 h-3.5" />
+                  <span>Log Follow-up</span>
                 </button>
+              )}
 
-                {hasPermission.canCreateProposal(currentUser, selectedLead) && (
-                  <button
-                    onClick={() => {
-                      const l = selectedLead;
-                      setSelectedLead(null);
-                      onCreateProposal(l);
-                    }}
-                    className="px-4 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg font-bold shadow-xs flex items-center space-x-1"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Create Proposal</span>
-                  </button>
-                )}
+              {hasPermission.canCreateProposal(currentUser, selectedLead) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const l = selectedLead;
+                    setSelectedLead(null);
+                    onCreateProposal(l);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs sm:text-sm font-bold rounded-lg transition-all shadow-xs active:scale-98 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  <span>Create Proposal</span>
+                </button>
+              )}
+            </div>
+          </header>
+
+          {/* Secondary Quick Action & Status Strip */}
+          <div className="bg-white border-b border-slate-200 px-4 sm:px-8 py-2.5 flex items-center justify-between gap-3 flex-wrap shrink-0">
+            <div className="flex items-center gap-4 flex-wrap text-xs">
+              <div className="flex items-center gap-2">
+                <span className="text-slate-500 font-medium">Pipeline Status:</span>
+                <StatusDropdown
+                  status={selectedLead.status}
+                  onChange={(newStatus) => {
+                    onUpdateStatus(selectedLead.id, newStatus);
+                    setSelectedLead((prev) => (prev ? { ...prev, status: newStatus } : null));
+                  }}
+                  disabled={!hasPermission.canEditLead(currentUser, selectedLead)}
+                  size="sm"
+                />
               </div>
+
+              <div className="h-4 w-px bg-slate-200 hidden sm:block" />
+
+              <div className="flex items-center gap-1.5">
+                <span className="text-slate-500">Strength:</span>
+                <span className="font-mono tabular-nums font-bold text-[#0B5D2A]">
+                  {Number(selectedLead.studentCount || 0).toLocaleString('en-IN')} Students
+                </span>
+              </div>
+
+              <div className="h-4 w-px bg-slate-200 hidden sm:block" />
+
+              <div className="flex items-center gap-1.5">
+                <span className="text-slate-500">Priority:</span>
+                <span
+                  className={`font-bold ${
+                    selectedLead.priority === 'High'
+                      ? 'text-red-700'
+                      : selectedLead.priority === 'Medium'
+                      ? 'text-amber-700'
+                      : 'text-slate-700'
+                  }`}
+                >
+                  {selectedLead.priority || 'Medium'} Priority
+                </span>
+              </div>
+
+              <div className="h-4 w-px bg-slate-200 hidden sm:block" />
+
+              <div className="flex items-center gap-1.5">
+                <span className="text-slate-500">Next Follow-up:</span>
+                <span className="font-mono tabular-nums font-semibold text-slate-900">
+                  {selectedLead.followUpDate || 'Not scheduled'}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              {onOpenGmailForLead && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const l = selectedLead;
+                    setSelectedLead(null);
+                    onOpenGmailForLead(l);
+                  }}
+                  className="px-3 py-1.5 border border-emerald-200 text-[#0B5D2A] bg-[#EAF7EF] hover:bg-emerald-100 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Send Email</span>
+                </button>
+              )}
+
+              {onScheduleMeetForLead && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const l = selectedLead;
+                    setSelectedLead(null);
+                    onScheduleMeetForLead(l);
+                  }}
+                  className="px-3 py-1.5 border border-emerald-300 text-[#0B5D2A] bg-white hover:bg-emerald-50 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                >
+                  <Video className="w-3.5 h-3.5 text-[#168A45]" />
+                  <span>Google Meet</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  const l = selectedLead;
+                  setLeadForHistoryLog(l);
+                }}
+                className="px-3 py-1.5 border border-emerald-200 text-[#0B5D2A] bg-[#EAF7EF] hover:bg-emerald-100 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                title="View Lead History & Date-wise Status Log"
+              >
+                <History className="w-3.5 h-3.5" />
+                <span>Status History &amp; Log</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setLeadToPrint(selectedLead)}
+                className="px-3 py-1.5 border border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                title="Print Lead Summary Dossier"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>Print Summary</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Tab Switcher */}
+          <div className="lg:hidden flex border-b border-slate-200 bg-white px-4 shrink-0">
+            <button
+              type="button"
+              onClick={() => setViewMobileTab('details')}
+              className={`flex-1 py-2.5 text-xs font-bold border-b-2 flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                viewMobileTab === 'details'
+                  ? 'border-[#168A45] text-[#0B5D2A]'
+                  : 'border-transparent text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              <span>Lead Full Details</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMobileTab('timeline')}
+              className={`flex-1 py-2.5 text-xs font-bold border-b-2 flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                viewMobileTab === 'timeline'
+                  ? 'border-[#168A45] text-[#0B5D2A]'
+                  : 'border-transparent text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              <Clock className="w-3.5 h-3.5" />
+              <span>Activity Timeline</span>
+            </button>
+          </div>
+
+          {/* Full-Screen 12-Column Detail Workspace */}
+          <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Column: Complete Lead Details (Every field from Add New Lead) */}
+            <div
+              className={`lg:col-span-7 h-full overflow-y-auto ${
+                viewMobileTab === 'details' ? 'block' : 'hidden lg:block'
+              }`}
+            >
+              <div className="p-5 sm:p-8 max-w-4xl mx-auto space-y-6">
+                {/* 01. Institution & Primary Contact */}
+                <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
+                  <div className="border-b border-slate-100 pb-3.5">
+                    <h2 className="text-sm font-bold text-slate-900">
+                      01. Institution &amp; Primary Contact
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Complete institutional profile, contact person details, and campus address.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-xs">
+                    <div className="sm:col-span-2">
+                      <span className="text-slate-500 font-medium block mb-1">Institute Name</span>
+                      <div className="text-sm font-bold text-slate-900">
+                        {selectedLead.instituteName || '—'}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">
+                        Contact Person &amp; Designation
+                      </span>
+                      <div className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                        <UserIcon className="w-4 h-4 text-[#168A45] shrink-0" />
+                        <span>{selectedLead.contactPerson || 'Not specified'}</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">Mobile Number</span>
+                      <div className="text-sm font-mono tabular-nums font-semibold text-slate-900 flex items-center gap-2">
+                        <Phone className="w-4 h-4 text-[#168A45] shrink-0" />
+                        <span>{selectedLead.mobile || 'Not provided'}</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">Email Address</span>
+                      <div className="text-sm font-medium text-slate-800 flex items-center gap-2 break-all">
+                        <Mail className="w-4 h-4 text-[#168A45] shrink-0" />
+                        <span>{selectedLead.email?.trim() ? selectedLead.email : 'Not provided'}</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">Number of Students</span>
+                      <div className="text-sm font-mono tabular-nums font-bold text-[#0B5D2A]">
+                        {Number(selectedLead.studentCount || 0).toLocaleString('en-IN')} Students
+                      </div>
+                    </div>
+
+                    <div className="sm:col-span-2 pt-2 border-t border-slate-100">
+                      <span className="text-slate-500 font-medium block mb-1">
+                        Address / Campus Location
+                      </span>
+                      <div className="text-sm text-slate-800 flex items-start gap-2">
+                        <MapPin className="w-4 h-4 text-[#168A45] shrink-0 mt-0.5" />
+                        <span>{selectedLead.address?.trim() ? selectedLead.address : 'Not provided'}</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 02. Pipeline Assignment & Follow-Up Schedule */}
+                <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
+                  <div className="border-b border-slate-100 pb-3.5">
+                    <h2 className="text-sm font-bold text-slate-900">
+                      02. Pipeline Assignment &amp; Follow-Up Schedule
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Lead acquisition source, assigned sales owner, priority, and scheduled follow-up.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-4 text-xs">
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">Lead Source</span>
+                      <div className="text-sm font-semibold text-slate-900">
+                        {selectedLead.leadSource || 'Not specified'}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">Assigned To</span>
+                      <div className="text-sm font-semibold text-slate-900">
+                        {selectedLead.assignedTo || 'Unassigned'}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">Priority</span>
+                      <div
+                        className={`text-sm font-bold ${
+                          selectedLead.priority === 'High'
+                            ? 'text-red-700'
+                            : selectedLead.priority === 'Medium'
+                            ? 'text-amber-700'
+                            : 'text-slate-700'
+                        }`}
+                      >
+                        {selectedLead.priority || 'Medium'} Priority
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">Lead Pipeline Status</span>
+                      <div className="pt-0.5">
+                        <StatusBadge status={selectedLead.status} />
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">Next Follow-up Date</span>
+                      <div className="text-sm font-mono tabular-nums font-bold text-[#0B5D2A]">
+                        {selectedLead.followUpDate || 'Not scheduled'}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-slate-500 font-medium block mb-1">Lead Date</span>
+                      <div className="text-sm font-mono tabular-nums font-medium text-slate-800">
+                        {selectedLead.leadDate || selectedLead.createdDate || '—'}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 03. Remarks & Institutional Requirements + Record Audit */}
+                <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
+                  <div className="border-b border-slate-100 pb-3.5">
+                    <h2 className="text-sm font-bold text-slate-900">
+                      03. Remarks &amp; Discussion Notes
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Institutional requirements, requested modules, and audit timestamps.
+                    </p>
+                  </div>
+
+                  <div>
+                    <span className="text-xs font-medium text-slate-500 block mb-2">
+                      Requirements &amp; Meeting Notes
+                    </span>
+                    <div className="bg-[#F7FAF8] border border-slate-200 rounded-lg p-4 text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">
+                      {selectedLead.remarks?.trim()
+                        ? selectedLead.remarks
+                        : 'No remarks or requirements recorded.'}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                    <div>
+                      <span className="text-slate-500 block mb-0.5">Lead ID</span>
+                      <span className="font-mono font-bold text-slate-900">{selectedLead.id}</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500 block mb-0.5">Created By</span>
+                      <span className="font-semibold text-slate-900">{selectedLead.createdBy || 'Staff'}</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500 block mb-0.5">Created Date</span>
+                      <span className="font-mono tabular-nums text-slate-800">
+                        {selectedLead.createdDate || selectedLead.leadDate || '—'}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500 block mb-0.5">Last Updated</span>
+                      <span className="font-mono tabular-nums text-slate-800">
+                        {selectedLead.updatedDate || selectedLead.createdDate || '—'}
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            {/* Right Column: Activity & History Timeline */}
+            <div
+              className={`lg:col-span-5 h-full overflow-hidden flex flex-col ${
+                viewMobileTab === 'timeline' ? 'block' : 'hidden lg:flex'
+              }`}
+            >
+              <LeadActivityTimeline
+                key={`${selectedLead.id}-${timelineKey}`}
+                lead={selectedLead}
+                currentUser={currentUser}
+                users={users}
+                onActivityAdded={() => setTimelineKey((k) => k + 1)}
+              />
             </div>
           </div>
         </div>

@@ -178,7 +178,10 @@ export default function App() {
     const allStaff = hrStorage.getStaff();
     const matchedStaff = allStaff.find(
       (s) =>
-        (currentUser.staffId && s.staffId === currentUser.staffId) ||
+        (currentUser.staffId &&
+          (s.id === currentUser.staffId ||
+            s.staffId === currentUser.staffId ||
+            s.staffCode === currentUser.staffId)) ||
         (currentUser.userId &&
           s.systemAccess?.username?.toLowerCase() === currentUser.userId.toLowerCase()) ||
         (currentUser.email && s.email?.toLowerCase() === currentUser.email.toLowerCase())

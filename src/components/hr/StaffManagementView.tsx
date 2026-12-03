@@ -32,6 +32,7 @@ import {
   Key,
   RefreshCw,
   AlertTriangle,
+  Check,
 } from 'lucide-react';
 import {
   StaffMember,
@@ -42,7 +43,7 @@ import {
   StaffPerformanceEvaluation,
   DepartmentMaster,
 } from '../../types/hr';
-import { StaffRegistrationModal } from './StaffRegistrationModal';
+import { StaffRegistrationModal, StaffTabKey } from './StaffRegistrationModal';
 import { PrintableStaffProfile } from './PrintableStaffProfile';
 import { DepartmentMasterTable } from './DepartmentMasterTable';
 import { BranchMasterTable } from './BranchMasterTable';
@@ -184,15 +185,26 @@ export const StaffManagementView: React.FC<StaffManagementViewProps> = ({
     }
   }, [prefillStaffData]);
 
+  const [modalInitialTab, setModalInitialTab] = useState<StaffTabKey>('personal');
+
   const handleOpenAddStaff = () => {
     if (onClearPrefillStaffData) onClearPrefillStaffData();
     setStaffToEdit(null);
+    setModalInitialTab('personal');
     setIsAddStaffOpen(true);
   };
 
   const handleEditStaff = (staffMember: StaffMember) => {
     if (onClearPrefillStaffData) onClearPrefillStaffData();
     setStaffToEdit(staffMember);
+    setModalInitialTab('personal');
+    setIsAddStaffOpen(true);
+  };
+
+  const handleEditStaffAccess = (staffMember: StaffMember) => {
+    if (onClearPrefillStaffData) onClearPrefillStaffData();
+    setStaffToEdit(staffMember);
+    setModalInitialTab('systemAccess');
     setIsAddStaffOpen(true);
   };
 
@@ -344,7 +356,7 @@ export const StaffManagementView: React.FC<StaffManagementViewProps> = ({
       accessLevel: incomingSys?.accessLevel || existingSys?.accessLevel || 'Standard',
       assignedModules: (incomingSys?.assignedModules && incomingSys.assignedModules.length > 0)
         ? incomingSys.assignedModules
-        : (existingSys?.assignedModules || ['Dashboard', 'HR & Staff Directory', 'Attendance & Leave']),
+        : (existingSys?.assignedModules || ['Dashboard', 'Attendance & Leave']),
       branchAccess: incomingSys?.branchAccess?.trim() || existingSys?.branchAccess || incoming.branchLocation || existing.branchLocation || 'Kochi Corporate HQ',
       accountStatus: incomingSys?.accountStatus || existingSys?.accountStatus || 'Active',
     };
@@ -934,14 +946,24 @@ export const StaffManagementView: React.FC<StaffManagementViewProps> = ({
                         </button>
                       )}
                       {canEditOption && (
-                        <button
-                          onClick={() => handleEditStaff(staffMember)}
-                          title="Edit Staff Member"
-                          className="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg transition-colors cursor-pointer border border-amber-200/60 inline-flex items-center gap-1 font-bold text-[11px]"
-                        >
-                          <Edit2 className="w-3.5 h-3.5" />
-                          <span>Edit</span>
-                        </button>
+                        <>
+                          <button
+                            onClick={() => handleEditStaff(staffMember)}
+                            title="Edit Staff Member"
+                            className="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg transition-colors cursor-pointer border border-amber-200/60 inline-flex items-center gap-1 font-bold text-[11px]"
+                          >
+                            <Edit2 className="w-3.5 h-3.5" />
+                            <span>Edit</span>
+                          </button>
+                          <button
+                            onClick={() => handleEditStaffAccess(staffMember)}
+                            title="Edit Staff ERP Access, User ID, Password & Assigned Modules"
+                            className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-[#0B5D2A] rounded-lg transition-colors cursor-pointer border border-emerald-300 inline-flex items-center gap-1 font-bold text-[11px]"
+                          >
+                            <Key className="w-3.5 h-3.5 text-[#168A45]" />
+                            <span>Access</span>
+                          </button>
+                        </>
                       )}
                       <button
                         onClick={() => setSelectedStaffForIdCard(staffMember)}
@@ -1620,22 +1642,34 @@ export const StaffManagementView: React.FC<StaffManagementViewProps> = ({
                             ? 'ERP Portal Access: GRANTED & ACTIVE'
                             : 'ERP Portal Access: RESTRICTED & BLOCKED'}
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => handleToggleStaffStatus(selectedStaffForView)}
-                          className={`px-3 py-1 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center space-x-1.5 ${
-                            selectedStaffForView.employmentStatus === 'Active'
-                              ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                              : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                          }`}
-                        >
-                          <RefreshCw className="w-3.5 h-3.5" />
-                          <span>
-                            {selectedStaffForView.employmentStatus === 'Active'
-                              ? 'Mark Inactive (Restrict Access)'
-                              : 'Mark Active (Restore Access)'}
-                          </span>
-                        </button>
+                        <div className="flex items-center space-x-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleEditStaffAccess(selectedStaffForView);
+                            }}
+                            className="px-3 py-1 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center space-x-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white"
+                          >
+                            <Key className="w-3.5 h-3.5" />
+                            <span>Edit ERP Access &amp; Permissions</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleStaffStatus(selectedStaffForView)}
+                            className={`px-3 py-1 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center space-x-1.5 ${
+                              selectedStaffForView.employmentStatus === 'Active'
+                                ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                                : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                            }`}
+                          >
+                            <RefreshCw className="w-3.5 h-3.5" />
+                            <span>
+                              {selectedStaffForView.employmentStatus === 'Active'
+                                ? 'Mark Inactive'
+                                : 'Restore Access'}
+                            </span>
+                          </button>
+                        </div>
                       </div>
                       <p className="text-xs mt-1 leading-relaxed opacity-90">
                         {selectedStaffForView.employmentStatus === 'Active'
@@ -1720,6 +1754,30 @@ export const StaffManagementView: React.FC<StaffManagementViewProps> = ({
                           </span>
                         </div>
                       </div>
+                    </div>
+                  </div>
+
+                  {/* Assigned Modules Summary Grid */}
+                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                    <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                      <div className="font-bold text-slate-800 flex items-center space-x-2">
+                        <ShieldCheck className="w-4 h-4 text-emerald-700" />
+                        <span>Assigned Corporate Modules &amp; Nav Privileges</span>
+                      </div>
+                      <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                        {(selectedStaffForView.systemAccess?.assignedModules || ['Dashboard']).length} Modules Active
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {(selectedStaffForView.systemAccess?.assignedModules || ['Dashboard', 'Attendance & Leave']).map((mod) => (
+                        <span
+                          key={mod}
+                          className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-[11px] flex items-center space-x-1.5"
+                        >
+                          <Check className="w-3.5 h-3.5 text-emerald-700" />
+                          <span>{mod}</span>
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -1886,9 +1944,11 @@ export const StaffManagementView: React.FC<StaffManagementViewProps> = ({
       {/* MODAL: COMPREHENSIVE 10-SECTION ONBOARD / EDIT STAFF WIZARD */}
       <StaffRegistrationModal
         isOpen={isAddStaffOpen}
+        initialTab={modalInitialTab}
         onClose={() => {
           setIsAddStaffOpen(false);
           setStaffToEdit(null);
+          setModalInitialTab('personal');
           if (onClearPrefillStaffData) onClearPrefillStaffData();
         }}
         onSave={(staffData) => {

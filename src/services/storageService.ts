@@ -978,7 +978,7 @@ class StorageService {
               staffId: s.id,
               department: s.department,
               departmentCode: s.departmentCode,
-              assignedModules: s.systemAccess?.assignedModules || ['Dashboard', 'HR & Staff Directory', 'Attendance & Leave'],
+              assignedModules: s.systemAccess?.assignedModules || ['Dashboard', 'Attendance & Leave'],
               branchAccess: s.systemAccess?.branchAccess || s.branchLocation || 'Kochi Main Campus',
               accessLevel: s.systemAccess?.accessLevel || 'Standard',
             });
@@ -1201,7 +1201,7 @@ class StorageService {
               staffId: foundStaff.id,
               department: foundStaff.department,
               departmentCode: foundStaff.departmentCode,
-              assignedModules: foundStaff.systemAccess?.assignedModules || ['Dashboard', 'HR & Staff Directory', 'Attendance & Leave'],
+              assignedModules: foundStaff.systemAccess?.assignedModules || ['Dashboard', 'Attendance & Leave'],
               branchAccess: foundStaff.systemAccess?.branchAccess || foundStaff.branchLocation || 'Kochi Corporate HQ',
               accessLevel: foundStaff.systemAccess?.accessLevel || 'Standard',
             };

@@ -756,17 +756,11 @@ export function getDefaultMenuPermissionsForRole(role: UserRole): Record<string,
 
       case 'Staff':
       default:
-        if (
-          item.id === 'dashboard' ||
-          item.id === 'hr-staff' ||
-          item.id === 'hr-attendance' ||
-          item.id === 'hr-kpi' ||
-          item.id === 'task-allocation'
-        ) {
+        if (item.id === 'dashboard' || item.id === 'hr-attendance') {
           result[item.id] = {
             viewOnly: true,
-            entry: item.id === 'hr-attendance' || item.id === 'task-allocation',
-            edit: item.id === 'task-allocation',
+            entry: item.id === 'hr-attendance',
+            edit: false,
             delete: false,
           };
         } else {
@@ -821,8 +815,13 @@ export function getUserMenuPermissions(user: User): Record<string, UserSideMenuP
   }
 
   // If the user has assignedModules from Staff Onboarding / User configuration, reflect those in default view
-  if (user.assignedModules && user.assignedModules.length > 0) {
-    const allowedSet = resolveAssignedModulesToNavTabs(user.assignedModules, user.accessLevel);
+  const normalizedModules = normalizeAssignedModulesForUser(
+    user.role,
+    user.accessLevel,
+    user.assignedModules
+  );
+  if (normalizedModules && normalizedModules.length > 0) {
+    const allowedSet = resolveAssignedModulesToNavTabs(normalizedModules, user.accessLevel);
     const fromModules: Record<string, UserSideMenuPermission> = {};
     SIDE_MENU_DEFINITIONS.forEach((item) => {
       const isAllowed = allowedSet.has(item.id);
@@ -1208,6 +1207,27 @@ export function expandAllowedMenuIdsToNavTabs(menuIds: Iterable<string>): Set<st
   return expanded;
 }
 
+export function normalizeAssignedModulesForUser(
+  role?: string,
+  accessLevel?: string,
+  assignedModules?: string[]
+): string[] | undefined {
+  if (!assignedModules || assignedModules.length === 0) return assignedModules;
+  const isStaffUser =
+    role === 'Staff' &&
+    accessLevel !== 'Manager' &&
+    accessLevel !== 'Administrator' &&
+    accessLevel !== 'Super Admin';
+  if (!isStaffUser) return assignedModules;
+
+  const legacyDefault = ['dashboard', 'hr & staff directory', 'attendance & leave'];
+  const lowered = assignedModules.map((m) => m.trim().toLowerCase());
+  if (lowered.length === 3 && legacyDefault.every((req) => lowered.includes(req))) {
+    return ['Dashboard', 'Attendance & Leave'];
+  }
+  return assignedModules;
+}
+
 /**
  * Resolves a staff member's assignedModules list (from Onboard Staff > System & Access)
  * into a Set of concrete NavTab IDs. Supports both high-level module names (e.g., "Dashboard", "HR & Staff Directory")
@@ -1215,10 +1235,14 @@ export function expandAllowedMenuIdsToNavTabs(menuIds: Iterable<string>): Set<st
  */
 export function resolveAssignedModulesToNavTabs(
   assignedModules?: string[],
-  _accessLevel?: string
+  accessLevel?: string
 ): Set<string> {
   if (!assignedModules || assignedModules.length === 0) return new Set<string>();
   const rawIds = new Set<string>();
+  const isElevated =
+    accessLevel === 'Manager' ||
+    accessLevel === 'Administrator' ||
+    accessLevel === 'Super Admin';
 
   assignedModules.forEach((mod) => {
     const clean = mod.trim();
@@ -1229,7 +1253,11 @@ export function resolveAssignedModulesToNavTabs(
       (m) => m.id.toLowerCase() === clean.toLowerCase() || m.label.toLowerCase() === clean.toLowerCase()
     );
     if (match) {
-      match.navTabs.forEach((t) => rawIds.add(t));
+      if (match.id === 'Dashboard' && !isElevated) {
+        rawIds.add('dashboard');
+      } else {
+        match.navTabs.forEach((t) => rawIds.add(t));
+      }
     }
   });
 
@@ -1266,14 +1294,19 @@ export function getAllowedNavTabsForUser(
   }
 
   // 2. Check if the user (or linked HR Staff profile) has explicit `assignedModules`
-  const assignedModules =
+  const accessLevel = matchedStaff?.systemAccess?.accessLevel ?? user.accessLevel;
+  const rawAssignedModules =
     matchedStaff?.systemAccess?.assignedModules && matchedStaff.systemAccess.assignedModules.length > 0
       ? matchedStaff.systemAccess.assignedModules
       : user.assignedModules && user.assignedModules.length > 0
       ? user.assignedModules
       : undefined;
 
-  const accessLevel = matchedStaff?.systemAccess?.accessLevel ?? user.accessLevel;
+  const assignedModules = normalizeAssignedModulesForUser(
+    user.role,
+    accessLevel,
+    rawAssignedModules
+  );
 
   if (assignedModules && assignedModules.length > 0) {
     // If Super Admin explicitly selected all modules or is unrestricted master admin without restriction, check

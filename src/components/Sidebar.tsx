@@ -254,7 +254,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const allStaff = hrStorage.getStaff();
     const matchedStaff = allStaff.find(
       (s) =>
-        (currentUser.staffId && s.staffId === currentUser.staffId) ||
+        (currentUser.staffId &&
+          (s.id === currentUser.staffId ||
+            s.staffId === currentUser.staffId ||
+            s.staffCode === currentUser.staffId)) ||
         (currentUser.userId &&
           s.systemAccess?.username?.toLowerCase() === currentUser.userId.toLowerCase()) ||
         (currentUser.email && s.email?.toLowerCase() === currentUser.email.toLowerCase())
@@ -1986,8 +1989,33 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         )}
 
-        {/* 3. Group: HR Management */}
-        {isHrGroupVisible && (
+        {/* 3. Group: HR Management (Direct Attendance & Leave for Self-Service Staff) */}
+        {isHrGroupVisible &&
+          !isHrDashboardVisible &&
+          visibleRecruitmentItems.length === 0 &&
+          visibleHrSubsequentItems.length === 1 &&
+          visibleHrSubsequentItems[0].id === 'hr-attendance' ? (
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={() => onTabChange('hr-attendance')}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                activeTab === 'hr-attendance'
+                  ? 'bg-[#EAF7EF] text-[#0B5D2A] font-semibold border border-[#D9E5DD] shadow-2xs'
+                  : 'text-slate-700 hover:bg-[#F7FAF8] hover:text-[#168A45]'
+              }`}
+            >
+              <div className="flex items-center space-x-3">
+                <Clock
+                  className={`w-4 h-4 ${
+                    activeTab === 'hr-attendance' ? 'text-[#168A45]' : 'text-slate-400'
+                  }`}
+                />
+                <span>Attendance &amp; Leave</span>
+              </div>
+            </button>
+          </div>
+        ) : isHrGroupVisible && (
           <div className="pt-1">
             <button
               type="button"

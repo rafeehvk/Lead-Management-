@@ -76,6 +76,14 @@ export const Header: React.FC<HeaderProps> = ({
   const displayRoleName = currentUser.role === 'Salesperson' ? 'Executive' : currentUser.role;
   const navLogo = settings?.navbarLogo || settings?.companyLogo;
 
+  const isStaffSelfServiceUser =
+    (currentUser.role === 'Staff' || currentUser.userType === 'Staff') &&
+    currentUser.role !== 'Admin' &&
+    currentUser.role !== 'Manager' &&
+    currentUser.accessLevel !== 'Manager' &&
+    currentUser.accessLevel !== 'Administrator' &&
+    currentUser.accessLevel !== 'Super Admin';
+
   return (
     <header className="h-16 bg-white border-b border-gray-200 px-3 md:px-5 sticky top-0 z-30 flex items-center justify-between gap-3">
       {/* Brand & Subtext */}
@@ -116,10 +124,6 @@ export const Header: React.FC<HeaderProps> = ({
             <h1 className="text-base md:text-lg font-bold text-slate-800 tracking-tight">
               {settings?.brandName || 'MYSAr'}
             </h1>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EAF7EF] text-[#168A45] border border-[#168A45]/30">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#168A45] animate-pulse"></span>
-              Live Production
-            </span>
           </div>
           <p className="text-[11px] text-slate-500 font-medium">
             {settings?.companyName || 'Casbiro Solutions Private Limited'}
@@ -127,27 +131,31 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Center Search & Actions */}
-      <div className="flex items-center gap-2.5 flex-1 max-w-sm mx-1 md:mx-4">
-        <div className="relative w-full">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            placeholder="Search leads, clients, contacts..."
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full bg-[#F7FAF8] border border-gray-200 text-slate-800 text-xs md:text-sm rounded-lg pl-9 pr-8 py-2 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-2 focus:ring-[#168A45]/15 transition-all placeholder:text-slate-400"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => onSearchChange('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-700 w-5 h-5 flex items-center justify-center rounded-full hover:bg-gray-100"
-            >
-              ✕
-            </button>
-          )}
+      {/* Center Search & Actions (hidden for restricted Staff self-service access) */}
+      {!isStaffSelfServiceUser ? (
+        <div className="flex items-center gap-2.5 flex-1 max-w-sm mx-1 md:mx-4">
+          <div className="relative w-full">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search leads, clients, contacts..."
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              className="w-full bg-[#F7FAF8] border border-gray-200 text-slate-800 text-xs md:text-sm rounded-lg pl-9 pr-8 py-2 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-2 focus:ring-[#168A45]/15 transition-all placeholder:text-slate-400"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => onSearchChange('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-700 w-5 h-5 flex items-center justify-center rounded-full hover:bg-gray-100"
+              >
+                ✕
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="flex-1" />
+      )}
 
       {/* Right Controls */}
       <div className="flex items-center space-x-2 justify-end shrink-0">
@@ -180,34 +188,38 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Refresh */}
         <button
           onClick={onRefresh}
-          title="Refresh Data from Sheets"
+          title="Refresh Data"
           className="p-2 text-slate-500 hover:text-[#168A45] hover:bg-[#EAF7EF] rounded-lg border border-gray-200 transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
         </button>
 
         {/* Notifications Bell with Badge */}
-        <button
-          onClick={onOpenNotifications}
-          title="All Notifications & Alerts"
-          className="relative p-2 text-slate-600 hover:text-[#168A45] hover:bg-[#EAF7EF] rounded-lg border border-gray-200 transition-colors"
-        >
-          <Bell className="w-4 h-4" />
-          {notificationsCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-extrabold w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white animate-pulse">
-              {notificationsCount}
-            </span>
-          )}
-        </button>
+        {!isStaffSelfServiceUser && (
+          <button
+            onClick={onOpenNotifications}
+            title="All Notifications & Alerts"
+            className="relative p-2 text-slate-600 hover:text-[#168A45] hover:bg-[#EAF7EF] rounded-lg border border-gray-200 transition-colors"
+          >
+            <Bell className="w-4 h-4" />
+            {notificationsCount > 0 && (
+              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-extrabold w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white">
+                {notificationsCount}
+              </span>
+            )}
+          </button>
+        )}
 
         {/* GAS Script Hub Button */}
-        <button
-          onClick={onOpenGasHub}
-          className="hidden sm:flex bg-white hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 px-2.5 py-2 rounded-lg text-xs font-semibold items-center space-x-1.5 transition-colors shadow-2xs"
-        >
-          <Code2 className="w-3.5 h-3.5 text-[#168A45]" />
-          <span>GAS Hub</span>
-        </button>
+        {!isStaffSelfServiceUser && (
+          <button
+            onClick={onOpenGasHub}
+            className="hidden sm:flex bg-white hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 px-2.5 py-2 rounded-lg text-xs font-semibold items-center space-x-1.5 transition-colors shadow-2xs"
+          >
+            <Code2 className="w-3.5 h-3.5 text-[#168A45]" />
+            <span>GAS Hub</span>
+          </button>
+        )}
 
         {/* User Profile Pill & View Profile Icon */}
         <div className="relative" ref={userMenuRef}>

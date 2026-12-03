@@ -1235,7 +1235,7 @@ class HrStorageService {
         username: suggestedUsername,
         role: 'Staff',
         accessLevel: 'Standard',
-        assignedModules: ['Dashboard', 'HR & Staff Directory', 'Attendance & Leave'],
+        assignedModules: ['Dashboard', 'Attendance & Leave'],
         branchAccess: 'Kochi Corporate HQ',
         accountStatus: 'Active',
       },
@@ -2186,7 +2186,7 @@ class HrStorageService {
           mobile: staff.contactNumber || users[existingIdx].mobile,
           role: userRole,
           userType: staff.systemAccess?.userType || staff.systemAccess?.role || users[existingIdx].userType || 'Staff',
-          assignedModules: staff.systemAccess?.assignedModules || users[existingIdx].assignedModules || ['Dashboard', 'HR & Staff Directory', 'Attendance & Leave'],
+          assignedModules: staff.systemAccess?.assignedModules || users[existingIdx].assignedModules || ['Dashboard', 'Attendance & Leave'],
           branchAccess: staff.systemAccess?.branchAccess || staff.branchLocation || users[existingIdx].branchAccess,
           accessLevel: staff.systemAccess?.accessLevel || users[existingIdx].accessLevel || 'Standard',
           status: isStaffActive && isLoginEnabled ? 'Active' : 'Inactive',
@@ -2206,7 +2206,7 @@ class HrStorageService {
           mobile: staff.contactNumber || '+91 98470 00000',
           role: userRole,
           userType: staff.systemAccess?.userType || staff.systemAccess?.role || 'Staff',
-          assignedModules: staff.systemAccess?.assignedModules || ['Dashboard', 'HR & Staff Directory', 'Attendance & Leave'],
+          assignedModules: staff.systemAccess?.assignedModules || ['Dashboard', 'Attendance & Leave'],
           branchAccess: staff.systemAccess?.branchAccess || staff.branchLocation || 'Kochi Corporate HQ',
           accessLevel: staff.systemAccess?.accessLevel || 'Standard',
           status: isStaffActive ? 'Active' : 'Inactive',
@@ -2245,23 +2245,69 @@ class HrStorageService {
     checkIn?: string,
     checkOut?: string,
     remarks?: string,
-    actorName = 'Admin'
+    actorName = 'Admin',
+    fallbackProfile?: { fullName?: string; department?: string; position?: string }
   ): void {
     const records = this.getStorage<DailyAttendanceRecord[]>(HR_STORAGE_KEYS.ATTENDANCE, initialAttendanceRecords);
-    const staff = this.getStaff().find((s) => s.id === staffId);
-    if (!staff) return;
+    const staff = this.getStaff().find(
+      (s) => s.id === staffId || s.staffId === staffId || s.staffCode === staffId
+    );
+    if (!staff && !fallbackProfile && !checkIn && !checkOut) return;
 
-    const existingIdx = records.findIndex((r) => r.staffId === staffId && r.date === date);
+    const resolvedStaffId = staff?.id || staffId;
+    const resolvedFullName =
+      staff?.fullName ||
+      fallbackProfile?.fullName ||
+      (actorName && actorName !== 'Admin' && actorName !== 'HR Admin' ? actorName : 'Staff Member');
+    const resolvedDepartment = staff?.department || fallbackProfile?.department || 'Operations';
+    const resolvedPosition = staff?.position || fallbackProfile?.position || 'Staff Member';
+
+    const resolvedCheckIn =
+      checkIn !== undefined
+        ? checkIn || undefined
+        : status === 'Present' || status === 'Late'
+        ? '08:30 AM'
+        : undefined;
+    const resolvedCheckOut =
+      checkOut !== undefined
+        ? checkOut || undefined
+        : !checkIn && status === 'Present'
+        ? '04:30 PM'
+        : undefined;
+
+    const computedHours = (() => {
+      if (status === 'Half Day') return 4.0;
+      if (status === 'Absent' || status === 'Leave') return 0;
+      if (resolvedCheckIn && !resolvedCheckOut) return 0;
+      if (resolvedCheckIn && resolvedCheckOut) {
+        try {
+          const parseMins = (t: string) => {
+            const [timePart, modifier] = t.trim().split(' ');
+            let [h, m] = timePart.split(':').map(Number);
+            if (modifier === 'PM' && h < 12) h += 12;
+            if (modifier === 'AM' && h === 12) h = 0;
+            return h * 60 + (m || 0);
+          };
+          const diff = parseMins(resolvedCheckOut) - parseMins(resolvedCheckIn);
+          if (diff > 0) return Math.round((diff / 60) * 10) / 10;
+        } catch {}
+      }
+      return status === 'Present' ? 8.0 : 0;
+    })();
+
+    const existingIdx = records.findIndex(
+      (r) => (r.staffId === resolvedStaffId || r.staffId === staffId) && r.date === date
+    );
     const newRecord: DailyAttendanceRecord = {
-      id: `ATT-${date}-${staffId}`,
-      staffId,
-      staffName: staff.fullName,
-      department: staff.department,
-      position: staff.position,
+      id: `ATT-${date}-${resolvedStaffId}`,
+      staffId: resolvedStaffId,
+      staffName: resolvedFullName,
+      department: resolvedDepartment,
+      position: resolvedPosition,
       date,
-      checkIn: checkIn || (status === 'Present' || status === 'Late' ? '08:30 AM' : undefined),
-      checkOut: checkOut || (status === 'Present' ? '04:30 PM' : undefined),
-      workingHours: status === 'Present' ? 8.0 : status === 'Half Day' ? 4.0 : 0,
+      checkIn: resolvedCheckIn,
+      checkOut: resolvedCheckOut,
+      workingHours: computedHours,
       status,
       remarks,
     };
@@ -2276,9 +2322,9 @@ class HrStorageService {
 
     // Update staff member's today attendance status if date is today
     const today = new Date().toISOString().split('T')[0];
-    if (date === today) {
+    if (date === today && staff) {
       const staffList = this.getStaff();
-      const s = staffList.find((item) => item.id === staffId);
+      const s = staffList.find((item) => item.id === staff.id);
       if (s) {
         s.todayAttendanceStatus = status === 'Leave' ? 'On Leave' : status;
         this.setStorage(HR_STORAGE_KEYS.STAFF, staffList);
@@ -2286,7 +2332,7 @@ class HrStorageService {
       }
     }
 
-    this.addActivity(actorName, 'HR Admin', `Marked Attendance: ${status}`, 'Attendance', `${staff.fullName} on ${date}`);
+    this.addActivity(actorName, 'HR Admin', `Marked Attendance: ${status}`, 'Attendance', `${resolvedFullName} on ${date}`);
   }
 
   public bulkMarkAttendance(date: string, status: AttendanceStatus, actorName = 'Admin'): void {
@@ -2300,48 +2346,69 @@ class HrStorageService {
   public getTodayAttendance(staffId: string): DailyAttendanceRecord | undefined {
     const today = new Date().toISOString().split('T')[0];
     const records = this.getAttendanceRecords();
-    return records.find((r) => r.staffId === staffId && r.date === today);
+    const staff = this.getStaff().find(
+      (s) => s.id === staffId || s.staffId === staffId || s.staffCode === staffId
+    );
+    return records.find(
+      (r) => (r.staffId === staffId || (staff && r.staffId === staff.id)) && r.date === today
+    );
   }
 
-  public checkInStaff(staffId: string, locationOrNotes?: string): DailyAttendanceRecord | null {
+  public checkInStaff(
+    staffId: string,
+    locationOrNotes?: string,
+    fallbackProfile?: { fullName?: string; department?: string; position?: string }
+  ): DailyAttendanceRecord | null {
     const today = new Date().toISOString().split('T')[0];
     const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-    const staff = this.getStaff().find((s) => s.id === staffId);
-    if (!staff) return null;
+    const staff = this.getStaff().find(
+      (s) => s.id === staffId || s.staffId === staffId || s.staffCode === staffId
+    );
+    const resolvedId = staff?.id || staffId;
+    const resolvedName = staff?.fullName || fallbackProfile?.fullName || 'Staff Member';
 
     this.markAttendance(
-      staffId,
+      resolvedId,
       today,
       'Present',
       nowTime,
       undefined,
       locationOrNotes || 'Self Check-In via Staff Dashboard',
-      staff.fullName
+      resolvedName,
+      fallbackProfile
     );
 
-    return this.getTodayAttendance(staffId) || null;
+    return this.getTodayAttendance(resolvedId) || null;
   }
 
-  public checkOutStaff(staffId: string, remarks?: string): DailyAttendanceRecord | null {
+  public checkOutStaff(
+    staffId: string,
+    remarks?: string,
+    fallbackProfile?: { fullName?: string; department?: string; position?: string }
+  ): DailyAttendanceRecord | null {
     const today = new Date().toISOString().split('T')[0];
     const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-    const staff = this.getStaff().find((s) => s.id === staffId);
-    if (!staff) return null;
+    const staff = this.getStaff().find(
+      (s) => s.id === staffId || s.staffId === staffId || s.staffCode === staffId
+    );
+    const resolvedId = staff?.id || staffId;
+    const resolvedName = staff?.fullName || fallbackProfile?.fullName || 'Staff Member';
 
-    const existing = this.getTodayAttendance(staffId);
+    const existing = this.getTodayAttendance(resolvedId);
     const checkInTime = existing?.checkIn || '09:00 AM';
 
     this.markAttendance(
-      staffId,
+      resolvedId,
       today,
       existing?.status || 'Present',
       checkInTime,
       nowTime,
       remarks || existing?.remarks || 'Self Check-Out via Staff Dashboard',
-      staff.fullName
+      resolvedName,
+      fallbackProfile
     );
 
-    return this.getTodayAttendance(staffId) || null;
+    return this.getTodayAttendance(resolvedId) || null;
   }
 
   // --- LEAVE MANAGEMENT ---

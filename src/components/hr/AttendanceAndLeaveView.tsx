@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Clock,
   CalendarX,
@@ -89,11 +89,31 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
   const [statusFilter, setStatusFilter] = useState('All');
   const [selectedStaffForHeatmap, setSelectedStaffForHeatmap] = useState<StaffMember | null>(null);
 
+  const isStaffSelfServiceOnly = useMemo(() => {
+    if (!currentUser) return false;
+    const isElevated =
+      currentUser.role === 'Admin' ||
+      currentUser.role === 'Manager' ||
+      currentUser.accessLevel === 'Manager' ||
+      currentUser.accessLevel === 'Administrator' ||
+      currentUser.accessLevel === 'Super Admin';
+    return (currentUser.role === 'Staff' || currentUser.userType === 'Staff') && !isElevated;
+  }, [currentUser]);
+
+  useEffect(() => {
+    if (isStaffSelfServiceOnly && activeTab !== 'attendance' && activeTab !== 'leave-requests') {
+      setActiveTab('attendance');
+    }
+  }, [isStaffSelfServiceOnly, activeTab]);
+
   // Resolve logged-in staff member for Self-Service Punching and Leave Application
   const loggedInStaff = useMemo(() => {
     if (!currentUser) return null;
     return (
-      staff.find((s) => s.id === currentUser.staffId) ||
+      staff.find(
+        (s) =>
+          (currentUser.staffId && (s.id === currentUser.staffId || s.staffId === currentUser.staffId || s.staffCode === currentUser.staffId))
+      ) ||
       staff.find(
         (s) =>
           (s.systemAccess?.username && s.systemAccess.username.toLowerCase() === currentUser.userId?.toLowerCase()) ||
@@ -105,23 +125,37 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
     );
   }, [currentUser, staff]);
 
+  const selfStaffIdentity = useMemo(() => {
+    if (loggedInStaff) return loggedInStaff;
+    if (!currentUser) return null;
+    return {
+      id: currentUser.staffId || currentUser.id,
+      staffCode: currentUser.staffId || currentUser.id,
+      fullName: currentUser.name || 'Staff Member',
+      department: currentUser.department || 'Operations',
+      position: 'Staff Member',
+      branchLocation: currentUser.branchAccess || 'Kochi Corporate HQ',
+      profilePhoto: currentUser.avatar,
+    } as StaffMember;
+  }, [loggedInStaff, currentUser]);
+
   const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
   const myTodayRecord = useMemo(() => {
-    if (!loggedInStaff) return null;
-    return attendance.find((a) => a.staffId === loggedInStaff.id && a.date === todayStr);
-  }, [loggedInStaff, attendance, todayStr]);
+    if (!selfStaffIdentity) return null;
+    return attendance.find((a) => a.staffId === selfStaffIdentity.id && a.date === todayStr);
+  }, [selfStaffIdentity, attendance, todayStr]);
 
   const [punchFeedback, setPunchFeedback] = useState<string | null>(null);
 
   const handleSelfPunchIn = () => {
-    if (!loggedInStaff) return;
+    if (!selfStaffIdentity) return;
     const nowTime = new Date().toLocaleTimeString('en-US', {
       hour: '2-digit',
       minute: '2-digit',
       hour12: true,
     });
     onMarkAttendance(
-      loggedInStaff.id,
+      selfStaffIdentity.id,
       todayStr,
       'Present',
       nowTime,
@@ -133,14 +167,14 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
   };
 
   const handleSelfPunchOut = () => {
-    if (!loggedInStaff || !myTodayRecord) return;
+    if (!selfStaffIdentity || !myTodayRecord) return;
     const nowTime = new Date().toLocaleTimeString('en-US', {
       hour: '2-digit',
       minute: '2-digit',
       hour12: true,
     });
     onMarkAttendance(
-      loggedInStaff.id,
+      selfStaffIdentity.id,
       todayStr,
       myTodayRecord.status || 'Present',
       myTodayRecord.checkIn || '08:30 AM',
@@ -156,7 +190,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [leaveForm, setLeaveForm] = useState<Partial<LeaveRequest>>({
-    staffId: staff[0]?.id || '',
+    staffId: selfStaffIdentity?.id || staff[0]?.id || '',
     leaveType: 'Casual Leave',
     fromDate: new Date().toISOString().split('T')[0],
     toDate: new Date().toISOString().split('T')[0],
@@ -165,8 +199,9 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
     substituteStaff: '',
   });
 
-  const selectedStaffId = leaveForm.staffId || staff[0]?.id || '';
-  const selectedStaff = staff.find((s) => s.id === selectedStaffId) || staff[0];
+  const selectedStaffId = leaveForm.staffId || selfStaffIdentity?.id || staff[0]?.id || '';
+  const selectedStaff =
+    staff.find((s) => s.id === selectedStaffId) || selfStaffIdentity || staff[0];
 
   // Dynamic Validation Layer: Checks requested leave duration against available balance
   const validation: LeaveValidationResult = useMemo(() => {
@@ -194,14 +229,17 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
   ]);
 
   const handleOpenApplyLeave = (targetStaffId?: string, defaultDate?: string) => {
-    const defaultStaff = loggedInStaff || staff[0];
-    const st = (targetStaffId ? staff.find((s) => s.id === targetStaffId) : defaultStaff) || staff[0];
+    const defaultStaff = selfStaffIdentity || staff[0];
+    const resolvedTargetId = isStaffSelfServiceOnly ? selfStaffIdentity?.id : targetStaffId;
+    const st =
+      (resolvedTargetId ? staff.find((s) => s.id === resolvedTargetId) : defaultStaff) ||
+      defaultStaff;
     const targetDate = defaultDate || new Date().toISOString().split('T')[0];
     setLeaveForm({
       staffId: st?.id || '',
-      staffName: st?.fullName || '',
-      department: st?.department || '',
-      position: st?.position || '',
+      staffName: st?.fullName || currentUser?.name || '',
+      department: st?.department || currentUser?.department || 'Operations',
+      position: st?.position || 'Staff Member',
       leaveType: 'Casual Leave',
       fromDate: targetDate,
       toDate: targetDate,
@@ -223,6 +261,37 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
       toDate: newTo,
     });
   };
+
+  // Own leave requests for staff self-service
+  const myLeaveRequests = useMemo(() => {
+    if (!selfStaffIdentity && !currentUser) return [];
+    const ids = new Set(
+      [selfStaffIdentity?.id, currentUser?.staffId, currentUser?.id]
+        .filter(Boolean)
+        .map((x) => String(x).toLowerCase())
+    );
+    const names = new Set(
+      [selfStaffIdentity?.fullName, currentUser?.name]
+        .filter(Boolean)
+        .map((x) => String(x).trim().toLowerCase())
+    );
+    return leaveRequests.filter((req) => {
+      const idMatch = req.staffId && ids.has(String(req.staffId).toLowerCase());
+      const nameMatch = req.staffName && names.has(String(req.staffName).trim().toLowerCase());
+      return idMatch || nameMatch;
+    });
+  }, [leaveRequests, selfStaffIdentity, currentUser]);
+
+  const visibleLeaveRequests = isStaffSelfServiceOnly ? myLeaveRequests : leaveRequests;
+
+  // Own attendance records sorted newest first for staff self-service
+  const myAttendanceHistory = useMemo(() => {
+    if (!selfStaffIdentity) return [];
+    const mine = attendance
+      .filter((r) => r.staffId === selfStaffIdentity.id)
+      .sort((a, b) => b.date.localeCompare(a.date));
+    return mine.filter((r) => statusFilter === 'All' || r.status === statusFilter);
+  }, [attendance, selfStaffIdentity, statusFilter]);
 
   // Calculate stats for selected date
   const recordsForDate = attendance.filter((r) => r.date === selectedDate);
@@ -252,10 +321,10 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
           {/* User Identity & Live Date */}
           <div className="flex items-start sm:items-center space-x-3.5">
             <div className="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
-              {loggedInStaff?.profilePhoto ? (
+              {selfStaffIdentity?.profilePhoto ? (
                 <img
-                  src={loggedInStaff.profilePhoto}
-                  alt={loggedInStaff.fullName}
+                  src={selfStaffIdentity.profilePhoto}
+                  alt={selfStaffIdentity.fullName}
                   className="w-full h-full object-cover"
                 />
               ) : (
@@ -263,11 +332,10 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
               )}
             </div>
             <div>
-              <div className="flex items-center space-x-2 flex-wrap">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300 bg-white/10 px-2 py-0.5 rounded-md border border-white/10">
-                  Staff Self-Service Access
-                </span>
-                <span className="text-xs text-emerald-200">
+              <div className="flex items-center space-x-2 text-xs text-emerald-200 flex-wrap">
+                <span className="font-semibold text-emerald-100">Staff Self-Service</span>
+                <span aria-hidden="true">·</span>
+                <span>
                   {new Date().toLocaleDateString('en-US', {
                     weekday: 'long',
                     year: 'numeric',
@@ -276,50 +344,51 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                   })}
                 </span>
               </div>
-              <h2 className="text-base sm:text-lg font-black tracking-tight mt-1">
-                {loggedInStaff ? loggedInStaff.fullName : currentUser?.name || 'Staff Member'}
+              <h2 className="text-base sm:text-lg font-black tracking-tight mt-0.5">
+                {selfStaffIdentity ? selfStaffIdentity.fullName : currentUser?.name || 'Staff Member'}
               </h2>
               <p className="text-xs text-emerald-100/80 flex items-center gap-1.5 mt-0.5 flex-wrap">
-                <span>ID: {loggedInStaff?.staffCode || loggedInStaff?.id || currentUser?.staffId || 'CB-STAFF'}</span>
-                <span>•</span>
-                <span>{loggedInStaff?.department || 'Operations'}</span>
-                <span>•</span>
-                <span className="flex items-center gap-0.5 text-emerald-200">
+                <span className="font-mono tabular-nums">
+                  ID: {selfStaffIdentity?.staffCode || selfStaffIdentity?.id || currentUser?.staffId || 'CB-STAFF'}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>{selfStaffIdentity?.department || 'Operations'}</span>
+                <span aria-hidden="true">·</span>
+                <span className="flex items-center gap-1 text-emerald-200">
                   <MapPin className="w-3 h-3" />
-                  {loggedInStaff?.branchLocation || 'Kochi Corporate HQ'}
+                  {selfStaffIdentity?.branchLocation || 'Kochi Corporate HQ'}
                 </span>
               </p>
             </div>
           </div>
 
-          {/* Action Hub: Punch In/Out & Apply Leave */}
+          {/* Action Hub: Punch In/Out & Submit Leave Request */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Punch In / Out Button */}
             {!myTodayRecord?.checkIn ? (
               <button
                 type="button"
                 onClick={handleSelfPunchIn}
-                className="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-98 text-slate-950 font-black text-xs flex items-center space-x-2 shadow-md transition-all cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-98 text-slate-950 font-black text-xs flex items-center space-x-2 shadow-md transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Fingerprint className="w-4 h-4 text-emerald-950" />
-                <span>Punch In (Check-In)</span>
+                <span>Mark Attendance In</span>
               </button>
             ) : !myTodayRecord?.checkOut ? (
               <div className="flex items-center space-x-2 bg-white/10 border border-white/20 p-1.5 rounded-xl">
                 <div className="px-2.5 py-1 text-left">
-                  <div className="text-[10px] text-emerald-200 font-medium">In: {myTodayRecord.checkIn}</div>
-                  <div className="text-[11px] font-bold text-white flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    On Duty
+                  <div className="text-[10px] text-emerald-200 font-medium font-mono tabular-nums">
+                    In: {myTodayRecord.checkIn}
                   </div>
+                  <div className="text-[11px] font-bold text-white">On Duty</div>
                 </div>
                 <button
                   type="button"
                   onClick={handleSelfPunchOut}
-                  className="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 active:scale-98 text-slate-950 font-bold text-xs flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 active:scale-98 text-slate-950 font-bold text-xs flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span>Punch Out</span>
+                  <span>Mark Attendance Out</span>
                 </button>
               </div>
             ) : (
@@ -328,34 +397,36 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                   <CheckCircle2 className="w-3 h-3 text-emerald-300" />
                   Shift Completed Today
                 </div>
-                <div className="text-xs font-bold text-white mt-0.5">
-                  In: {myTodayRecord.checkIn} • Out: {myTodayRecord.checkOut}
+                <div className="text-xs font-bold text-white mt-0.5 font-mono tabular-nums">
+                  In: {myTodayRecord.checkIn} · Out: {myTodayRecord.checkOut}
                 </div>
               </div>
             )}
 
-            {/* View Monthly Attendance Heatmap Button */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('my-heatmap')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all cursor-pointer shadow-xs ${
-                activeTab === 'my-heatmap'
-                  ? 'bg-emerald-400 text-slate-950 font-black shadow-md'
-                  : 'bg-white/15 hover:bg-white/25 active:scale-98 text-white border border-white/30'
-              }`}
-            >
-              <Sparkles className="w-4 h-4 text-emerald-300" />
-              <span>My Attendance Heatmap</span>
-            </button>
+            {/* View Monthly Attendance Heatmap Button (Admin/Manager only) */}
+            {!isStaffSelfServiceOnly && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('my-heatmap')}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0 ${
+                  activeTab === 'my-heatmap'
+                    ? 'bg-emerald-400 text-slate-950 font-black shadow-md'
+                    : 'bg-white/15 hover:bg-white/25 active:scale-98 text-white border border-white/30'
+                }`}
+              >
+                <Sparkles className="w-4 h-4 text-emerald-300" />
+                <span>My Attendance Heatmap</span>
+              </button>
+            )}
 
-            {/* Apply Leave Request Button */}
+            {/* Submit Leave Request Button */}
             <button
               type="button"
-              onClick={() => handleOpenApplyLeave(loggedInStaff?.id)}
-              className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-98 text-white border border-white/30 font-bold text-xs flex items-center space-x-2 transition-all cursor-pointer shadow-xs"
+              onClick={() => handleOpenApplyLeave(selfStaffIdentity?.id)}
+              className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-98 text-white border border-white/30 font-bold text-xs flex items-center space-x-2 transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0"
             >
               <CalendarCheck className="w-4 h-4 text-emerald-300" />
-              <span>Apply For Leave</span>
+              <span>Submit Leave Request</span>
             </button>
           </div>
         </div>
@@ -374,63 +445,59 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
         <div className="flex items-center space-x-1.5 flex-wrap gap-y-1">
           <button
             onClick={() => setActiveTab('attendance')}
-            className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'attendance'
                 ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
             <Clock className="w-4 h-4 text-[#168A45]" />
-            <span>Daily Biometric Attendance</span>
+            <span>{isStaffSelfServiceOnly ? 'Mark My Attendance' : 'Daily Biometric Attendance'}</span>
           </button>
 
-          <button
-            onClick={() => setActiveTab('my-heatmap')}
-            className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'my-heatmap'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <Sparkles className="w-4 h-4 text-[#168A45]" />
-            <span>My Monthly Heatmap</span>
-            <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full border border-emerald-300">
-              Personal
-            </span>
-          </button>
+          {!isStaffSelfServiceOnly && (
+            <>
+              <button
+                onClick={() => setActiveTab('my-heatmap')}
+                className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'my-heatmap'
+                    ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                    : 'text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                <Sparkles className="w-4 h-4 text-[#168A45]" />
+                <span>My Monthly Heatmap</span>
+              </button>
 
-          <button
-            onClick={() => setActiveTab('leave-calendar')}
-            className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'leave-calendar'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <Calendar className="w-4 h-4 text-[#168A45]" />
-            <span>Team Leave Calendar</span>
-            {leaveRequests.filter((l) => l.status === 'Approved').length > 0 && (
-              <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-full border border-emerald-300">
-                {leaveRequests.filter((l) => l.status === 'Approved').length}
-              </span>
-            )}
-          </button>
+              <button
+                onClick={() => setActiveTab('leave-calendar')}
+                className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'leave-calendar'
+                    ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                    : 'text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                <Calendar className="w-4 h-4 text-[#168A45]" />
+                <span>Team Leave Calendar</span>
+              </button>
 
-          <button
-            onClick={() => setActiveTab('heatmap')}
-            className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'heatmap'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <LayoutGrid className="w-4 h-4 text-[#168A45]" />
-            <span>Weekly Attendance Heatmap</span>
-          </button>
+              <button
+                onClick={() => setActiveTab('heatmap')}
+                className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'heatmap'
+                    ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                    : 'text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                <LayoutGrid className="w-4 h-4 text-[#168A45]" />
+                <span>Weekly Attendance Heatmap</span>
+              </button>
+            </>
+          )}
 
           <button
             onClick={() => setActiveTab('leave-requests')}
-            className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'leave-requests'
                 ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
@@ -438,37 +505,152 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
           >
             <CalendarX className="w-4 h-4 text-[#168A45]" />
             <span>
-              Leave Requests (
-              {leaveRequests.filter((l) => l.status === 'Pending').length} Pending)
+              {isStaffSelfServiceOnly
+                ? `Submit Leave Request (${visibleLeaveRequests.filter((l) => l.status === 'Pending').length} Pending)`
+                : `Leave Requests (${visibleLeaveRequests.filter((l) => l.status === 'Pending').length} Pending)`}
             </span>
           </button>
 
-          <button
-            onClick={() => setActiveTab('leave-balances')}
-            className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'leave-balances'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <FileText className="w-4 h-4 text-[#168A45]" />
-            <span>Staff Leave Balances</span>
-          </button>
+          {!isStaffSelfServiceOnly && (
+            <button
+              onClick={() => setActiveTab('leave-balances')}
+              className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                activeTab === 'leave-balances'
+                  ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                  : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              <FileText className="w-4 h-4 text-[#168A45]" />
+              <span>Staff Leave Balances</span>
+            </button>
+          )}
         </div>
 
-        {(activeTab === 'leave-requests' || activeTab === 'leave-balances' || activeTab === 'leave-calendar' || activeTab === 'my-heatmap') && (
+        {(activeTab === 'leave-requests' || (!isStaffSelfServiceOnly && (activeTab === 'leave-balances' || activeTab === 'leave-calendar' || activeTab === 'my-heatmap'))) && (
           <button
-            onClick={() => handleOpenApplyLeave()}
-            className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+            onClick={() => handleOpenApplyLeave(selfStaffIdentity?.id)}
+            className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
-            <span>Apply Leave</span>
+            <span>{isStaffSelfServiceOnly ? 'Submit Leave Request' : 'Apply Leave'}</span>
           </button>
         )}
       </div>
 
-      {/* SUB-TAB 1: DAILY BIOMETRIC ATTENDANCE */}
+      {/* SUB-TAB 1: ATTENDANCE */}
       {activeTab === 'attendance' && (
+        isStaffSelfServiceOnly ? (
+          <div className="space-y-4">
+            {/* Staff Self-Service Attendance Summary & Punch Controls */}
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900">Today's Attendance Status</h3>
+                <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
+                  {myTodayRecord?.checkIn
+                    ? `Checked In: ${myTodayRecord.checkIn}${myTodayRecord.checkOut ? ` · Checked Out: ${myTodayRecord.checkOut}` : ' · Shift Active'}`
+                    : 'Not punched in yet today. Use Mark Attendance In to begin your shift.'}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {!myTodayRecord?.checkIn ? (
+                  <button
+                    type="button"
+                    onClick={handleSelfPunchIn}
+                    className="px-4 py-2 rounded-xl bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold text-xs flex items-center space-x-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Fingerprint className="w-4 h-4" />
+                    <span>Mark Attendance In</span>
+                  </button>
+                ) : !myTodayRecord?.checkOut ? (
+                  <button
+                    type="button"
+                    onClick={handleSelfPunchOut}
+                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center space-x-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Mark Attendance Out</span>
+                  </button>
+                ) : (
+                  <span className="text-xs font-semibold text-emerald-700">
+                    Attendance Completed ({myTodayRecord.workingHours || 8} hrs)
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Personal Attendance Log */}
+            <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+              <div className="px-4 py-3 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3 bg-slate-50/60">
+                <div>
+                  <h4 className="text-xs font-bold text-slate-800">My Attendance History</h4>
+                  <p className="text-[11px] text-slate-500">Your recorded check-in and check-out entries</p>
+                </div>
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 bg-white"
+                >
+                  <option value="All">All Statuses</option>
+                  <option value="Present">Present</option>
+                  <option value="Late">Late</option>
+                  <option value="Half Day">Half Day</option>
+                  <option value="Leave">Leave</option>
+                  <option value="Absent">Absent</option>
+                </select>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-600">
+                  <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200/80 text-[11px]">
+                    <tr>
+                      <th className="px-4 py-3">Date</th>
+                      <th className="px-4 py-3">Check-In</th>
+                      <th className="px-4 py-3">Check-Out</th>
+                      <th className="px-4 py-3">Working Hours</th>
+                      <th className="px-4 py-3">Status</th>
+                      <th className="px-4 py-3">Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {myAttendanceHistory.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                          No attendance logs recorded yet. Click <strong>Mark Attendance In</strong> above to log today's attendance.
+                        </td>
+                      </tr>
+                    ) : (
+                      myAttendanceHistory.map((rec) => (
+                        <tr key={rec.id || `${rec.staffId}-${rec.date}`} className="hover:bg-slate-50/70 transition-colors">
+                          <td className="px-4 py-3 font-mono tabular-nums font-semibold text-slate-900">{rec.date}</td>
+                          <td className="px-4 py-3 font-mono tabular-nums text-slate-800">{rec.checkIn || '—'}</td>
+                          <td className="px-4 py-3 font-mono tabular-nums text-slate-700">{rec.checkOut || '—'}</td>
+                          <td className="px-4 py-3 font-mono tabular-nums font-semibold text-slate-800">
+                            {rec.workingHours !== undefined ? `${rec.workingHours} hrs` : rec.status === 'Present' ? '8.0 hrs' : '0.0 hrs'}
+                          </td>
+                          <td className="px-4 py-3 font-semibold">
+                            <span
+                              className={
+                                rec.status === 'Present'
+                                  ? 'text-emerald-700'
+                                  : rec.status === 'Late'
+                                  ? 'text-amber-700'
+                                  : rec.status === 'Leave'
+                                  ? 'text-blue-700'
+                                  : 'text-rose-700'
+                              }
+                            >
+                              {rec.status}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 text-slate-500">{rec.remarks || '—'}</td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        ) : (
         <div className="space-y-4">
           {/* Quick Jump to My Monthly Heatmap Banner */}
           <div className="bg-gradient-to-r from-emerald-50 via-teal-50 to-white border border-emerald-200/80 rounded-2xl p-3.5 px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
@@ -481,7 +663,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                   Track Your Personal Attendance Patterns
                 </h4>
                 <p className="text-[11px] text-slate-500">
-                  View daily status (Present, Late, Leave, Absent), hours worked, and monthly compliance metrics for {loggedInStaff?.fullName || 'your profile'}.
+                  View daily status (Present, Late, Leave, Absent), hours worked, and monthly compliance metrics for {selfStaffIdentity?.fullName || 'your profile'}.
                 </p>
               </div>
             </div>
@@ -662,10 +844,11 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
             onMarkAttendance={onMarkAttendance}
           />
         </div>
+        )
       )}
 
       {/* SUB-TAB: USER MONTHLY ATTENDANCE HEATMAP (LOGGED-IN USER) */}
-      {activeTab === 'my-heatmap' && (
+      {activeTab === 'my-heatmap' && !isStaffSelfServiceOnly && (
         <UserMonthlyAttendanceHeatmap
           staffMember={selectedStaffForHeatmap || loggedInStaff || staff[0] || null}
           allStaff={staff}
@@ -677,7 +860,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
       )}
 
       {/* SUB-TAB: WEEKLY ATTENDANCE HEATMAP */}
-      {activeTab === 'heatmap' && (
+      {activeTab === 'heatmap' && !isStaffSelfServiceOnly && (
         <WeeklyAttendanceHeatmap
           staff={staff}
           attendance={attendance}
@@ -687,7 +870,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
       )}
 
       {/* SUB-TAB: TEAM LEAVE & AVAILABILITY CALENDAR */}
-      {activeTab === 'leave-calendar' && (
+      {activeTab === 'leave-calendar' && !isStaffSelfServiceOnly && (
         <TeamLeaveCalendar
           staff={staff}
           leaveRequests={leaveRequests}
@@ -698,91 +881,134 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
       {/* SUB-TAB 2: LEAVE REQUESTS */}
       {activeTab === 'leave-requests' && (
         <div className="space-y-4">
-          {/* Quick Switch to Calendar Header */}
+          {/* Header Bar */}
           <div className="bg-white p-3 px-4 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center space-x-2">
-              <span className="font-bold text-slate-800 text-xs">Leave Requests Management</span>
-              <span className="text-[11px] text-slate-400">• Review, approve, and track staff leaves</span>
+              <span className="font-bold text-slate-800 text-xs">
+                {isStaffSelfServiceOnly ? 'My Leave Requests' : 'Leave Requests Management'}
+              </span>
+              <span className="text-[11px] text-slate-400">
+                {isStaffSelfServiceOnly
+                  ? '· Submit your leave request and view approval status'
+                  : '· Review, approve, and track staff leaves'}
+              </span>
             </div>
-            <button
-              onClick={() => setActiveTab('leave-calendar')}
-              className="flex items-center space-x-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-2xs"
-            >
-              <Calendar className="w-3.5 h-3.5 text-[#168A45]" />
-              <span>View Team Availability Calendar →</span>
-            </button>
+            {isStaffSelfServiceOnly ? (
+              <button
+                type="button"
+                onClick={() => handleOpenApplyLeave(selfStaffIdentity?.id)}
+                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Submit Leave Request</span>
+              </button>
+            ) : (
+              <button
+                onClick={() => setActiveTab('leave-calendar')}
+                className="flex items-center space-x-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-2xs"
+              >
+                <Calendar className="w-3.5 h-3.5 text-[#168A45]" />
+                <span>View Team Availability Calendar →</span>
+              </button>
+            )}
           </div>
 
           <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-600">
-                <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200/80 uppercase text-[10px] tracking-wider">
+                <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200/80 text-[11px]">
                   <tr>
                     <th className="px-4 py-3">Request ID</th>
-                    <th className="px-4 py-3">Staff Member</th>
+                    {!isStaffSelfServiceOnly && <th className="px-4 py-3">Staff Member</th>}
                     <th className="px-4 py-3">Leave Type</th>
                     <th className="px-4 py-3">Duration (From - To)</th>
                     <th className="px-4 py-3 text-center">Days</th>
                     <th className="px-4 py-3">Reason</th>
-                    <th className="px-4 py-3">Substitute Staff</th>
+                    <th className="px-4 py-3">Handover / Substitute</th>
                     <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3 text-right">Approval Actions</th>
+                    <th className="px-4 py-3 text-right">
+                      {isStaffSelfServiceOnly ? 'Review Remarks' : 'Approval Actions'}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {leaveRequests.map((req) => (
-                    <tr key={req.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-4 py-3 font-bold text-slate-900">{req.id}</td>
-                      <td className="px-4 py-3">
-                        <div className="font-bold text-slate-900">{req.staffName}</div>
-                        <div className="text-[10px] text-slate-400">
-                          {req.position} • {req.department}
+                  {visibleLeaveRequests.length === 0 ? (
+                    <tr>
+                      <td colSpan={isStaffSelfServiceOnly ? 8 : 9} className="px-4 py-8 text-center text-slate-500">
+                        <div className="space-y-2">
+                          <p>No leave requests submitted yet.</p>
+                          <button
+                            type="button"
+                            onClick={() => handleOpenApplyLeave(selfStaffIdentity?.id)}
+                            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            <span>Submit Leave Request</span>
+                          </button>
                         </div>
                       </td>
-                      <td className="px-4 py-3 font-semibold text-slate-800">{req.leaveType}</td>
-                      <td className="px-4 py-3 text-slate-700">
-                        {req.fromDate} to {req.toDate}
-                      </td>
-                      <td className="px-4 py-3 text-center font-bold text-slate-900">{req.numberOfDays}</td>
-                      <td className="px-4 py-3 text-slate-600 max-w-[200px] truncate">{req.reason}</td>
-                      <td className="px-4 py-3 text-slate-500">{req.substituteStaff || '—'}</td>
-                      <td className="px-4 py-3">
-                        <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            req.status === 'Approved'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : req.status === 'Rejected'
-                              ? 'bg-rose-100 text-rose-800'
-                              : 'bg-amber-100 text-amber-800'
-                          }`}
-                        >
-                          {req.status}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        {req.status === 'Pending' ? (
-                          <div className="flex items-center justify-end space-x-1.5">
-                            <button
-                              onClick={() => onUpdateLeaveStatus(req.id, 'Approved')}
-                              className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs"
-                            >
-                              Approve
-                            </button>
-                            <button
-                              onClick={() => onUpdateLeaveStatus(req.id, 'Rejected', 'Company schedule priority')}
-                              className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold transition-all cursor-pointer"
-                            >
-                              Reject
-                            </button>
-                          </div>
-                        ) : (
-                          <span className="text-[11px] text-slate-400">
-                            Actioned by {req.approvedBy || 'Admin'}
-                          </span>
-                        )}
-                      </td>
                     </tr>
-                  ))}
+                  ) : (
+                    visibleLeaveRequests.map((req) => (
+                      <tr key={req.id} className="hover:bg-slate-50/70 transition-colors">
+                        <td className="px-4 py-3 font-mono tabular-nums font-bold text-slate-900">{req.id}</td>
+                        {!isStaffSelfServiceOnly && (
+                          <td className="px-4 py-3">
+                            <div className="font-bold text-slate-900">{req.staffName}</div>
+                            <div className="text-[10px] text-slate-400">
+                              {req.position} · {req.department}
+                            </div>
+                          </td>
+                        )}
+                        <td className="px-4 py-3 font-semibold text-slate-800">{req.leaveType}</td>
+                        <td className="px-4 py-3 font-mono tabular-nums text-slate-700">
+                          {req.fromDate} to {req.toDate}
+                        </td>
+                        <td className="px-4 py-3 text-center font-mono tabular-nums font-bold text-slate-900">
+                          {req.numberOfDays}
+                        </td>
+                        <td className="px-4 py-3 text-slate-600 max-w-[220px] truncate">{req.reason}</td>
+                        <td className="px-4 py-3 text-slate-500">{req.substituteStaff || '—'}</td>
+                        <td className="px-4 py-3 font-semibold">
+                          <span
+                            className={
+                              req.status === 'Approved'
+                                ? 'text-emerald-700'
+                                : req.status === 'Rejected'
+                                ? 'text-rose-700'
+                                : 'text-amber-700'
+                            }
+                          >
+                            {req.status}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-right">
+                          {!isStaffSelfServiceOnly && req.status === 'Pending' ? (
+                            <div className="flex items-center justify-end space-x-1.5">
+                              <button
+                                onClick={() => onUpdateLeaveStatus(req.id, 'Approved')}
+                                className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs"
+                              >
+                                Approve
+                              </button>
+                              <button
+                                onClick={() => onUpdateLeaveStatus(req.id, 'Rejected', 'Company schedule priority')}
+                                className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold transition-all cursor-pointer"
+                              >
+                                Reject
+                              </button>
+                            </div>
+                          ) : (
+                            <span className="text-[11px] text-slate-500">
+                              {req.status === 'Pending'
+                                ? 'Pending Manager Review'
+                                : `Actioned by ${req.approvedBy || 'Admin'}`}
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
@@ -791,7 +1017,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
       )}
 
       {/* SUB-TAB 3: LEAVE BALANCES */}
-      {activeTab === 'leave-balances' && (
+      {activeTab === 'leave-balances' && !isStaffSelfServiceOnly && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
             <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50">
@@ -914,30 +1140,34 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
             <div className="space-y-4 pt-4">
               {/* Staff Member Selector & Profile Card */}
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">Select Staff Member</label>
-                <div className="flex items-center space-x-2">
-                  <select
-                    value={leaveForm.staffId}
-                    onChange={(e) => {
-                      const st = staff.find((s) => s.id === e.target.value);
-                      setLeaveForm({
-                        ...leaveForm,
-                        staffId: e.target.value,
-                        staffName: st?.fullName,
-                        department: st?.department,
-                        position: st?.position,
-                      });
-                      setSubmitError(null);
-                    }}
-                    className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-[#168A45]"
-                  >
-                    {staff.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.fullName} ({s.position} — {s.department})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <label className="font-semibold text-slate-700 block mb-1">
+                  {isStaffSelfServiceOnly ? 'Applicant Staff Profile' : 'Select Staff Member'}
+                </label>
+                {!isStaffSelfServiceOnly && (
+                  <div className="flex items-center space-x-2">
+                    <select
+                      value={leaveForm.staffId}
+                      onChange={(e) => {
+                        const st = staff.find((s) => s.id === e.target.value);
+                        setLeaveForm({
+                          ...leaveForm,
+                          staffId: e.target.value,
+                          staffName: st?.fullName,
+                          department: st?.department,
+                          position: st?.position,
+                        });
+                        setSubmitError(null);
+                      }}
+                      className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-[#168A45]"
+                    >
+                      {staff.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.fullName} ({s.position} — {s.department})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 {selectedStaff && (
                   <div className="mt-2 p-2.5 bg-slate-50 rounded-xl border border-slate-200/70 flex items-center justify-between text-[11px]">
                     <div className="flex items-center space-x-2">
@@ -946,10 +1176,10 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                       </div>
                       <div>
                         <span className="font-bold text-slate-900">{selectedStaff.fullName}</span>
-                        <span className="text-slate-400 ml-1.5">ID: {selectedStaff.id}</span>
+                        <span className="text-slate-400 ml-1.5 font-mono tabular-nums">ID: {selectedStaff.id}</span>
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-medium">
+                    <span className="text-slate-600 font-medium">
                       {selectedStaff.department}
                     </span>
                   </div>
@@ -1334,14 +1564,17 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                       setSubmitError(validation.errors[0] || 'Cannot submit: Leave balance exceeded.');
                       return;
                     }
-                    const targetStaff = staff.find((s) => s.id === leaveForm.staffId) || staff[0];
+                    const targetStaff =
+                      staff.find((s) => s.id === leaveForm.staffId) ||
+                      selfStaffIdentity ||
+                      staff[0];
                     try {
                       onSubmitLeaveRequest({
                         ...leaveForm,
-                        staffId: targetStaff.id,
-                        staffName: targetStaff.fullName,
-                        department: targetStaff.department,
-                        position: targetStaff.position,
+                        staffId: targetStaff?.id || currentUser?.staffId || currentUser?.id || 'STAFF-001',
+                        staffName: targetStaff?.fullName || currentUser?.name || 'Staff Member',
+                        department: targetStaff?.department || currentUser?.department || 'Operations',
+                        position: targetStaff?.position || 'Staff Member',
                       });
                       setIsApplyLeaveOpen(false);
                       setSubmitError(null);
