@@ -356,6 +356,12 @@ export const ThemedDocumentRenderer: React.FC<ThemedDocumentRendererProps> = ({
 
   // RENDER BASED ON THEME STYLE WITH COMPANY BRANDING & LOGO
   switch (themeConfig.themeStyle) {
+    case 'casbiro':
+      return renderCasbiroTheme('main', category, themeConfig, doc, palette, logo, title, companyInfo);
+    case 'casbiro-curved':
+      return renderCasbiroTheme('curved', category, themeConfig, doc, palette, logo, title, companyInfo);
+    case 'casbiro-sidebar':
+      return renderCasbiroTheme('sidebar', category, themeConfig, doc, palette, logo, title, companyInfo);
     case 'stylish':
       return renderStylishTheme(category, themeConfig, doc, palette, logo, title, activeUserName, activeUserRole, companyInfo);
     case 'advanced':
@@ -1771,3 +1777,585 @@ function renderThermalTheme(
     </div>
   );
 }
+
+/* =========================================================================
+   7. CASBIRO INVOICE TEMPLATES (Main, Option B Curved Forest, Option C Sidebar Strip)
+   ========================================================================= */
+type CasbiroVariant = 'main' | 'curved' | 'sidebar';
+
+interface CasbiroTone {
+  bg: string;
+  border: string;
+  cardBorder: string;
+  accent: string;
+  deep: string;
+  highlightBorder: string;
+  highlightText: string;
+}
+
+const CASBIRO_SOFT_TINTS: Record<string, CasbiroTone> = {
+  emerald: {
+    bg: '#eef6f1',
+    border: '#d5e5db',
+    cardBorder: '#b9d9c7',
+    accent: '#14683f',
+    deep: '#0d3b26',
+    highlightBorder: '#3fae72',
+    highlightText: '#8fe0b0',
+  },
+  blue: {
+    bg: '#eff6ff',
+    border: '#dbeafe',
+    cardBorder: '#bfdbfe',
+    accent: '#1E40AF',
+    deep: '#1e3a8a',
+    highlightBorder: '#60a5fa',
+    highlightText: '#bfdbfe',
+  },
+  purple: {
+    bg: '#faf5ff',
+    border: '#e9d5ff',
+    cardBorder: '#d8b4fe',
+    accent: '#6B21A8',
+    deep: '#3b0764',
+    highlightBorder: '#a855f7',
+    highlightText: '#e9d5ff',
+  },
+  red: {
+    bg: '#fef2f2',
+    border: '#fecaca',
+    cardBorder: '#fca5a5',
+    accent: '#991B1B',
+    deep: '#450a0a',
+    highlightBorder: '#ef4444',
+    highlightText: '#fecaca',
+  },
+  teal: {
+    bg: '#f0fdfa',
+    border: '#ccfbf1',
+    cardBorder: '#99f6e4',
+    accent: '#0F766E',
+    deep: '#134e4a',
+    highlightBorder: '#2dd4bf',
+    highlightText: '#99f6e4',
+  },
+  slate: {
+    bg: '#f1f5f9',
+    border: '#cbd5e1',
+    cardBorder: '#cbd5e1',
+    accent: '#1E293B',
+    deep: '#0f172a',
+    highlightBorder: '#64748b',
+    highlightText: '#cbd5e1',
+  },
+  amber: {
+    bg: '#fffbeb',
+    border: '#fde68a',
+    cardBorder: '#fcd34d',
+    accent: '#B45309',
+    deep: '#451a03',
+    highlightBorder: '#f59e0b',
+    highlightText: '#fde68a',
+  },
+};
+
+function formatPlainAmount(val: number): string {
+  return new Intl.NumberFormat('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(val || 0);
+}
+
+function renderCasbiroTheme(
+  variant: CasbiroVariant,
+  category: ThemedDocumentCategory,
+  config: DocumentThemeConfig,
+  doc: ThemedDocumentData,
+  palette: typeof THEME_COLOR_PALETTES.emerald,
+  logo?: string,
+  title?: string,
+  companyInfo: CompanyBrandingInfo = {
+    name: 'Casbiro Solutions Private Limited',
+    brandName: 'CASBIRO',
+    address: 'Randathani, Malappuram, Kerala',
+    gstin: '',
+    phone: '',
+    email: '',
+    website: '',
+  }
+) {
+  const tone = CASBIRO_SOFT_TINTS[config.primaryColor] || CASBIRO_SOFT_TINTS.emerald;
+  const accent = tone.accent;
+  const isCurved = variant === 'curved';
+  const isSidebar = variant === 'sidebar';
+  const tbl = getTableConfig(config);
+  const displayTitle = (title || 'TAX INVOICE').toUpperCase();
+
+  const taxSum = (doc.cgst || 0) + (doc.sgst || 0) + (doc.igst || 0);
+  const preRoundTotal =
+    (doc.subtotal || 0) +
+    taxSum +
+    (doc.otherCharges || 0) -
+    (doc.discount || 0) -
+    (doc.tdsAmount || 0);
+  const roundOff = (doc.grandTotal || 0) - preRoundTotal;
+
+  const cgstPct =
+    doc.subtotal > 0 && doc.cgst > 0 ? Math.round((doc.cgst / doc.subtotal) * 1000) / 10 : null;
+  const sgstPct =
+    doc.subtotal > 0 && doc.sgst > 0 ? Math.round((doc.sgst / doc.subtotal) * 1000) / 10 : null;
+  const igstPct =
+    doc.subtotal > 0 && doc.igst > 0 ? Math.round((doc.igst / doc.subtotal) * 1000) / 10 : null;
+
+  const partyCardHeading =
+    category === 'purchase'
+      ? 'Billed by'
+      : category === 'receipt'
+      ? 'Received from'
+      : category === 'payment'
+      ? 'Paid to'
+      : category === 'inventory'
+      ? 'Issued to'
+      : category === 'asset'
+      ? 'Assigned to'
+      : 'Bill to';
+
+  const detailsCardHeading =
+    category === 'receipt' || category === 'payment'
+      ? 'Voucher details'
+      : category === 'purchase'
+      ? 'Supply details'
+      : 'Ship to';
+
+  const headerMetaParts = [
+    companyInfo.gstin ? `GSTIN: ${companyInfo.gstin}` : '',
+    companyInfo.phone || '',
+    companyInfo.email || '',
+  ].filter(Boolean);
+
+  const hasLineItems =
+    (category === 'sales' || category === 'purchase' || category === 'inventory' || category === 'asset') &&
+    doc.items &&
+    doc.items.length > 0;
+  const hasAllocations =
+    (category === 'receipt' || category === 'payment') && doc.allocations && doc.allocations.length > 0;
+
+  // Variant-specific styles matching Main.dc.html, Option-B.dc.html, and Option-C.dc.html
+  const headerStyle: React.CSSProperties = isCurved
+    ? {
+        backgroundColor: tone.deep,
+        color: '#ffffff',
+        borderRadius: '0 0 0 72px',
+        borderBottom: `8px solid ${tone.highlightBorder}`,
+      }
+    : isSidebar
+    ? {
+        backgroundColor: '#ffffff',
+        color: '#17261e',
+        borderBottom: `2px solid ${accent}`,
+      }
+    : {
+        backgroundColor: accent,
+        color: '#ffffff',
+      };
+
+  const titleColor = isCurved ? tone.highlightText : isSidebar ? accent : '#ffffff';
+
+  const cardStyle: React.CSSProperties = isCurved
+    ? {
+        backgroundColor: '#ffffff',
+        border: `1px solid ${tone.cardBorder}`,
+        borderRadius: '12px',
+      }
+    : {
+        backgroundColor: tone.bg,
+      };
+
+  const tableHeaderStyle: React.CSSProperties = isCurved
+    ? { backgroundColor: tone.deep, color: '#ffffff' }
+    : isSidebar
+    ? { backgroundColor: tone.bg, color: accent }
+    : { backgroundColor: accent, color: '#ffffff' };
+
+  const totalBarBg = isCurved ? tone.deep : accent;
+
+  return (
+    <div
+      className="erp-a4-document-sheet w-full max-w-[210mm] min-h-[297mm] mx-auto box-border bg-white text-[#17261e] text-[13px] leading-[1.6] font-sans flex flex-col"
+      style={isSidebar ? { borderLeft: `20px solid ${accent}` } : undefined}
+    >
+      {/* Header Banner */}
+      <div
+        className="px-10 py-8 flex justify-between items-start gap-6"
+        style={headerStyle}
+      >
+        <div className="flex items-start gap-4 min-w-0">
+          {config.showLogo && logo && (
+            <div
+              className={`rounded-md p-1.5 shrink-0 ${
+                isSidebar ? 'bg-slate-50 border border-slate-200' : 'bg-white shadow-xs'
+              }`}
+            >
+              <img
+                src={logo}
+                alt={companyInfo.name}
+                className="h-11 w-auto max-w-[84px] object-contain"
+              />
+            </div>
+          )}
+          <div className="min-w-0">
+            <h1 className="m-0 text-[24px] font-bold leading-tight tracking-tight">
+              {companyInfo.name}
+            </h1>
+            <div
+              className={`mt-1 text-[12.5px] leading-[1.55] ${
+                isSidebar ? 'text-[#17261e]/90' : 'text-white/95'
+              }`}
+            >
+              {companyInfo.address}
+              {headerMetaParts.length > 0 && (
+                <>
+                  <br />
+                  {headerMetaParts.join(' · ')}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="text-right shrink-0 text-[12.5px] leading-[1.55]">
+          <div
+            className="text-[26px] font-bold leading-tight tracking-tight mb-1"
+            style={{ color: titleColor }}
+          >
+            {displayTitle}
+          </div>
+          <div>No: {doc.documentNumber}</div>
+          <div>Date: {doc.date}</div>
+          {doc.dueDate && <div>Due: {doc.dueDate}</div>}
+        </div>
+      </div>
+
+      {/* Main Content Body */}
+      <div className="px-10 py-7 flex flex-col gap-6 flex-1">
+        {/* Bill To & Ship To / Details Boxes */}
+        <div className="flex gap-4">
+          <div className="flex-1 px-4 py-3.5" style={cardStyle}>
+            <p className="m-0 mb-1.5 text-[12px] font-bold" style={{ color: accent }}>
+              {partyCardHeading}
+            </p>
+            <div className="font-semibold text-[#17261e]">{doc.partyName}</div>
+            {doc.partyAddress && <div>{doc.partyAddress}</div>}
+            {doc.partyGstin && <div>GSTIN: {doc.partyGstin}</div>}
+            {!doc.partyGstin && doc.partyPhone && <div>Phone: {doc.partyPhone}</div>}
+          </div>
+
+          <div className="flex-1 px-4 py-3.5" style={cardStyle}>
+            <p className="m-0 mb-1.5 text-[12px] font-bold" style={{ color: accent }}>
+              {detailsCardHeading}
+            </p>
+            {category === 'receipt' || category === 'payment' ? (
+              <>
+                <div>Payment mode: {doc.paymentMethod || 'Bank Transfer'}</div>
+                {doc.referenceNumber && <div>Reference no: {doc.referenceNumber}</div>}
+                {doc.accountName && <div>Account: {doc.accountName}</div>}
+              </>
+            ) : category === 'purchase' ? (
+              <>
+                <div>Place of supply: {doc.partyState || 'Kerala (32)'}</div>
+                <div>PO reference: {doc.referenceNumber || '—'}</div>
+                <div>Payment terms: {doc.paymentMethod || 'Due on receipt'}</div>
+              </>
+            ) : (
+              <>
+                <div className="font-semibold text-[#17261e]">{doc.partyName}</div>
+                <div>{doc.partyAddress || doc.partyState || 'Kerala (32)'}</div>
+                {doc.partyGstin ? (
+                  <div>GSTIN: {doc.partyGstin}</div>
+                ) : doc.partyState ? (
+                  <div>Place of supply: {doc.partyState}</div>
+                ) : null}
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Line-Items Table */}
+        {tbl.showItemTable && hasLineItems && (
+          <table className="w-full border-collapse text-[12px]">
+            <thead>
+              <tr style={tableHeaderStyle}>
+                {tbl.showSerialNumber && (
+                  <th className="py-2.5 px-2 text-left font-semibold w-9">#</th>
+                )}
+                <th className="py-2.5 px-2 text-left font-semibold">Description</th>
+                {tbl.showHsnColumn && (
+                  <th className="py-2.5 px-2 text-left font-semibold w-24">HSN/SAC</th>
+                )}
+                {tbl.showQuantity && (
+                  <th className="py-2.5 px-2 text-right font-semibold w-16">Qty</th>
+                )}
+                {tbl.showRate && (
+                  <th className="py-2.5 px-2 text-right font-semibold w-24">Rate (₹)</th>
+                )}
+                {tbl.showGstPercent && (
+                  <th className="py-2.5 px-2 text-right font-semibold w-16">GST</th>
+                )}
+                <th className="py-2.5 px-2 text-right font-semibold w-28">Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {doc.items.map((item, idx) => (
+                <tr key={item.id}>
+                  {tbl.showSerialNumber && (
+                    <td
+                      className="py-2.5 px-2 text-left border-b"
+                      style={{ borderColor: tone.border }}
+                    >
+                      {idx + 1}
+                    </td>
+                  )}
+                  <td
+                    className="py-2.5 px-2 text-left border-b"
+                    style={{ borderColor: tone.border }}
+                  >
+                    <div className="font-medium text-[#17261e]">{item.name}</div>
+                    {tbl.showItemDescription && item.description && (
+                      <div className="text-[11px] text-[#17261e]/70">{item.description}</div>
+                    )}
+                  </td>
+                  {tbl.showHsnColumn && (
+                    <td
+                      className="py-2.5 px-2 text-left border-b"
+                      style={{ borderColor: tone.border }}
+                    >
+                      {item.hsn || '—'}
+                    </td>
+                  )}
+                  {tbl.showQuantity && (
+                    <td
+                      className="py-2.5 px-2 text-right border-b whitespace-nowrap"
+                      style={{ borderColor: tone.border }}
+                    >
+                      {item.quantity}
+                      {tbl.showUnit && item.unit ? ` ${item.unit}` : ''}
+                    </td>
+                  )}
+                  {tbl.showRate && (
+                    <td
+                      className="py-2.5 px-2 text-right border-b whitespace-nowrap"
+                      style={{ borderColor: tone.border }}
+                    >
+                      {formatPlainAmount(item.rate)}
+                    </td>
+                  )}
+                  {tbl.showGstPercent && (
+                    <td
+                      className="py-2.5 px-2 text-right border-b whitespace-nowrap"
+                      style={{ borderColor: tone.border }}
+                    >
+                      {item.taxPercent}%
+                    </td>
+                  )}
+                  <td
+                    className="py-2.5 px-2 text-right border-b font-medium whitespace-nowrap"
+                    style={{ borderColor: tone.border }}
+                  >
+                    {formatPlainAmount(item.total)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {/* Allocations Table (for Receipt & Payment Vouchers) */}
+        {tbl.showItemTable && hasAllocations && (
+          <table className="w-full border-collapse text-[12px]">
+            <thead>
+              <tr style={tableHeaderStyle}>
+                {tbl.showSerialNumber && (
+                  <th className="py-2.5 px-2 text-left font-semibold w-10">#</th>
+                )}
+                <th className="py-2.5 px-2 text-left font-semibold">Invoice / Bill Reference</th>
+                <th className="py-2.5 px-2 text-right font-semibold w-36">Settled Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {doc.allocations!.map((alloc, idx) => (
+                <tr key={idx}>
+                  {tbl.showSerialNumber && (
+                    <td
+                      className="py-2.5 px-2 text-left border-b"
+                      style={{ borderColor: tone.border }}
+                    >
+                      {idx + 1}
+                    </td>
+                  )}
+                  <td
+                    className="py-2.5 px-2 text-left border-b font-medium"
+                    style={{ borderColor: tone.border }}
+                  >
+                    {alloc.invoiceNumber}
+                  </td>
+                  <td
+                    className="py-2.5 px-2 text-right border-b font-medium whitespace-nowrap"
+                    style={{ borderColor: tone.border }}
+                  >
+                    {formatPlainAmount(alloc.amount)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {/* Optional HSN / SAC Summary (shown on taxable invoices when enabled) */}
+        {config.showHsnSummary && hasLineItems && taxSum > 0 && renderHsnSummaryBlock(doc, config, palette)}
+
+        {/* Summary Row: Amount in Words + Bank Details | Totals */}
+        <div className="flex gap-6 items-start">
+          <div className="flex-1 min-w-0">
+            {config.showAmountInWords && (
+              <div>
+                <p className="m-0 mb-1.5 text-[12px] font-bold" style={{ color: accent }}>
+                  Amount in words
+                </p>
+                <div className="text-[12.5px]">{numberToWordsINR(doc.grandTotal)}</div>
+              </div>
+            )}
+
+            {config.showBankDetails && (
+              <div className={config.showAmountInWords ? 'mt-4' : ''}>
+                <p className="m-0 mb-1.5 text-[12px] font-bold" style={{ color: accent }}>
+                  Bank details
+                </p>
+                <div className="text-[12.5px] leading-[1.6]">
+                  Account name: {companyInfo.accountName || companyInfo.name}
+                  <br />
+                  Bank and branch: {companyInfo.bankName || '—'}
+                  <br />
+                  A/c no: {companyInfo.accountNo || '—'}
+                  <br />
+                  IFSC: {(companyInfo.ifscCode || '—').toUpperCase()}
+                  {companyInfo.upiId ? ` · UPI: ${companyInfo.upiId}` : ''}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="w-[280px] shrink-0 text-[13px]">
+            <div className="flex justify-between py-1 px-3">
+              <span>Taxable value</span>
+              <span>₹ {formatPlainAmount(doc.subtotal)}</span>
+            </div>
+
+            {doc.cgst > 0 && (
+              <div className="flex justify-between py-1 px-3">
+                <span>CGST{cgstPct !== null ? ` ${cgstPct}%` : ''}</span>
+                <span>₹ {formatPlainAmount(doc.cgst)}</span>
+              </div>
+            )}
+
+            {doc.sgst > 0 && (
+              <div className="flex justify-between py-1 px-3">
+                <span>SGST{sgstPct !== null ? ` ${sgstPct}%` : ''}</span>
+                <span>₹ {formatPlainAmount(doc.sgst)}</span>
+              </div>
+            )}
+
+            {doc.igst > 0 && (
+              <div className="flex justify-between py-1 px-3">
+                <span>IGST{igstPct !== null ? ` ${igstPct}%` : ''}</span>
+                <span>₹ {formatPlainAmount(doc.igst)}</span>
+              </div>
+            )}
+
+            {doc.otherCharges !== undefined && doc.otherCharges > 0 && (
+              <div className="flex justify-between py-1 px-3">
+                <span>Other charges</span>
+                <span>₹ {formatPlainAmount(doc.otherCharges)}</span>
+              </div>
+            )}
+
+            {doc.discount !== undefined && doc.discount > 0 && (
+              <div className="flex justify-between py-1 px-3">
+                <span>Discount</span>
+                <span>-₹ {formatPlainAmount(doc.discount)}</span>
+              </div>
+            )}
+
+            {doc.tdsAmount !== undefined && doc.tdsAmount > 0 && (
+              <div className="flex justify-between py-1 px-3">
+                <span>TDS{doc.tdsSection ? ` (${doc.tdsSection})` : ''}</span>
+                <span>-₹ {formatPlainAmount(doc.tdsAmount)}</span>
+              </div>
+            )}
+
+            <div className="flex justify-between py-1 px-3">
+              <span>Round off</span>
+              <span>
+                {Math.abs(roundOff) < 0.005
+                  ? '₹ 0.00'
+                  : `${roundOff > 0 ? '+' : '-'}₹ ${formatPlainAmount(Math.abs(roundOff))}`}
+              </span>
+            </div>
+
+            <div
+              className="flex justify-between items-center text-white p-3 mt-2 text-[17px] font-bold"
+              style={{ backgroundColor: totalBarBg }}
+            >
+              <span>Total</span>
+              <span>₹ {formatPlainAmount(doc.grandTotal)}</span>
+            </div>
+
+            {config.showBalanceDue && doc.previousBalance !== undefined && doc.previousBalance > 0 && (
+              <div
+                className="flex justify-between py-1.5 px-3 mt-1 text-[12px]"
+                style={{ backgroundColor: tone.bg }}
+              >
+                <span>Previous balance</span>
+                <span className="font-semibold">₹ {formatPlainAmount(doc.previousBalance)}</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Terms & Authorised Signatory */}
+        <div className="mt-auto pt-4 flex justify-between items-end gap-6 break-inside-avoid print:break-inside-avoid">
+          <div className="flex-1 min-w-0">
+            {config.showTerms && config.termsAndConditions && (
+              <>
+                <p className="m-0 mb-1.5 text-[12px] font-bold" style={{ color: accent }}>
+                  Terms
+                </p>
+                <div className="text-[12px] leading-[1.55] whitespace-pre-line text-[#17261e]/90">
+                  {config.termsAndConditions}
+                </div>
+              </>
+            )}
+          </div>
+
+          {config.showSignatory && (
+            <div className="text-center shrink-0 min-w-[220px]">
+              <div className="text-[12.5px]">For {companyInfo.name}</div>
+              <div className="h-14" />
+              <div className="border-t border-[#17261e] pt-1 text-[12px]">
+                Authorised signatory
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Footer Bar */}
+      <div
+        className="border-t-4 text-center py-2.5 px-4 text-[13px] font-medium"
+        style={{ borderColor: accent, color: accent }}
+      >
+        Thank you for your business
+      </div>
+    </div>
+  );
+}
+

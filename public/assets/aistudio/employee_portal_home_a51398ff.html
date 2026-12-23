@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Portal — Casbiro ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0E4D40',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E4D40',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C6454',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE6D2',
+        'light-on-secondary-container': '#1F3527',
+        'light-tertiary': '#551E22',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#713437',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAF6',
+        'light-on-background': '#181D1B',
+        'light-surface': '#F6FAF6',
+        'light-surface-dim': '#D6DBD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5F1',
+        'light-surface-container': '#EAEFEB',
+        'light-surface-container-high': '#E5E9E5',
+        'light-surface-container-highest': '#DFE4E0',
+        'light-on-surface': '#181D1B',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9C0',
+        'light-inverse-surface': '#181D1B',
+        'light-inverse-on-surface': '#EDF2EE',
+        'light-inverse-primary': '#95D4AC',
+        'dark-primary': '#95D4AC',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#0E4D40',
+        'dark-on-primary-container': '#DDF7E3',
+        'dark-secondary': '#B3CDB9',
+        'dark-on-secondary': '#1F3527',
+        'dark-secondary-container': '#354C3D',
+        'dark-on-secondary-container': '#CFE9D5',
+        'dark-tertiary': '#FFB3B4',
+        'dark-on-tertiary': '#551E22',
+        'dark-tertiary-container': '#713437',
+        'dark-on-tertiary-container': '#FFDAD9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1412',
+        'dark-on-background': '#DFE4E0',
+        'dark-surface': '#0F1412',
+        'dark-surface-dim': '#0A0F0D',
+        'dark-surface-bright': '#353A38',
+        'dark-surface-container-lowest': '#0A0F0D',
+        'dark-surface-container-low': '#181D1B',
+        'dark-surface-container': '#1C211F',
+        'dark-surface-container-high': '#262B29',
+        'dark-surface-container-highest': '#313633',
+        'dark-on-surface': '#DFE4E0',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9C0',
+        'dark-outline': '#8A938B',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#DFE4E0',
+        'dark-inverse-on-surface': '#181D1B',
+        'dark-inverse-primary': '#0E4D40',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-light-primary dark:bg-dark-surface-container-low text-light-on-primary dark:text-dark-on-surface border-b border-light-primary-container dark:border-dark-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded bg-light-on-primary text-light-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_balance</span>
+        </div>
+        <div>
+          <div data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary dark:text-dark-on-surface">Casbiro ERP</div>
+          <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-surface-variant">Employee Portal</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-on-primary/25 dark:border-dark-outline-variant bg-light-primary-container dark:bg-dark-surface-container text-light-on-primary dark:text-dark-on-surface font-label text-label-md hover:bg-light-on-primary/15 dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-md">Open ERP</span>
+        </a>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleTheme()" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-on-primary/25 dark:border-dark-outline-variant bg-light-primary-container dark:bg-dark-surface-container text-light-on-primary dark:text-dark-on-surface-variant hover:bg-light-on-primary/15 dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full border border-light-on-primary/25 dark:border-dark-outline-variant bg-light-primary-container dark:bg-dark-surface-container">
+          <span class="w-7 h-7 rounded-full bg-light-on-primary text-light-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-sm">MR</span>
+          <div class="flex flex-col leading-none">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary dark:text-dark-on-surface whitespace-nowrap">Mohamed Rafeeh</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-surface-variant whitespace-nowrap">Employee • STF-001</span>
+          </div>
+        </div>
+
+        <a href="../login/Login.html" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-on-primary/25 dark:border-dark-outline-variant bg-light-primary-container dark:bg-dark-surface-container text-light-on-primary dark:text-dark-on-surface-variant hover:bg-light-on-primary/15 dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-7xl mx-auto p-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Hero Banner -->
+      <section class="bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container rounded-md p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary dark:text-dark-on-primary-container text-balance">Good morning, Mohamed</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary/85 dark:text-dark-on-primary-container/90 text-pretty">3 tasks need your action today. Ask for help or check your requests and assigned assets below.</p>
+          </div>
+
+          <form onsubmit="handleQuickAsk(event)" class="flex items-center gap-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-full p-gutter-xs pl-gutter-lg max-w-xl border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">search</span>
+            <input id="quick-ask-input" type="text" placeholder="Tell us in your own words — e.g. &#34;AC not cooling&#34;, &#34;need a laptop&#34;" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Submit quick request" class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0 hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <div id="quick-ask-feedback" hidden class="rounded-sm bg-light-on-primary/15 border border-light-on-primary/25 px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-primary flex items-center justify-between gap-gutter-md max-w-xl">
+            <span id="quick-ask-text">Routing your request to IT Support...</span>
+            <a href="../support-ticket/RaiseTicket.html" class="font-label text-label-md underline whitespace-nowrap">Open ticket form</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-3 gap-gutter-md items-stretch">
+          <div class="bg-light-on-primary/10 dark:bg-dark-surface/30 border border-light-on-primary/20 dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+            <span id="kpi-tasks-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-primary dark:text-dark-on-primary-container">3</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary dark:text-dark-on-primary-container">My Tasks</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-primary-container/80">need your action</span>
+            </div>
+          </div>
+
+          <div class="bg-light-on-primary/10 dark:bg-dark-surface/30 border border-light-on-primary/20 dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-primary dark:text-dark-on-primary-container">4</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary dark:text-dark-on-primary-container">My Requests</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-primary-container/80">open requests</span>
+            </div>
+          </div>
+
+          <div class="bg-light-on-primary/10 dark:bg-dark-surface/30 border border-light-on-primary/20 dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-primary dark:text-dark-on-primary-container">3</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary dark:text-dark-on-primary-container">My Assets</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-primary-container/80">items on my name</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle Two-Column Dashboard -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Column: My Tasks + My Modules -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+          <!-- 1. My Tasks -->
+          <div data-component-id="card-standard" data-component-type="card" data-component-variant="standard" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">My Tasks</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Only what you must do yourself — approvals, confirmations, and assigned actions.</p>
+              </div>
+              <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap">3 pending</span>
+            </div>
+
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <div class="p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <div class="w-10 h-10 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">laptop_mac</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Confirm receipt of Lenovo ThinkPad X1</span>
+                    <div class="flex flex-wrap items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span class="font-mono tabular-nums">AST-LP-084</span>
+                      <span>•</span>
+                      <span>IT Asset Handover</span>
+                      <span>•</span>
+                      <span class="text-warning font-label text-label-sm">Due today</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" onclick="completeTask(this)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-md">Confirm</span>
+                </button>
+              </div>
+
+              <div class="p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <div class="w-10 h-10 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">fact_check</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Approve Purchase Request #PR-2026-041</span>
+                    <div class="flex flex-wrap items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span class="font-mono tabular-nums">PR-2026-041</span>
+                      <span>•</span>
+                      <span>Office Supplies • Branch 2</span>
+                      <span>•</span>
+                      <span>Due Dec 23</span>
+                    </div>
+                  </div>
+                </div>
+                <a href="../purchase-request/PurchaseRequest.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">Review</span>
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <div class="p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <div class="w-10 h-10 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">star</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Rate resolved ticket #TKT-1042</span>
+                    <div class="flex flex-wrap items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span class="font-mono tabular-nums">TKT-1042</span>
+                      <span>•</span>
+                      <span>Printer driver setup</span>
+                      <span>•</span>
+                      <span>Resolved yesterday</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" onclick="completeTask(this)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">Confirm</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- My Modules -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">My modules</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Open a module to see what waits there</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+              <a href="../dashboard/Dashboard.html" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change h-full">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">inventory_2</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Casbiro ERP</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Finance, Sales, Purchase, HR &amp; Inventory</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+
+              <a href="../hr-attendance/DailyAttendance.html" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change h-full">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">calendar_today</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Attendance &amp; Leave</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Daily check-in, shifts &amp; leave balance</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 2. My Requests + 3. My Assets -->
+        <div class="lg:col-span-4 flex flex-col gap-gutter-xl">
+          <!-- 2. My Requests -->
+          <div data-component-id="card-standard" data-component-type="card" data-component-variant="standard" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">My Requests</h2>
+              <a href="../support-hub/ITSupport.html" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap">See all</a>
+            </div>
+
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <div class="px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Laptop battery replacement</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">#TKT-1089 • 2h ago</span>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">In Progress</span>
+              </div>
+
+              <div class="px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">ERP Finance module access</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">#REQ-0412 • Dec 20</span>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm whitespace-nowrap">Pending</span>
+              </div>
+
+              <div class="px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Branch Wi-Fi VPN token</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">#NET-0204 • Dec 18</span>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Approved</span>
+              </div>
+
+              <div class="px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Workstation monitor mount</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">#FAC-0118 • Dec 14</span>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Resolved</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. My Assets -->
+          <div data-component-id="card-standard" data-component-type="card" data-component-variant="standard" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">My Assets</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">3 assigned</span>
+            </div>
+
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <div class="px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">laptop_chromebook</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Lenovo ThinkPad X1 Carbon</span>
+                    <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">AST-LP-084 • Laptop</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm whitespace-nowrap">Assigned</span>
+              </div>
+
+              <div class="px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">smartphone</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">iPhone 15 Pro</span>
+                    <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">AST-PH-219 • Mobile</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm whitespace-nowrap">Assigned</span>
+              </div>
+
+              <div class="px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">badge</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">HID Access Badge</span>
+                    <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">AST-AC-042 • HQ &amp; Branch 2</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm whitespace-nowrap">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Support Action Buttons -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Support</h2>
+          <a href="../support-hub/ITSupport.html" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Open full IT Support hub</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <a href="../support-account-reset/ResetPassword.html" class="bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container rounded-md p-gutter-xl flex items-center justify-between gap-gutter-md hover:bg-light-primary-container dark:hover:bg-dark-secondary-container transition-colors duration-state-change h-full">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">lock_reset</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Reset Password</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-primary-container/80">Locked out or password expired</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="../support-hardware/HardwareIssue.html" class="bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container rounded-md p-gutter-xl flex items-center justify-between gap-gutter-md hover:bg-light-primary dark:hover:bg-dark-secondary-container transition-colors duration-state-change h-full">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">build</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Service issue</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-primary-container/80">Laptop, phone, or device repair</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="../support-software/SoftwareAccess.html" class="bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container rounded-md p-gutter-xl flex items-center justify-between gap-gutter-md hover:bg-light-primary-container dark:hover:bg-dark-secondary-container transition-colors duration-state-change h-full">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">apps</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Software access</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-primary-container/80">Request an app or permission</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="../support-network/NetworkIssue.html" class="bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container rounded-md p-gutter-xl flex items-center justify-between gap-gutter-md hover:bg-light-primary dark:hover:bg-dark-secondary-container transition-colors duration-state-change h-full">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">wifi</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Network</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-primary-container/80">Wi-Fi, VPN, or shared drives</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-xl py-gutter-md text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Casbiro ERP • Verdant Precision Pvt. Ltd. • Never share your password, not even with IT.
+    </footer>
+  </div>
+
+  <script>
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      if (theme === 'dark') root.classList.add('dark');
+      else root.classList.remove('dark');
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('complete_erp_theme', theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    }
+
+    function handleQuickAsk(e) {
+      e.preventDefault();
+      const input = document.getElementById('quick-ask-input');
+      const feedback = document.getElementById('quick-ask-feedback');
+      const textEl = document.getElementById('quick-ask-text');
+      const query = input ? input.value.trim() : '';
+      if (!feedback || !textEl) return;
+      textEl.textContent = query
+        ? 'Drafted request for "' + query + '". Continue in the ticket form.'
+        : 'Type what you need or pick a Support action below.';
+      feedback.hidden = false;
+    }
+
+    function completeTask(btn) {
+      const row = btn.closest('div.p-gutter-xl');
+      btn.disabled = true;
+      btn.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap';
+      btn.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span><span>Done</span>';
+      if (row) row.classList.add('opacity-75');
+      const kpi = document.getElementById('kpi-tasks-count');
+      if (kpi) {
+        const current = parseInt(kpi.textContent, 10);
+        if (!isNaN(current) && current > 0) kpi.textContent = String(current - 1);
+      }
+    }
+
+    try {
+      const saved = localStorage.getItem('complete_erp_theme');
+      if (saved === 'dark' || saved === 'light') applyTheme(saved);
+    } catch (e) {}
+  </script>
+
+
+</body></html>

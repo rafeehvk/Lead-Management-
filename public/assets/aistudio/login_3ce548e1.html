@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Casbiro ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0E4D40',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E4D40',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C6454',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE6D2',
+        'light-on-secondary-container': '#1F3527',
+        'light-tertiary': '#551E22',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#713437',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAF6',
+        'light-on-background': '#181D1B',
+        'light-surface': '#F6FAF6',
+        'light-surface-dim': '#D6DBD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5F1',
+        'light-surface-container': '#EAEFEB',
+        'light-surface-container-high': '#E5E9E5',
+        'light-surface-container-highest': '#DFE4E0',
+        'light-on-surface': '#181D1B',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9C0',
+        'light-inverse-surface': '#181D1B',
+        'light-inverse-on-surface': '#EDF2EE',
+        'light-inverse-primary': '#95D4AC',
+        'dark-primary': '#95D4AC',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#0E4D40',
+        'dark-on-primary-container': '#DDF7E3',
+        'dark-secondary': '#B3CDB9',
+        'dark-on-secondary': '#1F3527',
+        'dark-secondary-container': '#354C3D',
+        'dark-on-secondary-container': '#CFE9D5',
+        'dark-tertiary': '#FFB3B4',
+        'dark-on-tertiary': '#551E22',
+        'dark-tertiary-container': '#713437',
+        'dark-on-tertiary-container': '#FFDAD9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1412',
+        'dark-on-background': '#DFE4E0',
+        'dark-surface': '#0F1412',
+        'dark-surface-dim': '#0A0F0D',
+        'dark-surface-bright': '#353A38',
+        'dark-surface-container-lowest': '#0A0F0D',
+        'dark-surface-container-low': '#181D1B',
+        'dark-surface-container': '#1C211F',
+        'dark-surface-container-high': '#262B29',
+        'dark-surface-container-highest': '#313633',
+        'dark-on-surface': '#DFE4E0',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9C0',
+        'dark-outline': '#8A938B',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#DFE4E0',
+        'dark-inverse-on-surface': '#181D1B',
+        'dark-inverse-primary': '#0E4D40',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-primary dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-primary dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_balance</span>
+        </div>
+        <div>
+          <div class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Casbiro ERP</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Casbiro ERP • Forest Ledger</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="../support-hub/ITSupport.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-body-lg text-light-primary dark:text-dark-primary" aria-hidden="true">support_agent</span>
+          <span>IT Support</span>
+        </a>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleTheme()" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto p-gutter-xl lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <!-- Left Overview & Feature Grid -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <h1 class="font-headline text-headline-lg sm:text-4xl leading-tight text-light-on-primary dark:text-dark-on-surface">
+            One place for everything you need at work.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-primary/85 dark:text-dark-on-surface-variant">
+            Sign in with your employee ID to report a problem, request a service, follow up on orders and find your things.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary" aria-hidden="true">report_problem</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Report a problem</h2>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tell us what&#39;s wrong, we&#39;ll route it.</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary" aria-hidden="true">handyman</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Request a service</h2>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ask for what you need, in your words.</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary" aria-hidden="true">local_shipping</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Follow orders</h2>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">See where each request stands.</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary" aria-hidden="true">inventory_2</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Your things</h2>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Everything you&#39;ve logged, in one place.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-t border-light-on-primary/20 dark:border-dark-outline-variant pt-gutter-md font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-surface-variant">
+          <span>Verdant Precision Pvt. Ltd.</span>
+          <span class="font-mono">GSTIN: 27AABCV4821M1Z5</span>
+        </div>
+      </section>
+
+      <!-- Right Sign-In Card -->
+      <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl sm:p-8 flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="auth-card-title" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Sign in</h2>
+            <p id="auth-card-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Use your Employee ID as both username and default password on first login.</p>
+          </div>
+
+          <div id="login-alert" hidden class="rounded-sm border border-light-error/30 bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm font-body text-body-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">error</span>
+            <span id="login-alert-msg">Please enter your Employee ID and password.</span>
+          </div>
+
+          <form id="login-form" onsubmit="handleSignIn(event)" class="flex flex-col gap-gutter-lg">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Employee ID (Username)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant dark:text-dark-on-surface-variant text-headline-sm pointer-events-none" aria-hidden="true">badge</span>
+                <input id="emp-id" type="text" autocomplete="username" placeholder="Enter your employee ID" value="STF-001" required class="w-full rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low pl-10 pr-gutter-md py-gutter-sm font-mono text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Password</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant dark:text-dark-on-surface-variant text-headline-sm pointer-events-none" aria-hidden="true">lock</span>
+                <input id="emp-password" type="password" autocomplete="current-password" placeholder="Employee ID for first-time login" value="STF-001" required class="w-full rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low pl-10 pr-10 py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <button type="button" onclick="togglePasswordVisibility(&#39;emp-password&#39;, &#39;pw-eye-icon&#39;)" aria-label="Toggle password visibility" class="absolute right-2.5 p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+                  <span id="pw-eye-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">First-time login? Enter your Employee ID — you&#39;ll be prompted to set a new password.</span>
+            </label>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm border-light-outline-variant dark:border-dark-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Keep me signed in</span>
+              </label>
+              <button type="button" onclick="openSupportModal(&#39;reset&#39;)" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap">Forgot your password?</button>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-secondary transition-colors duration-state-change">
+              <span>Sign in</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Need assistance signing in?</span>
+            <button type="button" onclick="openSupportModal(&#39;help&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">support_agent</span>
+              <span>Help · IT Support</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="text-center font-body text-body-sm text-light-on-primary/80 dark:text-dark-on-surface-variant">
+          Never share your password, not even with IT.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Support / Password Reset Modal -->
+  <div id="support-modal" class="fixed inset-0 z-50 bg-light-on-surface/60 dark:bg-dark-surface-container-lowest/80 flex items-center justify-center p-gutter-lg hidden">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md w-full max-w-lg overflow-hidden">
+      <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <h3 id="support-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">IT Support</h3>
+        <button type="button" onclick="closeSupportModal()" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="support-modal-body" class="p-gutter-xl flex flex-col gap-gutter-md"></div>
+    </div>
+  </div>
+
+  <script>
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      if (theme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      ['theme-icon', 'theme-icon-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      });
+      try { localStorage.setItem('complete_erp_theme', theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const pw = document.getElementById(inputId || 'emp-password');
+      const icon = document.getElementById(iconId || 'pw-eye-icon');
+      if (!pw || !icon) return;
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        pw.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function showLoginAlert(msg) {
+      const alertBox = document.getElementById('login-alert');
+      const alertMsg = document.getElementById('login-alert-msg');
+      if (alertMsg) alertMsg.textContent = msg;
+      if (alertBox) alertBox.hidden = false;
+    }
+
+    function hideLoginAlert() {
+      const alertBox = document.getElementById('login-alert');
+      if (alertBox) alertBox.hidden = true;
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const empId = document.getElementById('emp-id').value.trim().toUpperCase();
+      const pw = document.getElementById('emp-password').value.trim();
+      if (!empId || !pw) {
+        showLoginAlert('Please enter your Employee ID and password.');
+        return;
+      }
+      hideLoginAlert();
+
+      let alreadyChanged = false;
+      try {
+        alreadyChanged = localStorage.getItem('casbiro_pw_changed_' + empId) === 'true';
+      } catch (err) {}
+
+      const needsPasswordChange = !alreadyChanged || pw.toUpperCase() === empId;
+      const form = document.getElementById('login-form');
+      if (!form) return;
+
+      if (needsPasswordChange) {
+        const titleEl = document.getElementById('auth-card-title');
+        const subEl = document.getElementById('auth-card-subtitle');
+        if (titleEl) titleEl.textContent = 'Change your password';
+        if (subEl) subEl.textContent = 'First-time login requires setting a new personal password before continuing.';
+
+        form.onsubmit = function (ev) { handlePasswordChange(ev, empId); };
+        form.innerHTML = `
+          <div class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-secondary-container/60 dark:bg-dark-primary-container/60 text-light-on-secondary-container dark:text-dark-on-primary-container px-gutter-md py-gutter-sm flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg shrink-0 mt-0.5" aria-hidden="true">lock_reset</span>
+            <span class="font-body text-body-sm">Signed in as <strong class="font-mono">${empId}</strong> using your default Employee ID password. Set a new password to unlock your workspace.</span>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">New Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant dark:text-dark-on-surface-variant text-headline-sm pointer-events-none" aria-hidden="true">lock</span>
+              <input id="new-password" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" required class="w-full rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low pl-10 pr-10 py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" onclick="togglePasswordVisibility('new-password', 'new-pw-eye')" aria-label="Toggle new password visibility" class="absolute right-2.5 p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+                <span id="new-pw-eye" class="material-symbols-outlined text-body-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Must be at least 8 characters and different from ${empId}.</span>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Confirm New Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant dark:text-dark-on-surface-variant text-headline-sm pointer-events-none" aria-hidden="true">verified_user</span>
+              <input id="confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter new password" required class="w-full rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low pl-10 pr-10 py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" onclick="togglePasswordVisibility('confirm-password', 'confirm-pw-eye')" aria-label="Toggle confirm password visibility" class="absolute right-2.5 p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+                <span id="confirm-pw-eye" class="material-symbols-outlined text-body-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-secondary transition-colors duration-state-change">
+            <span>Update Password &amp; Continue</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+          </button>
+        `;
+        return;
+      }
+
+      renderSignedInSuccess(empId, false);
+    }
+
+    function handlePasswordChange(e, empId) {
+      e.preventDefault();
+      const newPw = (document.getElementById('new-password').value || '').trim();
+      const confirmPw = (document.getElementById('confirm-password').value || '').trim();
+      if (newPw.length < 8) {
+        showLoginAlert('New password must be at least 8 characters long.');
+        return;
+      }
+      if (newPw.toUpperCase() === empId) {
+        showLoginAlert('New password cannot be the same as your Employee ID (' + empId + ').');
+        return;
+      }
+      if (newPw !== confirmPw) {
+        showLoginAlert('Passwords do not match. Please re-enter.');
+        return;
+      }
+      hideLoginAlert();
+      try {
+        localStorage.setItem('casbiro_pw_changed_' + empId, 'true');
+      } catch (err) {}
+      renderSignedInSuccess(empId, true);
+    }
+
+    function renderSignedInSuccess(empId, justUpdated) {
+      const titleEl = document.getElementById('auth-card-title');
+      const subEl = document.getElementById('auth-card-subtitle');
+      if (titleEl) titleEl.textContent = justUpdated ? 'Password updated' : 'Welcome back';
+      if (subEl) subEl.textContent = 'Your session is active and ready.';
+
+      const form = document.getElementById('login-form');
+      if (!form) return;
+      form.innerHTML = `
+        <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md">${justUpdated ? 'Password changed &amp; signed in as ' : 'Signed in as '}<span class="font-mono">${empId}</span></span>
+          </div>
+          <p class="font-body text-body-sm">${justUpdated ? 'Your new password is saved. Continue to your workspace.' : 'Your session is active. Continue to your workspace.'}</p>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../employee-portal/EmployeeHome.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span>Continue to Employee Portal</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../dashboard/Dashboard.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span>Open Executive Dashboard</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function openSupportModal(mode) {
+      const modal = document.getElementById('support-modal');
+      const title = document.getElementById('support-modal-title');
+      const body = document.getElementById('support-modal-body');
+      if (mode === 'reset') {
+        title.textContent = 'Reset your password';
+        body.innerHTML = `
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Locked out, or need your password reset to your Employee ID? Submit a request below.</p>
+          <form onsubmit="submitSupportRequest(event, 'Password reset to Employee ID requested.')" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md">Employee ID</span>
+              <input type="text" placeholder="Found on your badge" required class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-mono text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md">Account</span>
+              <input type="text" placeholder="Work email, VPN or ERP" required class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md">
+            </label>
+            <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+              <button type="button" onclick="closeSupportModal()" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant font-label text-label-md">Cancel</button>
+              <button type="submit" class="px-gutter-lg py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Submit request</button>
+            </div>
+          </form>
+        `;
+      } else {
+        title.textContent = 'IT Support';
+        body.innerHTML = `
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Something not working? Pick a category to raise a ticket with IT Support.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="openSupportModal('reset')" class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant text-left hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+              <div class="font-label text-label-md">Account &amp; Password</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant">Locked out or expired</div>
+            </button>
+            <button type="button" onclick="submitSupportRequest(event, 'IT Support ticket opened.')" class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant text-left hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+              <div class="font-label text-label-md">Hardware &amp; Network</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant">Device, Wi-Fi or VPN issue</div>
+            </button>
+          </div>
+        `;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function submitSupportRequest(e, msg) {
+      e.preventDefault();
+      document.getElementById('support-modal-body').innerHTML = `
+        <div class="rounded-sm bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container px-gutter-md py-gutter-sm font-label text-label-md">${msg}</div>
+        <div class="flex justify-end"><button type="button" onclick="closeSupportModal()" class="px-gutter-lg py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Done</button></div>
+      `;
+    }
+
+    function closeSupportModal() {
+      document.getElementById('support-modal').classList.add('hidden');
+    }
+
+    try {
+      const savedTheme = localStorage.getItem('complete_erp_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+    } catch (e) {}
+  </script>
+
+
+</body></html>

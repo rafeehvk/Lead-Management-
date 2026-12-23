@@ -117,6 +117,24 @@ service cloud.firestore {
       allow list: if true;
     }
 
+    // Request Management Modules
+    match /transportation_requests/{requestId} {
+      allow get, create, update, delete: if isValidId(requestId);
+      allow list: if true;
+    }
+    match /maintenance_requests/{requestId} {
+      allow get, create, update, delete: if isValidId(requestId);
+      allow list: if true;
+    }
+    match /asset_requests/{requestId} {
+      allow get, create, update, delete: if isValidId(requestId);
+      allow list: if true;
+    }
+    match /it_support_tickets/{ticketId} {
+      allow get, create, update, delete: if isValidId(ticketId);
+      allow list: if true;
+    }
+
     // Connection testing
     match /test/{testId} {
       allow read, write: if true;

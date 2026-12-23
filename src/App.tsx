@@ -63,6 +63,10 @@ import { DocumentExpiryView } from './components/documentExpiry/DocumentExpiryVi
 // Asset Management Module
 import { AssetModule } from './components/assets/AssetModule';
 
+// Request Management Module
+import { RequestsView } from './components/RequestsView';
+import { ItSupportView } from './components/ItSupportView';
+
 // Finance & Budgeting Module
 import { FinanceDashboardView } from './components/finance/FinanceDashboardView';
 
@@ -1756,6 +1760,30 @@ export default function App() {
                   setActiveTab(tab as NavTab);
                 }
               }}
+            />
+          )}
+
+          {/* Request Management Module */}
+          {(activeTab === 'request-transportation' ||
+            activeTab === 'request-maintenance' ||
+            activeTab === 'request-asset') && (
+            <RequestsView
+              activeType={
+                activeTab === 'request-transportation'
+                  ? 'transportation'
+                  : activeTab === 'request-maintenance'
+                  ? 'maintenance'
+                  : 'asset'
+              }
+              currentUser={currentUser}
+              permissions={currentMenuPermission}
+            />
+          )}
+
+          {activeTab === 'request-it-support' && (
+            <ItSupportView
+              currentUser={currentUser}
+              permissions={currentMenuPermission}
             />
           )}
             </>

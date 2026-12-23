@@ -48,6 +48,27 @@ interface ThemePresetCard {
 
 const THEME_PRESETS: ThemePresetCard[] = [
   {
+    id: 'casbiro',
+    name: 'Casbiro Invoice (Main)',
+    badge: 'Template A',
+    description: 'Clean A4 GST invoice with solid header banner, soft Bill/Ship cards, crisp line-items table, and bold total bar.',
+    bestFor: 'Tax Invoices, GST Billing & Official Receipts',
+  },
+  {
+    id: 'casbiro-curved',
+    name: 'Casbiro Curved Forest',
+    badge: 'Option B',
+    description: 'Deep forest curved header with mint accent border, outlined rounded Bill/Ship cards, dark table header & total bar.',
+    bestFor: 'Executive Invoices, Branded B2B & Proposals',
+  },
+  {
+    id: 'casbiro-sidebar',
+    name: 'Casbiro Sidebar Strip',
+    badge: 'Option C',
+    description: 'Signature left accent border bar with crisp white header, soft tinted info boxes & table header, and bold total bar.',
+    bestFor: 'Modern GST Invoices, Clean Printouts & Retail',
+  },
+  {
     id: 'classic',
     name: 'Classic (My Billbook Original)',
     badge: 'Popular',

@@ -1,10 +1,13 @@
 export type InvoiceThemeStyle =
-  | 'classic'        // Classic My Billbook (clean double border, standard GST grid, traditional compact layout)
-  | 'stylish'        // Modern Stylish (rich color banner header, rounded card details, badge, prominent totals)
-  | 'advanced'       // Advanced GST Professional (statutory compliance, full HSN/SAC summary, reverse charge, bank QR)
-  | 'minimal'        // Minimalist Crisp (clean light typography, subtle dividers, modern borderless elegance)
-  | 'corporate'      // Corporate Premium (dual-tone header, formal seal box, watermark crest, executive legal terms)
-  | 'thermal';       // Compact Thermal / POS (condensed columns, slip layout, high information density)
+  | 'casbiro'         // Casbiro Invoice - Main (solid green header banner, soft info cards, crisp GST table)
+  | 'casbiro-curved'  // Casbiro Invoice - Option B (deep forest curved header with mint accent, outlined rounded cards)
+  | 'casbiro-sidebar' // Casbiro Invoice - Option C (thick left accent bar, clean white header, soft tinted table header)
+  | 'classic'         // Classic My Billbook (clean double border, standard GST grid, traditional compact layout)
+  | 'stylish'         // Modern Stylish (rich color banner header, rounded card details, badge, prominent totals)
+  | 'advanced'        // Advanced GST Professional (statutory compliance, full HSN/SAC summary, reverse charge, bank QR)
+  | 'minimal'         // Minimalist Crisp (clean light typography, subtle dividers, modern borderless elegance)
+  | 'corporate'       // Corporate Premium (dual-tone header, formal seal box, watermark crest, executive legal terms)
+  | 'thermal';        // Compact Thermal / POS (condensed columns, slip layout, high information density)
 
 export type InvoiceThemeColor =
   | 'emerald'        // #0B5D2A (My Billbook Default Emerald Green)

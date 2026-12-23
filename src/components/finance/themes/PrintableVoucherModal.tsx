@@ -161,7 +161,7 @@ export const PrintableVoucherModal: React.FC<PrintableVoucherModalProps> = ({
                       Select Theme Style
                     </span>
                     <div className="grid grid-cols-2 gap-1 text-xs">
-                      {(['classic', 'stylish', 'advanced', 'minimal', 'corporate', 'thermal'] as InvoiceThemeStyle[]).map(
+                      {(['casbiro', 'casbiro-curved', 'casbiro-sidebar', 'classic', 'stylish', 'advanced', 'minimal', 'corporate', 'thermal'] as InvoiceThemeStyle[]).map(
                         (st) => (
                           <button
                             key={st}
@@ -173,7 +173,7 @@ export const PrintableVoucherModal: React.FC<PrintableVoucherModalProps> = ({
                                 : 'hover:bg-slate-100 text-slate-700'
                             }`}
                           >
-                            {st}
+                            {st.replace(/-/g, ' ')}
                           </button>
                         )
                       )}

@@ -181,6 +181,90 @@
         "status": { "type": "string" }
       },
       "required": ["id", "name", "category"]
+    },
+    "TransportationRequest": {
+      "title": "TransportationRequest",
+      "description": "Employee transportation and fleet booking requests",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tripId": { "type": "string" },
+        "requester": { "type": "string" },
+        "requesterId": { "type": "string" },
+        "department": { "type": "string" },
+        "purpose": { "type": "string" },
+        "route": { "type": "string" },
+        "dateTime": { "type": "string" },
+        "vehicle": { "type": "string" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "tripId", "requester", "purpose", "route", "dateTime", "status"]
+    },
+    "MaintenanceRequest": {
+      "title": "MaintenanceRequest",
+      "description": "Facility, electrical, and HVAC maintenance work tickets",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "locationAsset": { "type": "string" },
+        "category": { "type": "string" },
+        "reportedBy": { "type": "string" },
+        "reportedById": { "type": "string" },
+        "department": { "type": "string" },
+        "priority": { "type": "string" },
+        "estimatedCost": { "type": "number" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ticketId", "locationAsset", "category", "reportedBy", "priority", "status"]
+    },
+    "AssetRequest": {
+      "title": "AssetRequest",
+      "description": "Staff requests for equipment, hardware, and office assets",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "requestId": { "type": "string" },
+        "requester": { "type": "string" },
+        "requesterId": { "type": "string" },
+        "department": { "type": "string" },
+        "requestedItem": { "type": "string" },
+        "priority": { "type": "string" },
+        "neededBy": { "type": "string" },
+        "estimatedValue": { "type": "number" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "requestId", "requester", "requestedItem", "priority", "neededBy", "status"]
+    },
+    "ItSupportTicket": {
+      "title": "ItSupportTicket",
+      "description": "IT Support helpdesk tickets submitted under the Request module",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ticketRef": { "type": "string" },
+        "requestType": { "type": "string" },
+        "category": { "type": "string" },
+        "summary": { "type": "string" },
+        "requester": { "type": "string" },
+        "requesterId": { "type": "string" },
+        "department": { "type": "string" },
+        "priority": { "type": "string" },
+        "status": { "type": "string" },
+        "details": { "type": "object" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ticketRef", "requestType", "category", "summary", "requester", "status"]
     }
   },
   "firestore": {
@@ -239,6 +323,22 @@
     "/user_menu_permissions/{permId}": {
       "schema": "User",
       "description": "Granular user side-menu authorizations"
+    },
+    "/transportation_requests/{requestId}": {
+      "schema": "TransportationRequest",
+      "description": "Employee transportation and fleet booking requests"
+    },
+    "/maintenance_requests/{requestId}": {
+      "schema": "MaintenanceRequest",
+      "description": "Facility, electrical, and HVAC maintenance tickets"
+    },
+    "/asset_requests/{requestId}": {
+      "schema": "AssetRequest",
+      "description": "Employee hardware, equipment, and office asset requests"
+    },
+    "/it_support_tickets/{ticketId}": {
+      "schema": "ItSupportTicket",
+      "description": "IT Support tickets including password resets, hardware, software access, and network issues"
     }
   }
 }

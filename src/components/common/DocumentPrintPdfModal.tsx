@@ -152,6 +152,9 @@ export const DocumentPrintPdfModal: React.FC<DocumentPrintPdfModalProps> = ({
   };
 
   const themeStyles: { id: InvoiceThemeStyle; label: string; desc: string }[] = [
+    { id: 'casbiro', label: 'Casbiro Invoice (Main)', desc: 'Solid banner header & soft cards' },
+    { id: 'casbiro-curved', label: 'Casbiro Curved Forest', desc: 'Curved dark header & outlined cards' },
+    { id: 'casbiro-sidebar', label: 'Casbiro Sidebar Strip', desc: 'Left accent bar & clean white header' },
     { id: 'classic', label: 'Classic GST', desc: 'Official compact GST invoice grid' },
     { id: 'stylish', label: 'Modern Stylish', desc: 'Color banner with card details' },
     { id: 'advanced', label: 'Advanced GST', desc: 'Statutory compliance with HSN breakdown' },

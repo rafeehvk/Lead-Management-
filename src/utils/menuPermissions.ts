@@ -27,6 +27,7 @@ export const SIDE_MENU_CATEGORIES = [
   'Finance & Accounts',
   'Document Expiry & Compliance',
   'Asset Management',
+  'Requests',
   'Settings & Administration',
 ] as const;
 
@@ -625,6 +626,36 @@ export const SIDE_MENU_DEFINITIONS: MenuItemDefinition[] = [
     description: 'Asset categories, locations, and depreciation rules.',
   },
 
+  // Requests
+  {
+    id: 'request-transportation',
+    name: 'Transportation Request',
+    category: 'Requests',
+    categoryIcon: 'Truck',
+    description: 'Book vehicles for client visits, airport transfers, and logistics runs.',
+  },
+  {
+    id: 'request-maintenance',
+    name: 'Maintenance Request',
+    category: 'Requests',
+    categoryIcon: 'Wrench',
+    description: 'Report electrical, HVAC, and facility maintenance tickets.',
+  },
+  {
+    id: 'request-asset',
+    name: 'Asset Request',
+    category: 'Requests',
+    categoryIcon: 'Laptop',
+    description: 'Request hardware, equipment, and office assets for staff.',
+  },
+  {
+    id: 'request-it-support',
+    name: 'IT Support',
+    category: 'Requests',
+    categoryIcon: 'LifeBuoy',
+    description: 'Raise IT tickets, password resets, hardware/network issues, and app access requests.',
+  },
+
   // Settings & Administration
   {
     id: 'pricing',
@@ -740,6 +771,13 @@ export function getDefaultMenuPermissionsForRole(role: UserRole): Record<string,
           result[item.id] = {
             viewOnly: true,
             entry: false,
+            edit: false,
+            delete: false,
+          };
+        } else if (item.category === 'Requests') {
+          result[item.id] = {
+            viewOnly: true,
+            entry: true,
             edit: false,
             delete: false,
           };
@@ -1110,6 +1148,12 @@ export const ONBOARDING_ASSIGNABLE_MODULES: Array<{
       'asset-settings',
       'hr-branch-dashboard',
     ],
+  },
+  {
+    id: 'Requests',
+    label: 'Requests',
+    category: 'Operations',
+    navTabs: ['request-transportation', 'request-maintenance', 'request-asset', 'request-it-support'],
   },
   {
     id: 'Operations & Schedules',

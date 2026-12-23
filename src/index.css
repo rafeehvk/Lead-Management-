@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -452,26 +453,39 @@
   display: none;
 }
 
-/* Proposal A4 Page & Viewer Styles */
+/* Proposal A4/A5/Letter Page & Viewer Styles */
 .proposal-page {
-  width: 794px;
-  height: 1123px;
-  min-height: 1123px;
-  max-height: 1123px;
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
   box-sizing: border-box;
   background-color: #FFFFFF;
   position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
+}
+
+.proposal-page.paper-a4 {
+  max-width: 210mm;
+  min-height: 297mm;
+}
+
+.proposal-page.paper-a5 {
+  max-width: 148mm;
+  min-height: 210mm;
+}
+
+.proposal-page.paper-letter {
+  max-width: 215.9mm;
+  min-height: 279.4mm;
 }
 
 /* Screen View Card Presentation */
 .proposal-page-card {
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-  border-radius: 4px;
+  border: 1px solid #C0C9C0;
+  box-shadow: 0 6px 20px -4px rgba(14, 77, 64, 0.08), 0 2px 6px -2px rgba(24, 29, 27, 0.06);
+  border-radius: 6px;
 }
 
 /* Clean Edge-to-edge capture during PDF export */
@@ -481,10 +495,9 @@
   border: none !important;
   border-radius: 0 !important;
   margin: 0 !important;
-  width: 794px !important;
-  height: 1123px !important;
-  min-height: 1123px !important;
-  max-height: 1123px !important;
+  width: 210mm !important;
+  min-height: 297mm !important;
+  max-width: 210mm !important;
 }
 
 .pdf-export-mode .proposal-print-header-band,
