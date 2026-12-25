@@ -270,7 +270,7 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Header Banner */}
-      <div className="bg-linear-to-r from-emerald-800 via-[#0B5D2A] to-slate-900 rounded-2xl p-6 text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="bg-linear-to-r from-emerald-800 via-[#0E4D40] to-slate-900 rounded-2xl p-6 text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-bold mb-2">
             <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
@@ -328,14 +328,14 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
               onClick={() => setActiveCategory(cat.id)}
               className={`p-4 rounded-xl text-left border transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
                 isActive
-                  ? 'bg-white border-[#168A45] shadow-md ring-2 ring-emerald-500/20'
+                  ? 'bg-white border-[#19866E] shadow-md ring-2 ring-emerald-500/20'
                   : 'bg-white/80 hover:bg-white border-gray-200 shadow-2xs hover:border-gray-300'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
                 <span
                   className={`p-2 rounded-lg ${
-                    isActive ? 'bg-[#EAF7EF] text-[#0B5D2A]' : 'bg-slate-100 text-slate-600'
+                    isActive ? 'bg-[#E6F4F0] text-[#0E4D40]' : 'bg-slate-100 text-slate-600'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -343,7 +343,7 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
                 <span className="flex items-center space-x-1 text-[10px] font-bold text-slate-500">
                   <span
                     className="w-2.5 h-2.5 rounded-full inline-block shrink-0 shadow-2xs"
-                    style={{ backgroundColor: activePalette?.hex || '#0B5D2A' }}
+                    style={{ backgroundColor: activePalette?.hex || '#0E4D40' }}
                   />
                   <span className="capitalize">{config.themeStyle}</span>
                 </span>
@@ -382,7 +382,7 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
                     onClick={() => updateCurrentConfig({ themeStyle: preset.id })}
                     className={`p-3 rounded-xl border text-left cursor-pointer transition-all flex flex-col justify-between ${
                       isSelected
-                        ? 'border-[#0B5D2A] bg-[#EAF7EF]/50 shadow-2xs ring-2 ring-emerald-500/20'
+                        ? 'border-[#0E4D40] bg-[#E6F4F0]/50 shadow-2xs ring-2 ring-emerald-500/20'
                         : 'border-gray-200 hover:border-gray-300 hover:bg-slate-50/60'
                     }`}
                   >
@@ -390,7 +390,7 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-bold text-xs text-slate-900">{preset.name}</span>
                         {isSelected ? (
-                          <span className="p-0.5 rounded-full bg-[#0B5D2A] text-white">
+                          <span className="p-0.5 rounded-full bg-[#0E4D40] text-white">
                             <Check className="w-3 h-3" />
                           </span>
                         ) : (
@@ -464,7 +464,7 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
             <div className="p-3.5 bg-slate-50 border border-gray-200 rounded-xl space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <ImageIcon className="w-3.5 h-3.5 text-[#168A45]" />
+                  <ImageIcon className="w-3.5 h-3.5 text-[#19866E]" />
                   <span>Invoice Logo Slot</span>
                 </span>
                 {invoiceLogo ? (
@@ -487,7 +487,7 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
                       className="max-h-full max-w-full object-contain"
                     />
                   ) : (
-                    <div className="w-full h-full rounded-lg bg-[#168A45] flex items-center justify-center text-white font-black text-xl">
+                    <div className="w-full h-full rounded-lg bg-[#19866E] flex items-center justify-center text-white font-black text-xl">
                       {companySettings.brandName ? companySettings.brandName.charAt(0) : 'M'}
                     </div>
                   )}
@@ -506,7 +506,7 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
                       type="button"
                       disabled={isUploadingLogo}
                       onClick={() => logoInputRef.current?.click()}
-                      className="text-xs bg-[#168A45] hover:bg-[#127038] text-white px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+                      className="text-xs bg-[#19866E] hover:bg-[#136B58] text-white px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs disabled:opacity-50"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       <span>{isUploadingLogo ? 'Optimizing...' : invoiceLogo ? 'Replace Logo' : 'Upload Invoice Logo'}</span>
@@ -535,11 +535,11 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
                 <div className="font-bold text-slate-900 truncate">
                   {companySettings.companyName || 'Casbiro Solutions Private Limited'}
                   {companySettings.brandName && (
-                    <span className="text-[#168A45] font-normal ml-1">({companySettings.brandName})</span>
+                    <span className="text-[#19866E] font-normal ml-1">({companySettings.brandName})</span>
                   )}
                 </div>
                 <div className="flex items-start gap-1 text-[10px] text-slate-500">
-                  <MapPin className="w-3 h-3 text-[#168A45] shrink-0 mt-0.5" />
+                  <MapPin className="w-3 h-3 text-[#19866E] shrink-0 mt-0.5" />
                   <span className="line-clamp-2">
                     {companySettings.address || 'No. 4/461, 2nd Floor, Valamkattil Tower, Judgemukku, Kakkanad, Kochi, Kerala – 682021'}
                   </span>
@@ -912,7 +912,7 @@ export const InvoiceThemeSettingsManager: React.FC = () => {
 
             <div className="p-3 bg-slate-50 rounded-xl border border-gray-200 text-[11px] text-slate-600 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-[#168A45] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#19866E] shrink-0" />
                 <span>
                   Active Theme: <b>{currentThemeConfig.themeStyle.toUpperCase()}</b> • Palette:{' '}
                   <b>{currentThemeConfig.primaryColor.toUpperCase()}</b>. Changes are saved automatically.

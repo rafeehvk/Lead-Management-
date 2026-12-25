@@ -29,6 +29,7 @@ import {
   Fingerprint,
 } from 'lucide-react';
 import { User as UserType } from '../../types';
+import { hrStorage } from '../../services/hrStorageService';
 import { WeeklyAttendanceHeatmap } from './WeeklyAttendanceHeatmap';
 import { TeamLeaveCalendar } from './TeamLeaveCalendar';
 import { UserMonthlyAttendanceHeatmap } from './UserMonthlyAttendanceHeatmap';
@@ -293,16 +294,22 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
     return mine.filter((r) => statusFilter === 'All' || r.status === statusFilter);
   }, [attendance, selfStaffIdentity, statusFilter]);
 
+  // Ensure staff roster never contains duplicate records
+  const uniqueStaff = useMemo(
+    () => hrStorage.deduplicateStaffRecords(staff).unique,
+    [staff]
+  );
+
   // Calculate stats for selected date
   const recordsForDate = attendance.filter((r) => r.date === selectedDate);
-  const totalRoster = staff.length;
+  const totalRoster = uniqueStaff.length;
   const presentCount = recordsForDate.filter((r) => r.status === 'Present').length;
   const lateCount = recordsForDate.filter((r) => r.status === 'Late').length;
   const leaveCount = recordsForDate.filter((r) => r.status === 'Leave').length;
   const absentCount = recordsForDate.filter((r) => r.status === 'Absent').length;
 
   // Filtered attendance rows
-  const filteredStaffAttendance = staff.filter((s) => {
+  const filteredStaffAttendance = uniqueStaff.filter((s) => {
     const matchSearch =
       s.fullName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.id.toLowerCase().includes(searchQuery.toLowerCase());
@@ -447,11 +454,11 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
             onClick={() => setActiveTab('attendance')}
             className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'attendance'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <Clock className="w-4 h-4 text-[#168A45]" />
+            <Clock className="w-4 h-4 text-[#19866E]" />
             <span>{isStaffSelfServiceOnly ? 'Mark My Attendance' : 'Daily Biometric Attendance'}</span>
           </button>
 
@@ -461,11 +468,11 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                 onClick={() => setActiveTab('my-heatmap')}
                 className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   activeTab === 'my-heatmap'
-                    ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                    ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                     : 'text-slate-600 hover:bg-slate-50'
                 }`}
               >
-                <Sparkles className="w-4 h-4 text-[#168A45]" />
+                <Sparkles className="w-4 h-4 text-[#19866E]" />
                 <span>My Monthly Heatmap</span>
               </button>
 
@@ -473,11 +480,11 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                 onClick={() => setActiveTab('leave-calendar')}
                 className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   activeTab === 'leave-calendar'
-                    ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                    ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                     : 'text-slate-600 hover:bg-slate-50'
                 }`}
               >
-                <Calendar className="w-4 h-4 text-[#168A45]" />
+                <Calendar className="w-4 h-4 text-[#19866E]" />
                 <span>Team Leave Calendar</span>
               </button>
 
@@ -485,11 +492,11 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                 onClick={() => setActiveTab('heatmap')}
                 className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   activeTab === 'heatmap'
-                    ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                    ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                     : 'text-slate-600 hover:bg-slate-50'
                 }`}
               >
-                <LayoutGrid className="w-4 h-4 text-[#168A45]" />
+                <LayoutGrid className="w-4 h-4 text-[#19866E]" />
                 <span>Weekly Attendance Heatmap</span>
               </button>
             </>
@@ -499,11 +506,11 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
             onClick={() => setActiveTab('leave-requests')}
             className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'leave-requests'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <CalendarX className="w-4 h-4 text-[#168A45]" />
+            <CalendarX className="w-4 h-4 text-[#19866E]" />
             <span>
               {isStaffSelfServiceOnly
                 ? `Submit Leave Request (${visibleLeaveRequests.filter((l) => l.status === 'Pending').length} Pending)`
@@ -516,11 +523,11 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
               onClick={() => setActiveTab('leave-balances')}
               className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'leave-balances'
-                  ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                  ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                   : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
-              <FileText className="w-4 h-4 text-[#168A45]" />
+              <FileText className="w-4 h-4 text-[#19866E]" />
               <span>Staff Leave Balances</span>
             </button>
           )}
@@ -529,7 +536,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
         {(activeTab === 'leave-requests' || (!isStaffSelfServiceOnly && (activeTab === 'leave-balances' || activeTab === 'leave-calendar' || activeTab === 'my-heatmap'))) && (
           <button
             onClick={() => handleOpenApplyLeave(selfStaffIdentity?.id)}
-            className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>{isStaffSelfServiceOnly ? 'Submit Leave Request' : 'Apply Leave'}</span>
@@ -556,7 +563,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                   <button
                     type="button"
                     onClick={handleSelfPunchIn}
-                    className="px-4 py-2 rounded-xl bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold text-xs flex items-center space-x-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="px-4 py-2 rounded-xl bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold text-xs flex items-center space-x-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Fingerprint className="w-4 h-4" />
                     <span>Mark Attendance In</span>
@@ -670,7 +677,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('my-heatmap')}
-              className="px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-xl transition-all shadow-xs flex items-center space-x-1.5 cursor-pointer self-start sm:self-auto shrink-0"
+              className="px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-xl transition-all shadow-xs flex items-center space-x-1.5 cursor-pointer self-start sm:self-auto shrink-0"
             >
               <span>View My Monthly Heatmap</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -838,7 +845,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
 
           {/* Weekly Attendance Heatmap inside Attendance Overview */}
           <WeeklyAttendanceHeatmap
-            staff={staff}
+            staff={uniqueStaff}
             attendance={attendance}
             leaveRequests={leaveRequests}
             onMarkAttendance={onMarkAttendance}
@@ -897,7 +904,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenApplyLeave(selfStaffIdentity?.id)}
-                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer whitespace-nowrap shrink-0"
+                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Submit Leave Request</span>
@@ -907,7 +914,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                 onClick={() => setActiveTab('leave-calendar')}
                 className="flex items-center space-x-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-2xs"
               >
-                <Calendar className="w-3.5 h-3.5 text-[#168A45]" />
+                <Calendar className="w-3.5 h-3.5 text-[#19866E]" />
                 <span>View Team Availability Calendar →</span>
               </button>
             )}
@@ -940,7 +947,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleOpenApplyLeave(selfStaffIdentity?.id)}
-                            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>Submit Leave Request</span>
@@ -1027,7 +1034,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
               </div>
               <button
                 onClick={() => handleOpenApplyLeave()}
-                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Apply Staff Leave</span>
@@ -1098,7 +1105,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                         <td className="px-4 py-3 text-right">
                           <button
                             onClick={() => handleOpenApplyLeave(bal.staffId)}
-                            className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#0B5D2A] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer"
+                            className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#0E4D40] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                             <span>Apply</span>
@@ -1158,7 +1165,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                         });
                         setSubmitError(null);
                       }}
-                      className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-[#168A45]"
+                      className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-[#19866E]"
                     >
                       {staff.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -1171,7 +1178,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                 {selectedStaff && (
                   <div className="mt-2 p-2.5 bg-slate-50 rounded-xl border border-slate-200/70 flex items-center justify-between text-[11px]">
                     <div className="flex items-center space-x-2">
-                      <div className="w-7 h-7 rounded-lg bg-[#EAF7EF] text-[#0B5D2A] flex items-center justify-center font-bold text-xs">
+                      <div className="w-7 h-7 rounded-lg bg-[#E6F4F0] text-[#0E4D40] flex items-center justify-center font-bold text-xs">
                         {selectedStaff.fullName.charAt(0)}
                       </div>
                       <div>
@@ -1207,22 +1214,22 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                         }}
                         className={`p-2 rounded-xl text-left border transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-[#168A45] bg-[#EAF7EF] ring-2 ring-[#168A45]/20'
+                            ? 'border-[#19866E] bg-[#E6F4F0] ring-2 ring-[#19866E]/20'
                             : isExhausted
                             ? 'border-slate-200 bg-slate-50/60 opacity-80 hover:border-slate-300'
-                            : 'border-slate-200 bg-white hover:border-[#168A45]/50 hover:bg-slate-50'
+                            : 'border-slate-200 bg-white hover:border-[#19866E]/50 hover:bg-slate-50'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className={`text-[11px] font-bold ${isSelected ? 'text-[#0B5D2A]' : 'text-slate-800'}`}>
+                          <span className={`text-[11px] font-bold ${isSelected ? 'text-[#0E4D40]' : 'text-slate-800'}`}>
                             {cat.label.replace(' Leave', '')}
                           </span>
-                          {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#168A45]" />}
+                          {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#19866E]" />}
                         </div>
                         <div className="mt-1 flex items-baseline justify-between">
                           <span
                             className={`text-sm font-bold ${
-                              isExhausted ? 'text-rose-600' : isSelected ? 'text-[#0B5D2A]' : 'text-slate-900'
+                              isExhausted ? 'text-rose-600' : isSelected ? 'text-[#0E4D40]' : 'text-slate-900'
                             }`}
                           >
                             {cat.availableDays}
@@ -1284,7 +1291,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                       setLeaveForm({ ...leaveForm, leaveType: e.target.value as LeaveType });
                       setSubmitError(null);
                     }}
-                    className="w-full border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-[#168A45]"
+                    className="w-full border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-[#19866E]"
                   >
                     {validation.allCategories.map((cat) => (
                       <option key={cat.leaveType} value={cat.leaveType}>
@@ -1321,7 +1328,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                     className={`w-full border rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:ring-2 ${
                       !validation.isValid && !validation.category.isExemptFromQuota
                         ? 'border-rose-300 bg-rose-50/40 text-rose-900 focus:ring-rose-400'
-                        : 'border-slate-200 bg-white focus:ring-[#168A45]'
+                        : 'border-slate-200 bg-white focus:ring-[#19866E]'
                     }`}
                   />
                 </div>
@@ -1373,7 +1380,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                       });
                       setSubmitError(null);
                     }}
-                    className="w-full border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#168A45]"
+                    className="w-full border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#19866E]"
                   />
                 </div>
                 <div>
@@ -1393,7 +1400,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                       });
                       setSubmitError(null);
                     }}
-                    className="w-full border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#168A45]"
+                    className="w-full border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#19866E]"
                   />
                 </div>
               </div>
@@ -1500,7 +1507,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                   placeholder="e.g. Arvind Menon (will cover assigned tasks)"
                   value={leaveForm.substituteStaff}
                   onChange={(e) => setLeaveForm({ ...leaveForm, substituteStaff: e.target.value })}
-                  className="w-full border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#168A45]"
+                  className="w-full border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#19866E]"
                 />
               </div>
 
@@ -1518,7 +1525,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                     setLeaveForm({ ...leaveForm, reason: e.target.value });
                     setSubmitError(null);
                   }}
-                  className="w-full border border-slate-200 rounded-xl p-3 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#168A45]"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#19866E]"
                 />
               </div>
 
@@ -1585,7 +1592,7 @@ export const AttendanceAndLeaveView: React.FC<AttendanceAndLeaveViewProps> = ({
                   className={`px-4 py-2 rounded-xl font-bold transition-all ${
                     !validation.canSubmit
                       ? 'bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed shadow-none'
-                      : 'bg-[#168A45] hover:bg-[#0B5D2A] text-white cursor-pointer shadow-xs'
+                      : 'bg-[#19866E] hover:bg-[#0E4D40] text-white cursor-pointer shadow-xs'
                   }`}
                 >
                   {!validation.canSubmit

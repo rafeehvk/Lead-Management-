@@ -319,10 +319,10 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
       setTemplate((prev) => ({
         ...prev,
         templateName: 'Casbiro Executive Emerald',
-        headerBgColor: '#0B5D2A',
+        headerBgColor: '#0E4D40',
         headerTextColor: '#FFFFFF',
-        accentColor: '#168A45',
-        photoBorderColor: '#168A45',
+        accentColor: '#19866E',
+        photoBorderColor: '#19866E',
         photoShape: 'circle',
         useFullBackgroundArtwork: false,
       }));
@@ -401,7 +401,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
 
           <button
             onClick={handleSave}
-            className="flex items-center space-x-1.5 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+            className="flex items-center space-x-1.5 px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>Save Template</span>
@@ -416,7 +416,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
             onClick={() => setEditorMode('drag_drop')}
             className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-bold text-xs transition-all cursor-pointer ${
               editorMode === 'drag_drop'
-                ? 'bg-[#168A45] text-white shadow-xs'
+                ? 'bg-[#19866E] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -428,7 +428,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
             onClick={() => setEditorMode('classic')}
             className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-bold text-xs transition-all cursor-pointer ${
               editorMode === 'classic'
-                ? 'bg-white text-[#0B5D2A] shadow-xs'
+                ? 'bg-white text-[#0E4D40] shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -468,7 +468,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
                   onClick={() => setActiveSide('front')}
                   className={`px-3 py-1 rounded-lg font-bold text-xs transition-colors cursor-pointer ${
                     activeSide === 'front'
-                      ? 'bg-[#168A45] text-white'
+                      ? 'bg-[#19866E] text-white'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -478,7 +478,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
                   onClick={() => setActiveSide('back')}
                   className={`px-3 py-1 rounded-lg font-bold text-xs transition-colors cursor-pointer ${
                     activeSide === 'back'
-                      ? 'bg-[#168A45] text-white'
+                      ? 'bg-[#19866E] text-white'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -586,11 +586,11 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
               onClick={() => setActiveTab('template')}
               className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl font-bold cursor-pointer transition-colors ${
                 activeTab === 'template'
-                  ? 'bg-emerald-50 text-[#0B5D2A] border border-emerald-200'
+                  ? 'bg-emerald-50 text-[#0E4D40] border border-emerald-200'
                   : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
-              <Upload className="w-4 h-4 text-[#168A45]" />
+              <Upload className="w-4 h-4 text-[#19866E]" />
               <span>1. Upload Template & Theme</span>
             </button>
 
@@ -601,11 +601,11 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
               }}
               className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl font-bold cursor-pointer transition-colors ${
                 activeTab === 'photo'
-                  ? 'bg-emerald-50 text-[#0B5D2A] border border-emerald-200'
+                  ? 'bg-emerald-50 text-[#0E4D40] border border-emerald-200'
                   : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
-              <Image className="w-4 h-4 text-[#168A45]" />
+              <Image className="w-4 h-4 text-[#19866E]" />
               <span>2. Photo Styling</span>
             </button>
 
@@ -613,11 +613,11 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
               onClick={() => setActiveTab('fields')}
               className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl font-bold cursor-pointer transition-colors ${
                 activeTab === 'fields'
-                  ? 'bg-emerald-50 text-[#0B5D2A] border border-emerald-200'
+                  ? 'bg-emerald-50 text-[#0E4D40] border border-emerald-200'
                   : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
-              <Type className="w-4 h-4 text-[#168A45]" />
+              <Type className="w-4 h-4 text-[#19866E]" />
               <span>3. Fields & Placement</span>
               <span className="ml-1 bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.2 rounded-full font-mono">
                 {template.fields.filter((f) => f.visible).length}
@@ -631,11 +631,11 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
               }}
               className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl font-bold cursor-pointer transition-colors ${
                 activeTab === 'back'
-                  ? 'bg-emerald-50 text-[#0B5D2A] border border-emerald-200'
+                  ? 'bg-emerald-50 text-[#0E4D40] border border-emerald-200'
                   : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
-              <FileText className="w-4 h-4 text-[#168A45]" />
+              <FileText className="w-4 h-4 text-[#19866E]" />
               <span>4. Back Side / Terms</span>
             </button>
           </div>
@@ -653,7 +653,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
                     onClick={() => applyPreset('emerald')}
                     className="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-500 text-left bg-white transition-all cursor-pointer flex items-center space-x-2"
                   >
-                    <div className="w-4 h-4 rounded-full bg-[#0B5D2A] shrink-0" />
+                    <div className="w-4 h-4 rounded-full bg-[#0E4D40] shrink-0" />
                     <div>
                       <div className="font-bold text-slate-800 text-[11px]">Emerald Pro</div>
                       <div className="text-[9px] text-slate-400">Casbiro Default</div>
@@ -1085,7 +1085,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
                     <div className="flex items-center space-x-2">
                       <input
                         type="color"
-                        value={template.photoBorderColor || '#168A45'}
+                        value={template.photoBorderColor || '#19866E'}
                         onChange={(e) =>
                           setTemplate((prev) => ({ ...prev, photoBorderColor: e.target.value }))
                         }
@@ -1093,7 +1093,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
                       />
                       <input
                         type="text"
-                        value={template.photoBorderColor || '#168A45'}
+                        value={template.photoBorderColor || '#19866E'}
                         onChange={(e) =>
                           setTemplate((prev) => ({ ...prev, photoBorderColor: e.target.value }))
                         }
@@ -1203,7 +1203,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
 
                 <button
                   onClick={() => setIsAddingField(true)}
-                  className="flex items-center space-x-1 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  className="flex items-center space-x-1 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Field</span>
@@ -1285,7 +1285,7 @@ export const IdCardSettingsView: React.FC<IdCardSettingsViewProps> = ({
                     </button>
                     <button
                       onClick={handleAddField}
-                      className="px-4 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold cursor-pointer"
+                      className="px-4 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold cursor-pointer"
                     >
                       Insert Onto Card
                     </button>

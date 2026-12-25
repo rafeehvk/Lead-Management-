@@ -443,9 +443,19 @@ export class ERPFinanceStorageService {
         details: `Updated party ${saved.name} (${saved.type} - ${saved.category})`,
       });
     } else {
-      const id = `PRT-${Date.now().toString().slice(-4)}`;
+      let id = `PRT-${Date.now().toString().slice(-4)}`;
+      if (this.parties.some((p) => p.id === id)) {
+        id = `PRT-${Date.now().toString().slice(-6)}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      }
       const prefix = party.type === 'Customer' ? 'CUST' : party.type === 'Vendor' ? 'VND' : 'PRT';
-      const code = party.code || `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+      let code = party.code?.trim();
+      if (!code) {
+        let candidate = `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+        while (this.parties.some((p) => p.code.toLowerCase() === candidate.toLowerCase())) {
+          candidate = `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+        }
+        code = candidate;
+      }
       saved = {
         id,
         code,
@@ -1148,11 +1158,12 @@ export class ERPFinanceStorageService {
         id,
         code: item.code,
         name: item.name,
-        sku: item.sku || item.code,
-        barcode: item.barcode,
+        sku: item.sku?.trim() || item.code,
+        barcode: item.barcode?.trim() || '',
         description: item.description || '',
         brand: item.brand || 'Generic',
-        category: item.category || 'General Supplies',
+        group: item.group?.trim() || '',
+        category: item.category?.trim() || 'General Supplies',
         hsnCode: item.hsnCode !== undefined ? item.hsnCode : '',
         isService: item.isService || false,
         baseUnit: item.baseUnit || 'NOS',
@@ -6303,7 +6314,7 @@ export class ERPFinanceStorageService {
       description: data.description || `${data.name} corporate operational expenses`,
       allocatedBudget: Number(data.allocatedBudget) || 100000,
       actualSpend: 0,
-      color: data.color || '#0B5D2A',
+      color: data.color || '#0E4D40',
       isSystem: false,
       createdAt: new Date().toISOString().split('T')[0],
     };

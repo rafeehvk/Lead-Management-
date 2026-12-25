@@ -76,7 +76,7 @@ const formatCompactINR = (val: number): string => {
   return `₹${val}`;
 };
 
-const COLORS = ['#168A45', '#2563eb', '#8b5cf6', '#d97706', '#dc2626', '#0891b2', '#4f46e5'];
+const COLORS = ['#19866E', '#2563eb', '#8b5cf6', '#d97706', '#dc2626', '#0891b2', '#4f46e5'];
 
 export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps> = ({
   onNavigateTab,
@@ -416,7 +416,7 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
       <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-[#168A45] shadow-2xs shrink-0 mt-0.5">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-[#19866E] shadow-2xs shrink-0 mt-0.5">
               <Wallet className="w-6 h-6" />
             </div>
             <div>
@@ -424,7 +424,7 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
                 <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                   Finance Executive Dashboard
                 </h1>
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                   {financialYear}
                 </span>
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 flex items-center gap-1">
@@ -455,7 +455,7 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
             {/* Quick Actions Launcher */}
             <button
               onClick={() => setIsQuickActionsOpen(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-[#168A45] hover:bg-[#127038] text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 bg-[#19866E] hover:bg-[#136B58] text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Quick Actions</span>
@@ -620,7 +620,7 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
       <div className="space-y-2">
         <div className="flex items-center justify-between px-1">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-[#168A45]" />
+            <Layers className="w-3.5 h-3.5 text-[#19866E]" />
             Core Financial KPI Cards (Click any card to drill down to source transactions)
           </h2>
           <span className="text-[11px] text-slate-400 font-medium">
@@ -637,11 +637,11 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
             <div>
               <div className="flex items-center justify-between text-slate-400 mb-1.5">
                 <span className="text-[10px] font-bold uppercase tracking-wider">Total Sales</span>
-                <div className="p-1 bg-emerald-50 text-[#168A45] rounded-md">
+                <div className="p-1 bg-emerald-50 text-[#19866E] rounded-md">
                   <TrendingUp className="w-3 h-3" />
                 </div>
               </div>
-              <div className="text-base font-black font-mono text-slate-900 group-hover:text-[#168A45] transition-colors">
+              <div className="text-base font-black font-mono text-slate-900 group-hover:text-[#19866E] transition-colors">
                 {formatINR(totalSales)}
               </div>
             </div>
@@ -703,7 +703,7 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
             <div>
               <div className="flex items-center justify-between text-slate-400 mb-1.5">
                 <span className="text-[10px] font-bold uppercase tracking-wider">Gross Profit</span>
-                <div className="p-1 bg-emerald-50 text-[#168A45] rounded-md">
+                <div className="p-1 bg-emerald-50 text-[#19866E] rounded-md">
                   <DollarSign className="w-3 h-3" />
                 </div>
               </div>
@@ -725,7 +725,7 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
             <div>
               <div className="flex items-center justify-between text-slate-400 mb-1.5">
                 <span className="text-[10px] font-bold uppercase tracking-wider">Net Profit</span>
-                <div className="p-1 bg-emerald-50 text-[#168A45] rounded-md">
+                <div className="p-1 bg-emerald-50 text-[#19866E] rounded-md">
                   <CheckCircle2 className="w-3 h-3" />
                 </div>
               </div>
@@ -899,16 +899,16 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
           {/* KPI 13: Budget Utilization % */}
           <div
             onClick={() => setSelectedKpiDrilldown('budget-utilization')}
-            className="p-3.5 bg-white rounded-2xl border border-slate-200 hover:border-[#168A45] shadow-2xs hover:shadow-xs transition-all cursor-pointer group flex flex-col justify-between"
+            className="p-3.5 bg-white rounded-2xl border border-slate-200 hover:border-[#19866E] shadow-2xs hover:shadow-xs transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between text-slate-400 mb-1.5">
                 <span className="text-[10px] font-bold uppercase tracking-wider">Budget Utilized</span>
-                <div className="p-1 bg-emerald-50 text-[#168A45] rounded-md">
+                <div className="p-1 bg-emerald-50 text-[#19866E] rounded-md">
                   <PieIcon className="w-3 h-3" />
                 </div>
               </div>
-              <div className="text-base font-black font-mono text-[#168A45]">
+              <div className="text-base font-black font-mono text-[#19866E]">
                 {budgetUtilization}%
               </div>
             </div>
@@ -1001,7 +1001,7 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
                   }}
                 />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '8px' }} />
-                <Line type="monotone" dataKey="Sales" stroke="#168A45" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="Sales" stroke="#19866E" strokeWidth={2.5} dot={{ r: 3 }} />
                 <Line type="monotone" dataKey="Purchase" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} />
                 <Line type="monotone" dataKey="Expense" stroke="#dc2626" strokeWidth={2} dot={{ r: 3 }} />
                 <Line type="monotone" dataKey="Profit" stroke="#8b5cf6" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 3 }} />
@@ -1036,7 +1036,7 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
                   />
                   <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', paddingTop: '6px' }} />
                   <Bar dataKey="Budget" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Actual" fill="#168A45" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Actual" fill="#19866E" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="Committed" fill="#3b82f6" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -1066,7 +1066,7 @@ export const FinanceExecutiveDashboard: React.FC<FinanceExecutiveDashboardProps>
                     contentStyle={{ backgroundColor: '#0f172a', borderRadius: '12px', color: '#fff', fontSize: '11px' }}
                   />
                   <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', paddingTop: '6px' }} />
-                  <Bar dataKey="Receivables" fill="#168A45" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Receivables" fill="#19866E" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="Payables" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

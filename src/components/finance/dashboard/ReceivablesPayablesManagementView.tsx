@@ -364,7 +364,7 @@ export const ReceivablesPayablesManagementView: React.FC<ReceivablesPayablesMana
                 placeholder="Search party or invoice #..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:ring-1 focus:ring-[#168A45] focus:outline-none"
+                className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:ring-1 focus:ring-[#19866E] focus:outline-none"
               />
             </div>
 
@@ -482,7 +482,7 @@ export const ReceivablesPayablesManagementView: React.FC<ReceivablesPayablesMana
                         className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                         title="Generate Statement of Account (SOA)"
                       >
-                        <FileText className="w-3 h-3 text-[#168A45]" />
+                        <FileText className="w-3 h-3 text-[#19866E]" />
                         <span>SOA / PDF</span>
                       </button>
                     </td>

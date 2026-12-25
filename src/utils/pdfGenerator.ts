@@ -1,15 +1,44 @@
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas-pro';
 
+export type PdfPaperSize = 'A4' | 'A5' | 'Letter';
+
+const PAPER_PDF_CONFIG: Record<
+  PdfPaperSize,
+  { format: 'a4' | 'a5' | 'letter'; widthPx: number; heightPx: number }
+> = {
+  A4: { format: 'a4', widthPx: 794, heightPx: 1123 },
+  A5: { format: 'a5', widthPx: 559, heightPx: 794 },
+  Letter: { format: 'letter', widthPx: 816, heightPx: 1056 },
+};
+
+async function waitForImages(container: HTMLElement): Promise<void> {
+  const imgs = Array.from(container.querySelectorAll<HTMLImageElement>('img'));
+  await Promise.all(
+    imgs.map((img) => {
+      if (img.complete) return Promise.resolve();
+      return new Promise<void>((resolve) => {
+        const done = () => resolve();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        setTimeout(done, 2500);
+      });
+    })
+  );
+}
+
 export async function generatePdfFromElement(
   elementId: string,
   filename: string,
-  onProgress?: (message: string, current: number, total: number) => void
+  onProgress?: (message: string, current: number, total: number) => void,
+  paperSize: PdfPaperSize = 'A4'
 ): Promise<void> {
   const rootElement = document.getElementById(elementId);
   if (!rootElement) {
     throw new Error(`Element with ID "${elementId}" not found for PDF generation.`);
   }
+
+  const pageConfig = PAPER_PDF_CONFIG[paperSize] || PAPER_PDF_CONFIG.A4;
 
   // Find individual pages if present (e.g., .proposal-page)
   const pageElements = Array.from(rootElement.querySelectorAll<HTMLElement>('.proposal-page'));
@@ -17,17 +46,51 @@ export async function generatePdfFromElement(
   const pdf = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
-    format: 'a4',
+    format: pageConfig.format,
     compress: true,
   });
 
-  const pdfWidth = pdf.internal.pageSize.getWidth(); // 210mm
-  const pdfHeight = pdf.internal.pageSize.getHeight(); // 297mm
+  const pdfWidth = pdf.internal.pageSize.getWidth();
+  const pdfHeight = pdf.internal.pageSize.getHeight();
 
-  // Add export mode to suppress card shadows and borders for full-bleed printing
+  // Add export mode to suppress card shadows and borders for clean capture
   rootElement.classList.add('pdf-export-mode');
 
+  const scrollContainer = rootElement.closest<HTMLElement>('.proposal-preview-scroll-area');
+  const prevScrollTop = scrollContainer ? scrollContainer.scrollTop : 0;
+  const prevScrollLeft = scrollContainer ? scrollContainer.scrollLeft : 0;
+  if (scrollContainer) {
+    scrollContainer.scrollTop = 0;
+    scrollContainer.scrollLeft = 0;
+  }
+
   try {
+    await waitForImages(rootElement);
+
+    const normalizeClone = (clonedDoc: Document) => {
+      // Ensure no ancestor modal scroll/transform clips captured pages
+      const zoomContainer = clonedDoc.querySelector<HTMLElement>('.proposal-zoom-container');
+      if (zoomContainer) {
+        zoomContainer.style.transform = 'none';
+      }
+      const scrollArea = clonedDoc.querySelector<HTMLElement>('.proposal-preview-scroll-area');
+      if (scrollArea) {
+        scrollArea.style.overflow = 'visible';
+        scrollArea.style.height = 'auto';
+        scrollArea.scrollTop = 0;
+        scrollArea.scrollLeft = 0;
+      }
+      const modalRoot = clonedDoc.querySelector<HTMLElement>('.proposal-preview-modal-root');
+      if (modalRoot) {
+        modalRoot.style.position = 'static';
+        modalRoot.style.overflow = 'visible';
+        modalRoot.style.height = 'auto';
+      }
+      clonedDoc.querySelectorAll<HTMLElement>('.no-print, .proposal-no-print').forEach((el) => {
+        el.style.display = 'none';
+      });
+    };
+
     if (pageElements.length > 0) {
       const total = pageElements.length;
       for (let i = 0; i < total; i++) {
@@ -36,23 +99,26 @@ export async function generatePdfFromElement(
         }
         const pageEl = pageElements[i];
 
+        const captureHeight = Math.max(pageConfig.heightPx, pageEl.scrollHeight || 0);
         const canvas = await html2canvas(pageEl, {
-          scale: 2, // Crisp 2x rasterization for sharp vector-like typography
+          scale: 2,
           useCORS: true,
           allowTaint: true,
           logging: false,
           backgroundColor: '#FFFFFF',
-          width: 794,
-          height: 1123,
-          windowWidth: 794,
+          width: pageConfig.widthPx,
+          height: pageConfig.heightPx,
+          windowWidth: Math.max(pageConfig.widthPx, 1024),
+          windowHeight: Math.max(captureHeight, pageConfig.heightPx),
           scrollX: 0,
           scrollY: 0,
+          onclone: normalizeClone,
         });
 
-        const imgData = canvas.toDataURL('image/jpeg', 0.96);
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
 
         if (i > 0) {
-          pdf.addPage('a4', 'portrait');
+          pdf.addPage(pageConfig.format, 'portrait');
         }
 
         pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST');
@@ -67,13 +133,14 @@ export async function generatePdfFromElement(
         allowTaint: true,
         logging: false,
         backgroundColor: '#FFFFFF',
-        width: 794,
-        windowWidth: 794,
+        width: pageConfig.widthPx,
+        windowWidth: Math.max(pageConfig.widthPx, 1024),
         scrollX: 0,
         scrollY: 0,
+        onclone: normalizeClone,
       });
 
-      const imgData = canvas.toDataURL('image/jpeg', 0.96);
+      const imgData = canvas.toDataURL('image/jpeg', 0.95);
       const imgHeight = (canvas.height * pdfWidth) / canvas.width;
       let heightLeft = imgHeight;
       let position = 0;
@@ -83,48 +150,49 @@ export async function generatePdfFromElement(
 
       while (heightLeft > 0) {
         position = heightLeft - imgHeight;
-        pdf.addPage('a4', 'portrait');
+        pdf.addPage(pageConfig.format, 'portrait');
         pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, imgHeight, undefined, 'FAST');
         heightLeft -= pdfHeight;
       }
     }
   } finally {
     rootElement.classList.remove('pdf-export-mode');
+    if (scrollContainer) {
+      scrollContainer.scrollTop = prevScrollTop;
+      scrollContainer.scrollLeft = prevScrollLeft;
+    }
   }
 
   if (onProgress) {
     onProgress('Saving proposal PDF...', pageElements.length || 1, pageElements.length || 1);
   }
 
-  // Multi-tier reliable download delivery
+  // Multi-tier reliable download delivery (works in sandboxed iframes & desktop browsers)
   const safeFilename = `${filename.replace(/\.pdf$/i, '')}.pdf`;
 
   try {
-    // Strategy 1: jsPDF standard save
-    pdf.save(safeFilename);
-  } catch (saveErr) {
-    console.warn('jsPDF save failed, trying Blob URL download', saveErr);
-    try {
-      // Strategy 2: Blob URL anchor click
-      const pdfBlob = pdf.output('blob');
-      const blobUrl = URL.createObjectURL(pdfBlob);
-      const downloadLink = document.createElement('a');
-      downloadLink.href = blobUrl;
-      downloadLink.download = safeFilename;
-      downloadLink.target = '_blank';
-      downloadLink.style.display = 'none';
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
+    const pdfBlob = pdf.output('blob');
+    const blobUrl = URL.createObjectURL(pdfBlob);
+    const downloadLink = document.createElement('a');
+    downloadLink.href = blobUrl;
+    downloadLink.download = safeFilename;
+    downloadLink.rel = 'noopener';
+    downloadLink.style.display = 'none';
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
 
-      setTimeout(() => {
-        if (document.body.contains(downloadLink)) {
-          document.body.removeChild(downloadLink);
-        }
-        URL.revokeObjectURL(blobUrl);
-      }, 3000);
-    } catch (blobErr) {
-      console.warn('Blob URL download failed, trying data URI', blobErr);
-      // Strategy 3: Direct Data URI
+    setTimeout(() => {
+      if (document.body.contains(downloadLink)) {
+        document.body.removeChild(downloadLink);
+      }
+      URL.revokeObjectURL(blobUrl);
+    }, 4000);
+  } catch (blobErr) {
+    console.warn('Blob URL download failed, trying jsPDF save', blobErr);
+    try {
+      pdf.save(safeFilename);
+    } catch (saveErr) {
+      console.warn('jsPDF save failed, trying data URI', saveErr);
       const dataUri = pdf.output('datauristring');
       const dataLink = document.createElement('a');
       dataLink.href = dataUri;
@@ -192,12 +260,13 @@ export function printProposalDocument(elementId: string): void {
             page-break-after: always;
             break-after: page;
             margin: 0 !important;
+            padding: 20mm 22mm !important;
             border-radius: 0 !important;
             box-shadow: none !important;
             border: none !important;
             display: flex !important;
             flex-direction: column !important;
-            justify-content: flex-start !important;
+            justify-content: space-between !important;
           }
           .proposal-page:last-child {
             page-break-after: avoid;

@@ -167,7 +167,7 @@ export const AlertNotificationDrawer: React.FC<AlertNotificationDrawerProps> = (
                           onAlertClick(alert);
                           onClose();
                         }}
-                        className="text-[11px] font-bold text-[#0B5D2A] hover:text-[#168A45] flex items-center space-x-1 cursor-pointer"
+                        className="text-[11px] font-bold text-[#0E4D40] hover:text-[#19866E] flex items-center space-x-1 cursor-pointer"
                       >
                         <span>{alert.actionLabel || 'Action Now'}</span>
                         <ArrowRight className="w-3 h-3" />

@@ -12,43 +12,43 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className = ''
 
   switch (status) {
     case 'New':
-      badgeStyles = 'bg-[#EAF7EF] text-[#0B5D2A] border-[#D9E5DD] font-semibold';
-      dotColor = 'bg-[#168A45]';
+      badgeStyles = 'bg-[#E6F4F0] text-[#0E4D40] border-[#D5E2DE] font-semibold';
+      dotColor = 'bg-[#19866E]';
       break;
     case 'Contacted':
-      badgeStyles = 'bg-emerald-50 text-[#0B5D2A] border-emerald-200 font-medium';
-      dotColor = 'bg-[#168A45]';
+      badgeStyles = 'bg-emerald-50 text-[#0E4D40] border-emerald-200 font-medium';
+      dotColor = 'bg-[#19866E]';
       break;
     case 'Follow-up':
       badgeStyles = 'bg-amber-50 text-amber-800 border-amber-200 font-medium';
       dotColor = 'bg-amber-500';
       break;
     case 'Qualified':
-      badgeStyles = 'bg-[#EAF7EF] text-[#0B5D2A] border-[#D9E5DD] font-semibold';
-      dotColor = 'bg-[#168A45]';
+      badgeStyles = 'bg-[#E6F4F0] text-[#0E4D40] border-[#D5E2DE] font-semibold';
+      dotColor = 'bg-[#19866E]';
       break;
     case 'Demo Scheduled':
       badgeStyles = 'bg-teal-50 text-teal-800 border-teal-200 font-medium';
       dotColor = 'bg-teal-500';
       break;
     case 'Demo Completed':
-      badgeStyles = 'bg-[#EAF7EF] text-[#0B5D2A] border-emerald-300 font-semibold';
-      dotColor = 'bg-[#0B5D2A]';
+      badgeStyles = 'bg-[#E6F4F0] text-[#0E4D40] border-emerald-300 font-semibold';
+      dotColor = 'bg-[#0E4D40]';
       break;
     case 'Send Proposal':
-      badgeStyles = 'bg-[#168A45] text-white border-transparent font-bold shadow-2xs';
+      badgeStyles = 'bg-[#19866E] text-white border-transparent font-bold shadow-2xs';
       dotColor = 'bg-white';
       break;
     case 'Proposal Sent':
-      badgeStyles = 'bg-[#EAF7EF] text-[#0B5D2A] border-[#168A45] font-semibold';
-      dotColor = 'bg-[#168A45]';
+      badgeStyles = 'bg-[#E6F4F0] text-[#0E4D40] border-[#19866E] font-semibold';
+      dotColor = 'bg-[#19866E]';
       break;
     case 'Negotiation':
       badgeStyles = 'bg-amber-50 text-amber-900 border-amber-300 font-medium';
       dotColor = 'bg-amber-600';
       break;
     case 'Won':
-      badgeStyles = 'bg-[#0B5D2A] text-white border-transparent font-bold shadow-xs';
+      badgeStyles = 'bg-[#0E4D40] text-white border-transparent font-bold shadow-xs';
       dotColor = 'bg-white';
       break;
     case 'Lost':

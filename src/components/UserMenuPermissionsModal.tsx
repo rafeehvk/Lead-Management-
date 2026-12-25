@@ -223,7 +223,7 @@ export const UserMenuPermissionsModal: React.FC<UserMenuPermissionsModalProps> =
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case 'Dashboard & Overview':
-        return <LayoutDashboard className="w-4 h-4 text-[#168A45]" />;
+        return <LayoutDashboard className="w-4 h-4 text-[#19866E]" />;
       case 'Lead Management (CRM)':
         return <Users className="w-4 h-4 text-emerald-600" />;
       case 'HR & People Management':
@@ -370,7 +370,7 @@ export const UserMenuPermissionsModal: React.FC<UserMenuPermissionsModalProps> =
               placeholder="Search side menu by name, keyword, or module..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl pl-8.5 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+              className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl pl-8.5 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
             />
             {searchQuery && (
               <button
@@ -388,7 +388,7 @@ export const UserMenuPermissionsModal: React.FC<UserMenuPermissionsModalProps> =
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="bg-[#F7FAF8] border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#168A45]"
+              className="bg-[#F4F6F5] border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#19866E]"
             >
               <option value="All">All Modules ({SIDE_MENU_DEFINITIONS.length})</option>
               {SIDE_MENU_CATEGORIES.map((cat) => (
@@ -521,7 +521,7 @@ export const UserMenuPermissionsModal: React.FC<UserMenuPermissionsModalProps> =
                           return (
                             <tr
                               key={item.id}
-                              className={`hover:bg-[#F7FAF8] transition-colors ${
+                              className={`hover:bg-[#F4F6F5] transition-colors ${
                                 isNone ? 'opacity-70 bg-slate-50/30' : ''
                               }`}
                             >
@@ -612,7 +612,7 @@ export const UserMenuPermissionsModal: React.FC<UserMenuPermissionsModalProps> =
                                     type="checkbox"
                                     checked={p.entry}
                                     onChange={() => handleToggle(item.id, 'entry')}
-                                    className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45] cursor-pointer"
+                                    className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E] cursor-pointer"
                                   />
                                   <span className={`text-[9px] font-bold ${p.entry ? 'text-emerald-700' : 'text-slate-400'}`}>
                                     {p.entry ? 'Add New' : 'Off'}
@@ -723,7 +723,7 @@ export const UserMenuPermissionsModal: React.FC<UserMenuPermissionsModalProps> =
         <div className="bg-slate-50 border-t border-slate-200 px-6 py-3.5 shrink-0 flex items-center justify-between">
           <div className="flex items-center space-x-2">
             {savedSuccess ? (
-              <span className="inline-flex items-center space-x-1.5 text-xs font-extrabold text-[#0B5D2A] bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-xl animate-bounce">
+              <span className="inline-flex items-center space-x-1.5 text-xs font-extrabold text-[#0E4D40] bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-xl animate-bounce">
                 <Check className="w-4 h-4" />
                 <span>Menu access permissions saved successfully!</span>
               </span>
@@ -743,7 +743,7 @@ export const UserMenuPermissionsModal: React.FC<UserMenuPermissionsModalProps> =
             </button>
             <button
               onClick={handleSave}
-              className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-extrabold rounded-xl text-xs transition-all shadow-xs flex items-center space-x-1.5 cursor-pointer active:scale-98"
+              className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-extrabold rounded-xl text-xs transition-all shadow-xs flex items-center space-x-1.5 cursor-pointer active:scale-98"
             >
               <Save className="w-4 h-4" />
               <span>Save Menu Permissions</span>

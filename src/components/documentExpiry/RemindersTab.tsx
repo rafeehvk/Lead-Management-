@@ -145,8 +145,8 @@ export const RemindersTab: React.FC<RemindersTabProps> = ({
           </div>
 
           {testSentFeedback && (
-            <div className="p-3 bg-emerald-50 border border-emerald-200 text-[#0B5D2A] text-xs font-semibold rounded-xl flex items-center space-x-2 animate-in fade-in">
-              <CheckCircle2 className="w-4 h-4 text-[#168A45] shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-200 text-[#0E4D40] text-xs font-semibold rounded-xl flex items-center space-x-2 animate-in fade-in">
+              <CheckCircle2 className="w-4 h-4 text-[#19866E] shrink-0" />
               <span>{testSentFeedback}</span>
             </div>
           )}
@@ -239,7 +239,7 @@ export const RemindersTab: React.FC<RemindersTabProps> = ({
         <div className="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center space-x-2">
-              <div className="p-2 bg-emerald-50 text-[#0B5D2A] rounded-xl">
+              <div className="p-2 bg-emerald-50 text-[#0E4D40] rounded-xl">
                 <Clock className="w-4 h-4" />
               </div>
               <div>
@@ -249,7 +249,7 @@ export const RemindersTab: React.FC<RemindersTabProps> = ({
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-[#0B5D2A]">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-[#0E4D40]">
               Automated
             </span>
           </div>

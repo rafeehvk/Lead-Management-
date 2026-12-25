@@ -9,46 +9,25 @@ import {
 } from '../types';
 
 /**
- * Calculates a standard 3-stage milestone payment tracking structure based on:
- * 1. Registration Fee: Payable at registration
- * 2. Onboarding: Balance 60% after student onboarding
- * 3. 2-Month Mark: Balance 40% after 2 months
+ * Calculates the Registration Fee payment tracking stage.
  */
 export function calculateDefaultPaymentStages(proposal: Proposal): ProposalPaymentTracking {
   const totalAmount = Number(proposal.totalAmount) || 0;
-  
+
   // Registration fee from agreementDetails or sensible default
   let regFee = proposal.agreementDetails?.registrationFee;
   if (regFee === undefined || regFee === null || isNaN(regFee)) {
     regFee = totalAmount >= 30000 ? 30000 : Math.round(totalAmount * 0.3);
   }
 
-  let stage1Target = Math.min(regFee, totalAmount);
-  let remaining = Math.max(0, totalAmount - stage1Target);
-  let stage2Target = Math.round(remaining * 0.6);
-  let stage3Target = Math.max(0, totalAmount - stage1Target - stage2Target);
+  const stage1Target = Math.min(regFee, totalAmount);
 
-  // If proposal has no registration fee (e.g. 0), standard 60/40 or full
-  if (stage1Target === 0 && totalAmount > 0) {
-    stage2Target = Math.round(totalAmount * 0.6);
-    stage3Target = totalAmount - stage2Target;
-  }
-
-  // Calculate standard milestone due dates from proposalDate
+  // Calculate standard due date from proposalDate
   const baseDate = proposal.proposalDate ? new Date(proposal.proposalDate) : new Date();
   const validBase = isNaN(baseDate.getTime()) ? new Date() : baseDate;
-
   const regDueDate = validBase.toISOString().split('T')[0];
 
-  const onboardingDate = new Date(validBase);
-  onboardingDate.setDate(onboardingDate.getDate() + 30);
-  const onboardingDueDate = onboardingDate.toISOString().split('T')[0];
-
-  const twoMonthsDate = new Date(validBase);
-  twoMonthsDate.setDate(twoMonthsDate.getDate() + 90);
-  const twoMonthsDueDate = twoMonthsDate.toISOString().split('T')[0];
-
-  // Default seed: If proposal is already Approved, mock Stage 1 (Registration) as received
+  // Default seed: If proposal is already Approved, mark Registration as received
   const isApproved = proposal.proposalStatus === 'Approved';
   const stage1Paid = isApproved ? stage1Target : 0;
   const stage1Status: PaymentStageStatus = isApproved ? 'Paid' : 'Pending';
@@ -57,7 +36,7 @@ export function calculateDefaultPaymentStages(proposal: Proposal): ProposalPayme
     {
       stageKey: 'registration',
       stageName: 'Registration Fee',
-      title: 'Milestone 1 • Registration Fee',
+      title: 'Registration Fee',
       description: 'Payable upon proposal acceptance and institutional registration',
       targetAmount: stage1Target,
       paidAmount: stage1Paid,
@@ -67,30 +46,6 @@ export function calculateDefaultPaymentStages(proposal: Proposal): ProposalPayme
       paymentMode: isApproved ? 'Bank Transfer' : undefined,
       referenceNumber: isApproved ? `REG-${proposal.proposalNumber.replace(/[^a-zA-Z0-9]/g, '')}` : undefined,
       notes: 'Initial registration deposit',
-    },
-    {
-      stageKey: 'onboarding',
-      stageName: 'Student Onboarding (60%)',
-      title: 'Milestone 2 • Balance 60% Onboarding',
-      description: 'Payable immediately after completion of student and campus onboarding',
-      percentage: 60,
-      targetAmount: stage2Target,
-      paidAmount: 0,
-      status: 'Pending',
-      dueDate: onboardingDueDate,
-      notes: '60% balance following active student roster & app onboarding',
-    },
-    {
-      stageKey: 'two_months',
-      stageName: '2-Month Mark (40%)',
-      title: 'Milestone 3 • Balance 40% After 2 Months',
-      description: 'Payable 2 months following successful deployment and onboarding',
-      percentage: 40,
-      targetAmount: stage3Target,
-      paidAmount: 0,
-      status: 'Pending',
-      dueDate: twoMonthsDueDate,
-      notes: 'Final 40% balance after two months of active operational support',
     },
   ];
 
@@ -132,15 +87,39 @@ export function calculateDefaultPaymentStages(proposal: Proposal): ProposalPayme
 }
 
 /**
- * Ensures a proposal always has active payment tracking data
+ * Ensures a proposal always has active Registration Fee payment tracking data
  */
 export function getProposalPaymentTracking(proposal: Proposal): ProposalPaymentTracking {
   if (
     proposal.paymentTracking &&
     Array.isArray(proposal.paymentTracking.stages) &&
-    proposal.paymentTracking.stages.length >= 3
+    proposal.paymentTracking.stages.length > 0
   ) {
-    return proposal.paymentTracking;
+    const regStages = proposal.paymentTracking.stages.filter(
+      (stage) => stage.stageKey === 'registration'
+    );
+    if (regStages.length > 0) {
+      if (regStages.length === proposal.paymentTracking.stages.length) {
+        return proposal.paymentTracking;
+      }
+      const totalAgreed = proposal.paymentTracking.totalAgreedAmount ?? (Number(proposal.totalAmount) || 0);
+      const totalPaid = regStages.reduce((sum, s) => sum + (Number(s.paidAmount) || 0), 0);
+      const balance = Math.max(0, totalAgreed - totalPaid);
+      let overallStatus: OverallPaymentStatus = 'Unpaid';
+      if (totalPaid >= totalAgreed && totalAgreed > 0) {
+        overallStatus = 'Fully Paid';
+      } else if (totalPaid > 0) {
+        overallStatus = 'Partially Paid';
+      }
+      return {
+        ...proposal.paymentTracking,
+        stages: regStages,
+        totalAgreedAmount: totalAgreed,
+        totalPaidAmount: totalPaid,
+        balanceAmount: balance,
+        overallPaymentStatus: overallStatus,
+      };
+    }
   }
   return calculateDefaultPaymentStages(proposal);
 }
@@ -222,7 +201,7 @@ export function getPaymentBadgeClass(status: PaymentStageStatus | OverallPayment
   switch (status) {
     case 'Paid':
     case 'Fully Paid':
-      return 'bg-emerald-50 text-[#0B5D2A] border-emerald-300 font-bold';
+      return 'bg-emerald-50 text-[#0E4D40] border-emerald-300 font-bold';
     case 'Partially Paid':
       return 'bg-amber-50 text-amber-800 border-amber-300 font-semibold';
     case 'Pending':

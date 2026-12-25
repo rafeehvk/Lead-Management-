@@ -113,7 +113,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
       <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-bold text-slate-900 flex items-center space-x-2">
-            <Settings className="w-5 h-5 text-[#168A45]" />
+            <Settings className="w-5 h-5 text-[#19866E]" />
             <span>HR System Configuration & Policies</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -130,7 +130,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
           )}
           <button
             onClick={handleSave}
-            className="flex items-center space-x-1.5 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+            className="flex items-center space-x-1.5 px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>Save Configuration</span>
@@ -145,11 +145,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
             onClick={() => setActiveSection('access-matrix')}
             className={`w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
               activeSection === 'access-matrix'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] font-bold shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] font-bold shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <ShieldCheck className="w-4 h-4 text-[#168A45]" />
+            <ShieldCheck className="w-4 h-4 text-[#19866E]" />
             <span>Access Control Matrix</span>
           </button>
 
@@ -157,11 +157,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
             onClick={() => setActiveSection('departments')}
             className={`w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
               activeSection === 'departments'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] font-bold shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] font-bold shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <Building2 className="w-4 h-4 text-[#168A45]" />
+            <Building2 className="w-4 h-4 text-[#19866E]" />
             <span>Department Master</span>
           </button>
 
@@ -169,11 +169,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
             onClick={() => setActiveSection('branches')}
             className={`w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
               activeSection === 'branches'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] font-bold shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] font-bold shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <MapPin className="w-4 h-4 text-[#168A45]" />
+            <MapPin className="w-4 h-4 text-[#19866E]" />
             <span>Branch Management</span>
           </button>
 
@@ -181,11 +181,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
             onClick={() => setActiveSection('attendance')}
             className={`w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
               activeSection === 'attendance'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A]'
+                ? 'bg-[#E6F4F0] text-[#0E4D40]'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <Clock className="w-4 h-4 text-[#168A45]" />
+            <Clock className="w-4 h-4 text-[#19866E]" />
             <span>Attendance & Shift Hours</span>
           </button>
 
@@ -193,11 +193,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
             onClick={() => setActiveSection('leave')}
             className={`w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
               activeSection === 'leave'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A]'
+                ? 'bg-[#E6F4F0] text-[#0E4D40]'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <CalendarX className="w-4 h-4 text-[#168A45]" />
+            <CalendarX className="w-4 h-4 text-[#19866E]" />
             <span>Leave Policy & Quotas</span>
           </button>
 
@@ -205,11 +205,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
             onClick={() => setActiveSection('payroll')}
             className={`w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
               activeSection === 'payroll'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A]'
+                ? 'bg-[#E6F4F0] text-[#0E4D40]'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <CreditCard className="w-4 h-4 text-[#168A45]" />
+            <CreditCard className="w-4 h-4 text-[#19866E]" />
             <span>Payroll Cycles & Slabs</span>
           </button>
 
@@ -217,11 +217,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
             onClick={() => setActiveSection('idcards')}
             className={`w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
               activeSection === 'idcards'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A]'
+                ? 'bg-[#E6F4F0] text-[#0E4D40]'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <BadgeCheck className="w-4 h-4 text-[#168A45]" />
+            <BadgeCheck className="w-4 h-4 text-[#19866E]" />
             <span>ID Card Settings</span>
           </button>
 
@@ -229,11 +229,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
             onClick={() => setActiveSection('roles')}
             className={`w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
               activeSection === 'roles'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A]'
+                ? 'bg-[#E6F4F0] text-[#0E4D40]'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <Shield className="w-4 h-4 text-[#168A45]" />
+            <Shield className="w-4 h-4 text-[#19866E]" />
             <span>Departments & Roles Matrix</span>
           </button>
 
@@ -241,11 +241,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
             onClick={() => setActiveSection('access')}
             className={`w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
               activeSection === 'access'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A]'
+                ? 'bg-[#E6F4F0] text-[#0E4D40]'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <ShieldCheck className="w-4 h-4 text-[#168A45]" />
+            <ShieldCheck className="w-4 h-4 text-[#19866E]" />
             <span>Access Management</span>
           </button>
         </div>
@@ -346,7 +346,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -371,7 +371,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -396,7 +396,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
               </div>
@@ -423,7 +423,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -448,7 +448,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
               </div>
@@ -472,7 +472,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-none focus:border-[#19866E]"
                   >
                     <option value="Sunday">Sunday</option>
                     <option value="Friday">Friday</option>
@@ -498,7 +498,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
               </div>
@@ -506,7 +506,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
               {/* Attendance Locations */}
               <div className="pt-4 border-t border-slate-100">
                 <label className="font-semibold text-slate-700 flex items-center space-x-1.5 mb-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#168A45]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#19866E]" />
                   <span>Approved Attendance Geofence Locations</span>
                 </label>
                 <div className="flex flex-wrap gap-2 mb-3">
@@ -539,11 +539,11 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         addLocation();
                       }
                     }}
-                    className="flex-1 border border-slate-200 rounded-xl px-3 py-1.5 text-slate-900 focus:outline-none focus:border-[#168A45]"
+                    className="flex-1 border border-slate-200 rounded-xl px-3 py-1.5 text-slate-900 focus:outline-none focus:border-[#19866E]"
                   />
                   <button
                     onClick={addLocation}
-                    className="flex items-center space-x-1 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold cursor-pointer transition-colors"
+                    className="flex items-center space-x-1 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold cursor-pointer transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add</span>
@@ -588,7 +588,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -614,7 +614,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -640,7 +640,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -666,7 +666,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -692,7 +692,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -718,13 +718,13 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold bg-white focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
               </div>
 
               <div className="p-3.5 bg-emerald-50/60 border border-emerald-200/70 rounded-xl flex items-start space-x-2.5 text-xs text-emerald-900">
-                <Info className="w-4 h-4 text-[#168A45] shrink-0 mt-0.5" />
+                <Info className="w-4 h-4 text-[#19866E] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-bold">Leave Approval SLA & Routing</div>
                   <div className="text-emerald-800 text-[11px] mt-0.5 leading-relaxed">
@@ -771,7 +771,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -795,7 +795,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -820,7 +820,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -844,7 +844,7 @@ export const HrSettingsView: React.FC<HrSettingsViewProps> = ({
                         },
                       })
                     }
-                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-[#168A45]"
+                    className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
               </div>

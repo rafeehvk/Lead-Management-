@@ -115,6 +115,9 @@ class TaskAllocationStorageService {
     category: TaskCategory;
     department: string;
     departmentCode?: string;
+    erpModule?: string;
+    referenceDoc?: string;
+    notifyEmployee?: boolean;
     priority: TaskPriority;
     allocatorType: 'Director' | 'Department Manager';
     allocatedById: string;
@@ -148,6 +151,9 @@ class TaskAllocationStorageService {
       category: data.category,
       department: data.department,
       departmentCode: data.departmentCode,
+      erpModule: data.erpModule,
+      referenceDoc: data.referenceDoc,
+      notifyEmployee: data.notifyEmployee ?? true,
       priority: data.priority,
       status: 'Assigned',
       allocatorType: data.allocatorType,

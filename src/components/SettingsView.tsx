@@ -347,7 +347,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <span
               className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                 currentUser.role === 'Admin'
-                  ? 'bg-emerald-50 text-[#0B5D2A] border-emerald-200'
+                  ? 'bg-emerald-50 text-[#0E4D40] border-emerald-200'
                   : 'bg-slate-100 text-slate-600 border-gray-200'
               }`}
             >
@@ -378,7 +378,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   onResetDemo();
                 }
               }}
-              className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-colors shadow-sm"
+              className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-colors shadow-sm"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Clear All Dummy Data & Go Live</span>
@@ -397,8 +397,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       )}
 
       {savedSuccess && (
-        <div className="bg-[#EAF7EF] border border-[#168A45] text-[#0B5D2A] text-xs font-bold px-4 py-3 rounded-xl flex items-center space-x-2 shadow-xs">
-          <CheckCircle2 className="w-4 h-4 text-[#168A45]" />
+        <div className="bg-[#E6F4F0] border border-[#19866E] text-[#0E4D40] text-xs font-bold px-4 py-3 rounded-xl flex items-center space-x-2 shadow-xs">
+          <CheckCircle2 className="w-4 h-4 text-[#19866E]" />
           <span>Settings saved successfully to persistent storage!</span>
         </div>
       )}
@@ -410,7 +410,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           onClick={() => handleSubTabSelect('pricing')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
             activeTab === 'pricing'
-              ? 'bg-[#168A45] text-white shadow-xs'
+              ? 'bg-[#19866E] text-white shadow-xs'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-gray-200'
           }`}
         >
@@ -423,7 +423,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           onClick={() => handleSubTabSelect('proposal')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
             activeTab === 'proposal'
-              ? 'bg-[#168A45] text-white shadow-xs'
+              ? 'bg-[#19866E] text-white shadow-xs'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-gray-200'
           }`}
         >
@@ -436,7 +436,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           onClick={() => handleSubTabSelect('templates')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
             activeTab === 'templates'
-              ? 'bg-[#168A45] text-white shadow-xs'
+              ? 'bg-[#19866E] text-white shadow-xs'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-gray-200'
           }`}
         >
@@ -449,7 +449,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           onClick={() => handleSubTabSelect('company')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
             activeTab === 'company'
-              ? 'bg-[#168A45] text-white shadow-xs'
+              ? 'bg-[#19866E] text-white shadow-xs'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-gray-200'
           }`}
         >
@@ -462,7 +462,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           onClick={() => handleSubTabSelect('import')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
             activeTab === 'import'
-              ? 'bg-[#168A45] text-white shadow-xs'
+              ? 'bg-[#19866E] text-white shadow-xs'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-gray-200'
           }`}
         >
@@ -475,7 +475,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           onClick={() => handleSubTabSelect('users')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
             activeTab === 'users'
-              ? 'bg-[#168A45] text-white shadow-xs'
+              ? 'bg-[#19866E] text-white shadow-xs'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-gray-200'
           }`}
         >
@@ -488,7 +488,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           onClick={() => handleSubTabSelect('integrations')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
             activeTab === 'integrations'
-              ? 'bg-[#168A45] text-white shadow-xs'
+              ? 'bg-[#19866E] text-white shadow-xs'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-gray-200'
           }`}
         >
@@ -501,7 +501,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           onClick={() => handleSubTabSelect('themes')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
             activeTab === 'themes'
-              ? 'bg-[#168A45] text-white shadow-xs'
+              ? 'bg-[#19866E] text-white shadow-xs'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-gray-200'
           }`}
         >
@@ -548,24 +548,24 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-gray-100">
               <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#168A45]" />
+                <Building2 className="w-4 h-4 text-[#19866E]" />
                 Company & Branding Profile
               </h3>
-              <span className="text-[11px] font-semibold text-[#0B5D2A] bg-[#EAF7EF] border border-[#D9E5DD] px-2.5 py-1 rounded-full flex items-center gap-1.5 w-fit">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#168A45]" />
+              <span className="text-[11px] font-semibold text-[#0E4D40] bg-[#E6F4F0] border border-[#D5E2DE] px-2.5 py-1 rounded-full flex items-center gap-1.5 w-fit">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#19866E]" />
                 <span>Synchronized with Invoices, Bills, Vouchers & Reports</span>
               </span>
             </div>
 
             {/* 1. PROMINENT OFFICIAL COMPANY NAME & REGISTERED ADDRESS SECTION */}
-            <div className="bg-linear-to-r from-emerald-50/70 via-[#F7FAF8] to-slate-50 border border-[#D9E5DD] rounded-xl p-4.5 space-y-4">
+            <div className="bg-linear-to-r from-emerald-50/70 via-[#F4F6F5] to-slate-50 border border-[#D5E2DE] rounded-xl p-4.5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-emerald-100">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <Building2 className="w-4 h-4 text-[#168A45]" />
+                    <Building2 className="w-4 h-4 text-[#19866E]" />
                     Official Registered Company Name & Address
                   </span>
-                  <span className="text-[10px] font-bold text-[#0B5D2A] bg-[#EAF7EF] border border-[#D9E5DD] px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[#0E4D40] bg-[#E6F4F0] border border-[#D5E2DE] px-2 py-0.5 rounded-full">
                     Invoice & Document Header Live
                   </span>
                 </div>
@@ -589,19 +589,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       )}
                     </div>
                     <div className="text-xs text-slate-700 flex items-start gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#168A45] shrink-0 mt-0.5" />
+                      <MapPin className="w-3.5 h-3.5 text-[#19866E] shrink-0 mt-0.5" />
                       <span className="font-medium">{formData.address || 'No. 4/461, 2nd Floor, Valamkattil Tower, Judgemukku, Kakkanad, Kochi, Kerala – 682021'}</span>
                     </div>
                     <div className="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1 font-medium pt-0.5">
                       <span><b>GSTIN:</b> {formData.gstNumber || '32AABCC8921F1ZX'}</span>
                       <span>•</span>
-                      <span className="flex items-center gap-1"><Phone className="w-3 h-3 text-[#168A45]" />{formData.phone || '+91 7994 807 907'}</span>
+                      <span className="flex items-center gap-1"><Phone className="w-3 h-3 text-[#19866E]" />{formData.phone || '+91 7994 807 907'}</span>
                       <span>•</span>
-                      <span className="flex items-center gap-1"><Mail className="w-3 h-3 text-[#168A45]" />{formData.email || 'billing@casbiro.com'}</span>
+                      <span className="flex items-center gap-1"><Mail className="w-3 h-3 text-[#19866E]" />{formData.email || 'billing@casbiro.com'}</span>
                       {formData.website && (
                         <>
                           <span>•</span>
-                          <span className="flex items-center gap-1"><Globe className="w-3 h-3 text-[#168A45]" />{formData.website}</span>
+                          <span className="flex items-center gap-1"><Globe className="w-3 h-3 text-[#19866E]" />{formData.website}</span>
                         </>
                       )}
                     </div>
@@ -609,7 +609,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
                   <div className="shrink-0 p-2.5 bg-slate-50 rounded-lg border border-slate-200 text-[10px] text-slate-600 space-y-1 self-start">
                     <div className="font-bold text-slate-800 flex items-center gap-1">
-                      <Receipt className="w-3.5 h-3.5 text-[#168A45]" />
+                      <Receipt className="w-3.5 h-3.5 text-[#19866E]" />
                       <span>Invoice Header Live</span>
                     </div>
                     <div>Logo: <b>{formData.invoiceLogo ? 'Dedicated Invoice Logo' : formData.companyLogo ? 'Master Logo' : 'Default Glyph'}</b></div>
@@ -630,7 +630,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     value={formData.companyName}
                     onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                     placeholder="e.g. Casbiro Solutions Private Limited"
-                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#168A45] focus:border-[#168A45]"
+                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#19866E] focus:border-[#19866E]"
                   />
                   <span className="text-[10px] text-slate-400 mt-0.5 block">Official entity name on invoices & tax filings</span>
                 </div>
@@ -645,7 +645,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     value={formData.brandName}
                     onChange={(e) => setFormData({ ...formData, brandName: e.target.value })}
                     placeholder="e.g. MYSAr"
-                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#168A45] focus:border-[#168A45]"
+                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#19866E] focus:border-[#19866E]"
                   />
                   <span className="text-[10px] text-slate-400 mt-0.5 block">Commercial brand displayed prominently</span>
                 </div>
@@ -660,7 +660,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     value={formData.gstNumber}
                     onChange={(e) => setFormData({ ...formData, gstNumber: e.target.value })}
                     placeholder="e.g. 32AABCC8921F1ZX"
-                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-mono focus:outline-none focus:ring-2 focus:ring-[#168A45] focus:border-[#168A45]"
+                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-mono focus:outline-none focus:ring-2 focus:ring-[#19866E] focus:border-[#19866E]"
                   />
                   <span className="text-[10px] text-slate-400 mt-0.5 block">Mandatory for GST invoices and B2B bills</span>
                 </div>
@@ -675,7 +675,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     value={formData.address}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                     placeholder="Full physical registered address, building, street, city, state, pincode"
-                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#168A45] focus:border-[#168A45] resize-none"
+                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#19866E] focus:border-[#19866E] resize-none"
                   />
                   <span className="text-[10px] text-slate-400 mt-0.5 block">Printed in full on the top letterhead of all sales invoices, purchase bills, and quotations</span>
                 </div>
@@ -690,7 +690,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="e.g. +91 7994 807 907"
-                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#168A45] focus:border-[#168A45]"
+                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#19866E] focus:border-[#19866E]"
                   />
                 </div>
 
@@ -704,7 +704,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="e.g. billing@casbiro.com"
-                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#168A45] focus:border-[#168A45]"
+                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#19866E] focus:border-[#19866E]"
                   />
                 </div>
 
@@ -718,17 +718,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     value={formData.website || ''}
                     onChange={(e) => setFormData({ ...formData, website: e.target.value })}
                     placeholder="e.g. https://mysar.in"
-                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#168A45] focus:border-[#168A45]"
+                    className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#19866E] focus:border-[#19866E]"
                   />
                 </div>
               </div>
             </div>
 
             {/* 2. SEPARATE LOGO SELECTION & MANAGEMENT (INVOICE LOGO, MASTER LOGO, ETC.) */}
-            <div className="bg-[#F7FAF8] border border-[#D9E5DD] rounded-xl p-4.5 space-y-4">
+            <div className="bg-[#F4F6F5] border border-[#D5E2DE] rounded-xl p-4.5 space-y-4">
               {logoStatusMessage && (
-                <div className="bg-[#EAF7EF] border border-[#168A45] text-[#0B5D2A] text-xs font-bold px-3.5 py-2.5 rounded-lg flex items-center space-x-2 animate-in fade-in duration-150">
-                  <CheckCircle2 className="w-4 h-4 text-[#168A45] shrink-0" />
+                <div className="bg-[#E6F4F0] border border-[#19866E] text-[#0E4D40] text-xs font-bold px-3.5 py-2.5 rounded-lg flex items-center space-x-2 animate-in fade-in duration-150">
+                  <CheckCircle2 className="w-4 h-4 text-[#19866E] shrink-0" />
                   <span>{logoStatusMessage}</span>
                 </div>
               )}
@@ -738,11 +738,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                      <ImageIcon className="w-4 h-4 text-[#168A45]" />
+                      <ImageIcon className="w-4 h-4 text-[#19866E]" />
                       Separate Brand Logo Selection
                     </label>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#0B5D2A] bg-[#EAF7EF] border border-[#D9E5DD] px-2 py-0.5 rounded-full">
-                      <CheckCircle2 className="w-3 h-3 text-[#168A45]" />
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#0E4D40] bg-[#E6F4F0] border border-[#D5E2DE] px-2 py-0.5 rounded-full">
+                      <CheckCircle2 className="w-3 h-3 text-[#19866E]" />
                       Persistent Storage
                     </span>
                   </div>
@@ -757,20 +757,20 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       <button
                         type="button"
                         onClick={handleApplyMasterToAll}
-                        className="text-xs text-[#0B5D2A] bg-white hover:bg-[#EAF7EF] px-2.5 py-1.5 rounded-lg border border-[#D9E5DD] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+                        className="text-xs text-[#0E4D40] bg-white hover:bg-[#E6F4F0] px-2.5 py-1.5 rounded-lg border border-[#D5E2DE] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                         title="Copy Master Company Logo to all 3 placements"
                       >
-                        <RefreshCw className="w-3.5 h-3.5 text-[#168A45]" />
+                        <RefreshCw className="w-3.5 h-3.5 text-[#19866E]" />
                         <span>Sync Master to All</span>
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={handleManualSaveLogo}
-                      className="text-xs text-[#0B5D2A] bg-[#EAF7EF] hover:bg-[#d5eedf] px-2.5 py-1.5 rounded-lg border border-[#D9E5DD] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+                      className="text-xs text-[#0E4D40] bg-[#E6F4F0] hover:bg-[#d5eedf] px-2.5 py-1.5 rounded-lg border border-[#D5E2DE] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                       title="Confirm all logos are saved permanently"
                     >
-                      <Save className="w-3.5 h-3.5 text-[#168A45]" />
+                      <Save className="w-3.5 h-3.5 text-[#19866E]" />
                       <span>Save Logos</span>
                     </button>
                   </div>
@@ -785,13 +785,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   onClick={() => setSelectedLogoSlot('master')}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                     selectedLogoSlot === 'master'
-                      ? 'bg-white border-[#168A45] ring-2 ring-[#168A45]/30 shadow-xs'
+                      ? 'bg-white border-[#19866E] ring-2 ring-[#19866E]/30 shadow-xs'
                       : 'bg-white/70 hover:bg-white border-gray-200'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5 mb-1.5">
                     <div className="flex items-center gap-1.5">
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'master' ? 'bg-[#EAF7EF] text-[#168A45]' : 'bg-slate-100 text-slate-500'}`}>
+                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'master' ? 'bg-[#E6F4F0] text-[#19866E]' : 'bg-slate-100 text-slate-500'}`}>
                         <Globe className="w-3.5 h-3.5" />
                       </div>
                       <span className="text-xs font-bold text-slate-800">Master Logo</span>
@@ -817,13 +817,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   onClick={() => setSelectedLogoSlot('invoice')}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                     selectedLogoSlot === 'invoice'
-                      ? 'bg-white border-[#168A45] ring-2 ring-[#168A45]/30 shadow-xs'
+                      ? 'bg-white border-[#19866E] ring-2 ring-[#19866E]/30 shadow-xs'
                       : 'bg-white/70 hover:bg-white border-gray-200'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5 mb-1.5">
                     <div className="flex items-center gap-1.5">
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'invoice' ? 'bg-[#EAF7EF] text-[#168A45]' : 'bg-slate-100 text-slate-500'}`}>
+                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'invoice' ? 'bg-[#E6F4F0] text-[#19866E]' : 'bg-slate-100 text-slate-500'}`}>
                         <Receipt className="w-3.5 h-3.5" />
                       </div>
                       <span className="text-xs font-bold text-slate-800">Invoice Logo</span>
@@ -849,13 +849,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   onClick={() => setSelectedLogoSlot('document')}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                     selectedLogoSlot === 'document'
-                      ? 'bg-white border-[#168A45] ring-2 ring-[#168A45]/30 shadow-xs'
+                      ? 'bg-white border-[#19866E] ring-2 ring-[#19866E]/30 shadow-xs'
                       : 'bg-white/70 hover:bg-white border-gray-200'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5 mb-1.5">
                     <div className="flex items-center gap-1.5">
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'document' ? 'bg-[#EAF7EF] text-[#168A45]' : 'bg-slate-100 text-slate-500'}`}>
+                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'document' ? 'bg-[#E6F4F0] text-[#19866E]' : 'bg-slate-100 text-slate-500'}`}>
                         <FileText className="w-3.5 h-3.5" />
                       </div>
                       <span className="text-xs font-bold text-slate-800">Documents & PDF</span>
@@ -881,13 +881,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   onClick={() => setSelectedLogoSlot('navbar')}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                     selectedLogoSlot === 'navbar'
-                      ? 'bg-white border-[#168A45] ring-2 ring-[#168A45]/30 shadow-xs'
+                      ? 'bg-white border-[#19866E] ring-2 ring-[#19866E]/30 shadow-xs'
                       : 'bg-white/70 hover:bg-white border-gray-200'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5 mb-1.5">
                     <div className="flex items-center gap-1.5">
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'navbar' ? 'bg-[#EAF7EF] text-[#168A45]' : 'bg-slate-100 text-slate-500'}`}>
+                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'navbar' ? 'bg-[#E6F4F0] text-[#19866E]' : 'bg-slate-100 text-slate-500'}`}>
                         <Compass className="w-3.5 h-3.5" />
                       </div>
                       <span className="text-xs font-bold text-slate-800">App Navbar</span>
@@ -913,13 +913,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   onClick={() => setSelectedLogoSlot('login')}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                     selectedLogoSlot === 'login'
-                      ? 'bg-white border-[#168A45] ring-2 ring-[#168A45]/30 shadow-xs'
+                      ? 'bg-white border-[#19866E] ring-2 ring-[#19866E]/30 shadow-xs'
                       : 'bg-white/70 hover:bg-white border-gray-200'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5 mb-1.5">
                     <div className="flex items-center gap-1.5">
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'login' ? 'bg-[#EAF7EF] text-[#168A45]' : 'bg-slate-100 text-slate-500'}`}>
+                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${selectedLogoSlot === 'login' ? 'bg-[#E6F4F0] text-[#19866E]' : 'bg-slate-100 text-slate-500'}`}>
                         <LogIn className="w-3.5 h-3.5" />
                       </div>
                       <span className="text-xs font-bold text-slate-800">Login Emblem</span>
@@ -948,11 +948,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <div className="bg-white border border-gray-200 rounded-xl p-3.5 shadow-2xs space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        {selectedLogoSlot === 'master' && <Globe className="w-4 h-4 text-[#168A45]" />}
-                        {selectedLogoSlot === 'invoice' && <Receipt className="w-4 h-4 text-[#168A45]" />}
-                        {selectedLogoSlot === 'navbar' && <Compass className="w-4 h-4 text-[#168A45]" />}
-                        {selectedLogoSlot === 'document' && <FileText className="w-4 h-4 text-[#168A45]" />}
-                        {selectedLogoSlot === 'login' && <LogIn className="w-4 h-4 text-[#168A45]" />}
+                        {selectedLogoSlot === 'master' && <Globe className="w-4 h-4 text-[#19866E]" />}
+                        {selectedLogoSlot === 'invoice' && <Receipt className="w-4 h-4 text-[#19866E]" />}
+                        {selectedLogoSlot === 'navbar' && <Compass className="w-4 h-4 text-[#19866E]" />}
+                        {selectedLogoSlot === 'document' && <FileText className="w-4 h-4 text-[#19866E]" />}
+                        {selectedLogoSlot === 'login' && <LogIn className="w-4 h-4 text-[#19866E]" />}
                         <span className="text-xs font-bold text-slate-800">
                           {selectedLogoSlot === 'master' && 'Configuring: Master Company Logo'}
                           {selectedLogoSlot === 'invoice' && 'Configuring: Invoice & Billing Logo (Tax Invoices, Bills & Vouchers)'}
@@ -1035,7 +1035,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     <div className="pt-1">
                       {selectedLogoSlot === 'master' ? (
                         formData.companyLogo ? (
-                          <div className="text-[11px] text-[#168A45] font-semibold flex items-center gap-1">
+                          <div className="text-[11px] text-[#19866E] font-semibold flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Master Logo Active and stored permanently</span>
                           </div>
@@ -1046,7 +1046,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         )
                       ) : selectedLogoSlot === 'invoice' ? (
                         formData.invoiceLogo ? (
-                          <div className="text-[11px] text-[#168A45] font-semibold flex items-center gap-1">
+                          <div className="text-[11px] text-[#19866E] font-semibold flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Dedicated Invoice & Billing logo active</span>
                           </div>
@@ -1060,7 +1060,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         )
                       ) : selectedLogoSlot === 'navbar' ? (
                         formData.navbarLogo ? (
-                          <div className="text-[11px] text-[#168A45] font-semibold flex items-center gap-1">
+                          <div className="text-[11px] text-[#19866E] font-semibold flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Dedicated App Navbar logo active</span>
                           </div>
@@ -1074,7 +1074,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         )
                       ) : selectedLogoSlot === 'document' ? (
                         formData.documentLogo ? (
-                          <div className="text-[11px] text-[#168A45] font-semibold flex items-center gap-1">
+                          <div className="text-[11px] text-[#19866E] font-semibold flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Dedicated Document & PDF print logo active</span>
                           </div>
@@ -1088,7 +1088,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         )
                       ) : (
                         formData.loginLogo ? (
-                          <div className="text-[11px] text-[#168A45] font-semibold flex items-center gap-1">
+                          <div className="text-[11px] text-[#19866E] font-semibold flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Dedicated Login Screen emblem active</span>
                           </div>
@@ -1119,8 +1119,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     }}
                     className={`border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-all flex flex-col items-center justify-center min-h-[140px] ${
                       isDraggingLogo
-                        ? 'border-[#168A45] bg-[#EAF7EF]'
-                        : 'border-gray-300 hover:border-[#168A45] bg-white hover:bg-[#F7FAF8]'
+                        ? 'border-[#19866E] bg-[#E6F4F0]'
+                        : 'border-gray-300 hover:border-[#19866E] bg-white hover:bg-[#F4F6F5]'
                     } ${!canManage || isOptimizingLogo ? 'opacity-70 cursor-not-allowed' : ''}`}
                   >
                     <input
@@ -1137,13 +1137,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     />
                     {isOptimizingLogo ? (
                       <div className="flex flex-col items-center justify-center py-2">
-                        <div className="w-8 h-8 border-3 border-[#168A45]/30 border-t-[#168A45] rounded-full animate-spin mb-2" />
-                        <div className="text-xs font-bold text-[#168A45]">Optimizing & saving logo permanently...</div>
+                        <div className="w-8 h-8 border-3 border-[#19866E]/30 border-t-[#19866E] rounded-full animate-spin mb-2" />
+                        <div className="text-xs font-bold text-[#19866E]">Optimizing & saving logo permanently...</div>
                         <div className="text-[10px] text-slate-400">Preserving crisp transparency & scaling for fast loading</div>
                       </div>
                     ) : (
                       <>
-                        <div className="w-10 h-10 rounded-full bg-[#EAF7EF] text-[#168A45] flex items-center justify-center mb-2 shadow-2xs">
+                        <div className="w-10 h-10 rounded-full bg-[#E6F4F0] text-[#19866E] flex items-center justify-center mb-2 shadow-2xs">
                           <Upload className="w-5 h-5" />
                         </div>
                         <div className="text-xs font-bold text-slate-800">
@@ -1187,15 +1187,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         onDrop={(e) => handleDropLogo(e, 'invoice')}
                         className={`bg-white border rounded-xl p-3 shadow-2xs cursor-pointer transition-all ${
                           dragTargetSlot === 'invoice'
-                            ? 'border-[#168A45] bg-[#EAF7EF] ring-2 ring-[#168A45]'
+                            ? 'border-[#19866E] bg-[#E6F4F0] ring-2 ring-[#19866E]'
                             : isSelected
-                            ? 'border-[#168A45] ring-2 ring-[#168A45]/40 bg-emerald-50/20'
+                            ? 'border-[#19866E] ring-2 ring-[#19866E]/40 bg-emerald-50/20'
                             : 'border-gray-200 hover:border-gray-300 hover:bg-slate-50/50'
                         }`}
                       >
                         <div className="text-[10px] font-semibold text-slate-500 mb-2 flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <Receipt className="w-3.5 h-3.5 text-[#168A45]" />
+                            <Receipt className="w-3.5 h-3.5 text-[#19866E]" />
                             <span className="font-bold text-slate-700">Tax Invoice & Voucher Header Preview</span>
                           </div>
                           <div className="flex items-center gap-1.5">
@@ -1214,7 +1214,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                                 e.stopPropagation();
                                 triggerUploadForSlot('invoice');
                               }}
-                              className="text-[9px] text-[#168A45] font-bold hover:underline ml-1"
+                              className="text-[9px] text-[#19866E] font-bold hover:underline ml-1"
                             >
                               Change
                             </button>
@@ -1232,7 +1232,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                                 />
                               </div>
                             ) : (
-                              <div className="w-12 h-12 rounded-lg bg-[#168A45] flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
+                              <div className="w-12 h-12 rounded-lg bg-[#19866E] flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
                                 {formData.brandName ? formData.brandName.charAt(0) : 'M'}
                               </div>
                             )}
@@ -1241,7 +1241,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                                 {formData.companyName || 'Casbiro Solutions Private Limited'}
                               </div>
                               {formData.brandName && formData.brandName !== formData.companyName && (
-                                <div className="text-[10px] font-bold text-[#168A45] tracking-wide uppercase">
+                                <div className="text-[10px] font-bold text-[#19866E] tracking-wide uppercase">
                                   {formData.brandName}
                                 </div>
                               )}
@@ -1275,15 +1275,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         onDrop={(e) => handleDropLogo(e, 'navbar')}
                         className={`bg-white border rounded-xl p-3 shadow-2xs cursor-pointer transition-all ${
                           dragTargetSlot === 'navbar'
-                            ? 'border-[#168A45] bg-[#EAF7EF] ring-2 ring-[#168A45]'
+                            ? 'border-[#19866E] bg-[#E6F4F0] ring-2 ring-[#19866E]'
                             : isSelected
-                            ? 'border-[#168A45] ring-2 ring-[#168A45]/40 bg-emerald-50/20'
+                            ? 'border-[#19866E] ring-2 ring-[#19866E]/40 bg-emerald-50/20'
                             : 'border-gray-200 hover:border-gray-300 hover:bg-slate-50/50'
                         }`}
                       >
                         <div className="text-[10px] font-semibold text-slate-500 mb-2 flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <Compass className="w-3.5 h-3.5 text-[#168A45]" />
+                            <Compass className="w-3.5 h-3.5 text-[#19866E]" />
                             <span className="font-bold text-slate-700">Top-Left App Navigation Preview</span>
                           </div>
                           <div className="flex items-center gap-1.5">
@@ -1302,7 +1302,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                                 e.stopPropagation();
                                 triggerUploadForSlot('navbar');
                               }}
-                              className="text-[9px] text-[#168A45] font-bold hover:underline ml-1"
+                              className="text-[9px] text-[#19866E] font-bold hover:underline ml-1"
                             >
                               Change
                             </button>
@@ -1319,7 +1319,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                               />
                             </div>
                           ) : (
-                            <div className="w-9 h-9 rounded-xl bg-[#168A45] flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
+                            <div className="w-9 h-9 rounded-xl bg-[#19866E] flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
                               {formData.brandName ? formData.brandName.charAt(0) : 'M'}
                             </div>
                           )}
@@ -1349,7 +1349,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         }}
                         onDragLeave={() => setDragTargetSlot(null)}
                         onDrop={(e) => handleDropLogo(e, 'document')}
-                        className={`bg-[#168A45] text-white rounded-xl p-3 shadow-2xs cursor-pointer transition-all ${
+                        className={`bg-[#19866E] text-white rounded-xl p-3 shadow-2xs cursor-pointer transition-all ${
                           dragTargetSlot === 'document'
                             ? 'ring-4 ring-emerald-300'
                             : isSelected
@@ -1364,7 +1364,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           </div>
                           <div className="flex items-center gap-1.5">
                             {formData.documentLogo ? (
-                              <span className="text-[9px] bg-white text-[#168A45] px-1.5 py-0.5 rounded font-bold">
+                              <span className="text-[9px] bg-white text-[#19866E] px-1.5 py-0.5 rounded font-bold">
                                 Custom Logo
                               </span>
                             ) : (
@@ -1395,7 +1395,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                               />
                             </div>
                           ) : (
-                            <div className="w-10 h-10 rounded-lg bg-white text-[#168A45] flex items-center justify-center font-black text-xl shadow-sm shrink-0">
+                            <div className="w-10 h-10 rounded-lg bg-white text-[#19866E] flex items-center justify-center font-black text-xl shadow-sm shrink-0">
                               {formData.brandName ? formData.brandName.charAt(0) : 'M'}
                             </div>
                           )}
@@ -1430,15 +1430,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         onDrop={(e) => handleDropLogo(e, 'login')}
                         className={`bg-white border rounded-xl p-3 shadow-2xs cursor-pointer transition-all ${
                           dragTargetSlot === 'login'
-                            ? 'border-[#168A45] bg-[#EAF7EF] ring-2 ring-[#168A45]'
+                            ? 'border-[#19866E] bg-[#E6F4F0] ring-2 ring-[#19866E]'
                             : isSelected
-                            ? 'border-[#168A45] ring-2 ring-[#168A45]/40 bg-emerald-50/20'
+                            ? 'border-[#19866E] ring-2 ring-[#19866E]/40 bg-emerald-50/20'
                             : 'border-gray-200 hover:border-gray-300 hover:bg-slate-50/50'
                         }`}
                       >
                         <div className="text-[10px] font-semibold text-slate-500 mb-2 flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <LogIn className="w-3.5 h-3.5 text-[#168A45]" />
+                            <LogIn className="w-3.5 h-3.5 text-[#19866E]" />
                             <span className="font-bold text-slate-700">Login Screen Emblem Badge Preview</span>
                           </div>
                           <div className="flex items-center gap-1.5">
@@ -1457,7 +1457,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                                 e.stopPropagation();
                                 triggerUploadForSlot('login');
                               }}
-                              className="text-[9px] text-[#168A45] font-bold hover:underline ml-1"
+                              className="text-[9px] text-[#19866E] font-bold hover:underline ml-1"
                             >
                               Change
                             </button>
@@ -1498,7 +1498,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           {/* Proposal Numbering */}
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2 pb-2 border-b border-gray-100">
-              <FileSpreadsheet className="w-4 h-4 text-[#168A45]" />
+              <FileSpreadsheet className="w-4 h-4 text-[#19866E]" />
               Proposal Numbering & Google Integration
             </h3>
 
@@ -1512,7 +1512,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   disabled={!canManage}
                   value={formData.proposalPrefix}
                   onChange={(e) => setFormData({ ...formData, proposalPrefix: e.target.value })}
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
                 <span className="text-[11px] text-slate-400 mt-0.5 block">
                   Next will be: {formData.proposalPrefix}{String(formData.proposalSequence).padStart(3, '0')}
@@ -1528,7 +1528,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   disabled={!canManage}
                   value={formData.proposalSequence}
                   onChange={(e) => setFormData({ ...formData, proposalSequence: Number(e.target.value) })}
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
             </div>
@@ -1538,7 +1538,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-xs flex items-center space-x-2 transition-all active:scale-98"
+                className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-xs flex items-center space-x-2 transition-all active:scale-98"
               >
                 <Save className="w-4 h-4" />
                 <span>Save Configuration</span>
@@ -1580,22 +1580,22 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="space-y-6">
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2 pb-2 border-b border-gray-100">
-              <Bell className="w-4 h-4 text-[#168A45]" />
+              <Bell className="w-4 h-4 text-[#19866E]" />
               Automated Gmail Follow-up Notification Engine
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              MYSAR sends automated HTML email reminders directly to assigned sales representatives via Google Apps Script (GAS) <code className="text-[#0B5D2A] font-bold">GmailApp.sendEmail()</code>. Reminders are dispatched for follow-ups due today, tomorrow, or overdue.
+              MYSAR sends automated HTML email reminders directly to assigned sales representatives via Google Apps Script (GAS) <code className="text-[#0E4D40] font-bold">GmailApp.sendEmail()</code>. Reminders are dispatched for follow-ups due today, tomorrow, or overdue.
             </p>
-            <div className="bg-[#F7FAF8] p-3.5 rounded-xl border border-gray-200 text-xs space-y-2">
+            <div className="bg-[#F4F6F5] p-3.5 rounded-xl border border-gray-200 text-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-800">Trigger Frequency:</span>
-                <span className="bg-[#EAF7EF] text-[#0B5D2A] font-bold px-2 py-0.5 rounded border border-[#D9E5DD]">
+                <span className="bg-[#E6F4F0] text-[#0E4D40] font-bold px-2 py-0.5 rounded border border-[#D5E2DE]">
                   Daily 8:00 AM Time-Driven Trigger
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-800">GAS Dispatch Function:</span>
-                <code className="text-[#0B5D2A] font-bold">sendDailyFollowUpReminders()</code>
+                <code className="text-[#0E4D40] font-bold">sendDailyFollowUpReminders()</code>
               </div>
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-800">Recipient Scope:</span>
@@ -1606,7 +1606,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2 pb-2 border-b border-gray-100">
-              <FileSpreadsheet className="w-4 h-4 text-[#168A45]" />
+              <FileSpreadsheet className="w-4 h-4 text-[#19866E]" />
               Google Drive PDF Export & Webhook Integration
             </h3>
 
@@ -1621,7 +1621,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   placeholder="Google Drive Folder ID"
                   value={formData.driveFolderId}
                   onChange={(e) => setFormData({ ...formData, driveFolderId: e.target.value })}
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
 
@@ -1635,7 +1635,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   placeholder="https://script.google.com/macros/s/.../exec"
                   value={formData.gasWebAppUrl || ''}
                   onChange={(e) => setFormData({ ...formData, gasWebAppUrl: e.target.value })}
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
             </div>

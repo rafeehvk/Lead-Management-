@@ -458,7 +458,6 @@ class StorageService {
         'We hereby acknowledge that we have received and reviewed the proposal issued by Casbiro Solutions Private Limited (MYSAR) and confirm our acceptance of the proposed scope of work, technical deliverables, pricing, and terms specified herein.\n\nBy accepting this proposal, the institution authorizes Casbiro Solutions Private Limited (MYSAR) to proceed with implementation planning, campus infrastructure setup, smart ID card configuration, and operational rollout.',
       paymentSchedule: [
         'Registration fee at the time of registration',
-        'Balance 60% after students onboarding, after two months balance 40% will pay.',
       ],
       paymentTerms: [
         'Registration Fee will be included in the Trial Price and will be deducted from it.',
@@ -472,7 +471,7 @@ class StorageService {
       clientAuthorizedPerson: proposalData.contactPerson || 'Principal / Management',
       clientDesignation: 'Principal / Authorized Signatory',
       companyAuthorizedPerson: proposalData.createdBy || 'Authorized Person',
-      companyDesignation: 'Director & Authorized Signatory',
+      companyDesignation: 'Sales & Marketing Manager',
     };
 
     const newProposal: Proposal = {
@@ -1887,7 +1886,6 @@ class StorageService {
           specialPriceLabel: 'Institute Subscription (Special Price)',
           paymentSchedule: [
             'Registration fee at the time of registration',
-            'Balance 60% after students onboarding, after two months balance 40% will pay.',
           ],
           paymentTerms: [
             'Registration Fee will be included in the Trial Price and will be deducted from it.',
@@ -1896,7 +1894,7 @@ class StorageService {
           ],
           clientDesignation: 'Principal / Authorized Signatory',
           companyAuthorizedPerson: 'Sakeer Ali V',
-          companyDesignation: 'Director & Authorized Signatory',
+          companyDesignation: 'Sales & Marketing Manager',
         },
         createdDate: today,
         updatedDate: today,

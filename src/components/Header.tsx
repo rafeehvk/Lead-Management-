@@ -19,6 +19,7 @@ import {
   BadgeCheck,
   KeyRound,
   Briefcase,
+  Home,
 } from 'lucide-react';
 import { User, UserRole, Settings } from '../types';
 import { ROLE_DEFINITIONS } from '../utils/rbac';
@@ -40,6 +41,7 @@ interface HeaderProps {
   settings?: Settings;
   isFullScreen?: boolean;
   onToggleFullScreen?: () => void;
+  onOpenPortal?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -56,6 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
   settings,
   isFullScreen = false,
   onToggleFullScreen,
+  onOpenPortal,
 }) => {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
@@ -85,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
     currentUser.accessLevel !== 'Super Admin';
 
   return (
-    <header className="h-16 bg-white border-b border-gray-200 px-3 md:px-5 sticky top-0 z-30 flex items-center justify-between gap-3">
+    <header className="h-16 bg-white dark:bg-[#17211F] border-b border-[#D5E2DE] dark:border-[#2A3B37] px-3 md:px-5 sticky top-0 z-30 flex items-center justify-between gap-3">
       {/* Brand & Subtext */}
       <div className="flex items-center space-x-2.5 shrink-0">
         {onToggleFullScreen && (
@@ -95,8 +98,8 @@ export const Header: React.FC<HeaderProps> = ({
             title={isFullScreen ? 'Show Navigation Sidebar' : 'Full Screen Subpage View (Hide Sidebar)'}
             className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
               isFullScreen
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border-[#168A45]/40 shadow-2xs'
-                : 'bg-slate-50 text-slate-600 hover:text-[#168A45] hover:bg-[#EAF7EF] border-gray-200'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border-[#19866E]/40 shadow-2xs'
+                : 'bg-[#F4F6F5] dark:bg-[#1C2624] text-[#4D5C58] dark:text-[#9FB5AE] hover:text-[#19866E] hover:bg-[#E6F4F0] border-[#D5E2DE] dark:border-[#2A3B37]'
             }`}
           >
             {isFullScreen ? (
@@ -107,7 +110,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         )}
         {navLogo ? (
-          <div className="h-10 w-10 rounded-xl bg-white border border-gray-200 p-1 flex items-center justify-center overflow-hidden shadow-2xs">
+          <div className="h-10 w-10 rounded-xl bg-white border border-[#D5E2DE] p-1 flex items-center justify-center overflow-hidden shadow-2xs">
             <img
               src={navLogo}
               alt={settings?.brandName || 'Logo'}
@@ -115,17 +118,17 @@ export const Header: React.FC<HeaderProps> = ({
             />
           </div>
         ) : (
-          <div className="w-9 h-9 rounded-xl bg-[#168A45] flex items-center justify-center text-white font-extrabold text-lg shadow-sm border border-[#0B5D2A]/20">
+          <div className="w-9 h-9 rounded-xl bg-[#19866E] flex items-center justify-center text-white font-extrabold text-lg shadow-sm border border-[#0E4D40]/20">
             {settings?.brandName ? settings.brandName.charAt(0) : 'M'}
           </div>
         )}
         <div>
           <div className="flex items-center space-x-2">
-            <h1 className="text-base md:text-lg font-bold text-slate-800 tracking-tight">
-              {settings?.brandName || 'MYSAr'}
+            <h1 className="text-base md:text-lg font-extrabold text-[#0E4D40] dark:text-[#E6F4F0] tracking-tight">
+              {settings?.brandName || 'MYSAR'}
             </h1>
           </div>
-          <p className="text-[11px] text-slate-500 font-medium">
+          <p className="text-[11px] text-[#4D5C58] dark:text-[#9FB5AE] font-medium">
             {settings?.companyName || 'Casbiro Solutions Private Limited'}
           </p>
         </div>
@@ -141,7 +144,7 @@ export const Header: React.FC<HeaderProps> = ({
               placeholder="Search leads, clients, contacts..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full bg-[#F7FAF8] border border-gray-200 text-slate-800 text-xs md:text-sm rounded-lg pl-9 pr-8 py-2 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-2 focus:ring-[#168A45]/15 transition-all placeholder:text-slate-400"
+              className="w-full bg-[#F4F6F5] border border-gray-200 text-slate-800 text-xs md:text-sm rounded-lg pl-9 pr-8 py-2 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-2 focus:ring-[#19866E]/15 transition-all placeholder:text-slate-400"
             />
             {searchQuery && (
               <button
@@ -159,6 +162,17 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Right Controls */}
       <div className="flex items-center space-x-2 justify-end shrink-0">
+        {onOpenPortal && (
+          <button
+            type="button"
+            onClick={onOpenPortal}
+            title="Back to Employee Portal"
+            className="px-2.5 py-2 rounded-lg border text-xs font-semibold flex items-center space-x-1.5 transition-all cursor-pointer bg-[#E6F4F0] text-[#0E4D40] hover:bg-[#0E4D40] hover:text-white border-[#0E4D40]/20"
+          >
+            <Home className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">Portal</span>
+          </button>
+        )}
         {/* Full Screen Toggle Button */}
         {onToggleFullScreen && (
           <button
@@ -167,8 +181,8 @@ export const Header: React.FC<HeaderProps> = ({
             title={isFullScreen ? 'Exit Full Screen Mode' : 'Expand Subpage to Full Screen'}
             className={`px-2.5 py-2 rounded-lg border text-xs font-semibold flex items-center space-x-1.5 transition-all cursor-pointer ${
               isFullScreen
-                ? 'bg-[#168A45] text-white border-[#0B5D2A] shadow-2xs'
-                : 'bg-white text-slate-600 hover:text-[#168A45] hover:bg-[#EAF7EF] border-gray-200'
+                ? 'bg-[#19866E] text-white border-[#0E4D40] shadow-2xs'
+                : 'bg-white text-slate-600 hover:text-[#19866E] hover:bg-[#E6F4F0] border-gray-200'
             }`}
           >
             {isFullScreen ? (
@@ -189,7 +203,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onRefresh}
           title="Refresh Data"
-          className="p-2 text-slate-500 hover:text-[#168A45] hover:bg-[#EAF7EF] rounded-lg border border-gray-200 transition-colors"
+          className="p-2 text-slate-500 hover:text-[#19866E] hover:bg-[#E6F4F0] rounded-lg border border-gray-200 transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
         </button>
@@ -199,7 +213,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onOpenNotifications}
             title="All Notifications & Alerts"
-            className="relative p-2 text-slate-600 hover:text-[#168A45] hover:bg-[#EAF7EF] rounded-lg border border-gray-200 transition-colors"
+            className="relative p-2 text-slate-600 hover:text-[#19866E] hover:bg-[#E6F4F0] rounded-lg border border-gray-200 transition-colors"
           >
             <Bell className="w-4 h-4" />
             {notificationsCount > 0 && (
@@ -214,9 +228,9 @@ export const Header: React.FC<HeaderProps> = ({
         {!isStaffSelfServiceUser && (
           <button
             onClick={onOpenGasHub}
-            className="hidden sm:flex bg-white hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 px-2.5 py-2 rounded-lg text-xs font-semibold items-center space-x-1.5 transition-colors shadow-2xs"
+            className="hidden sm:flex bg-white hover:bg-[#E6F4F0] text-[#0E4D40] border border-gray-200 px-2.5 py-2 rounded-lg text-xs font-semibold items-center space-x-1.5 transition-colors shadow-2xs"
           >
-            <Code2 className="w-3.5 h-3.5 text-[#168A45]" />
+            <Code2 className="w-3.5 h-3.5 text-[#19866E]" />
             <span>GAS Hub</span>
           </button>
         )}
@@ -227,9 +241,9 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
             title="View User Account Details"
-            className="flex items-center space-x-2.5 pl-2 pr-3 py-1.5 rounded-xl border border-gray-200 hover:border-[#168A45] bg-[#F7FAF8] hover:bg-white transition-all text-left group cursor-pointer"
+            className="flex items-center space-x-2.5 pl-2 pr-3 py-1.5 rounded-xl border border-gray-200 hover:border-[#19866E] bg-[#F4F6F5] hover:bg-white transition-all text-left group cursor-pointer"
           >
-            <div className="w-7 h-7 rounded-lg bg-[#168A45] text-white flex items-center justify-center font-bold text-xs shadow-2xs overflow-hidden shrink-0 border border-gray-200">
+            <div className="w-7 h-7 rounded-lg bg-[#19866E] text-white flex items-center justify-center font-bold text-xs shadow-2xs overflow-hidden shrink-0 border border-gray-200">
               {currentUser.avatar ? (
                 <img
                   src={currentUser.avatar}
@@ -252,7 +266,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
               </div>
             </div>
-            <div className="w-6 h-6 rounded-lg bg-white border border-gray-200 group-hover:border-[#168A45]/40 group-hover:bg-[#EAF7EF] flex items-center justify-center text-slate-500 group-hover:text-[#168A45] transition-colors">
+            <div className="w-6 h-6 rounded-lg bg-white border border-gray-200 group-hover:border-[#19866E]/40 group-hover:bg-[#E6F4F0] flex items-center justify-center text-slate-500 group-hover:text-[#19866E] transition-colors">
               <UserIcon className="w-3.5 h-3.5" />
             </div>
           </button>
@@ -275,7 +289,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                 <div className="flex items-center space-x-3">
                   <div className="relative group/avatar shrink-0">
-                    <div className="w-12 h-12 rounded-xl bg-[#168A45] text-white flex items-center justify-center font-bold text-sm overflow-hidden border border-gray-200 shadow-xs">
+                    <div className="w-12 h-12 rounded-xl bg-[#19866E] text-white flex items-center justify-center font-bold text-sm overflow-hidden border border-gray-200 shadow-xs">
                       {currentUser.avatar ? (
                         <img
                           src={currentUser.avatar}
@@ -312,7 +326,7 @@ export const Header: React.FC<HeaderProps> = ({
                           setIsUserMenuOpen(false);
                           setIsPhotoModalOpen(true);
                         }}
-                        className="mt-1 text-[10px] text-[#168A45] hover:text-[#0B5D2A] font-semibold flex items-center space-x-1 cursor-pointer"
+                        className="mt-1 text-[10px] text-[#19866E] hover:text-[#0E4D40] font-semibold flex items-center space-x-1 cursor-pointer"
                       >
                         <Camera className="w-2.5 h-2.5" />
                         <span>Change Profile Photo</span>
@@ -383,9 +397,9 @@ export const Header: React.FC<HeaderProps> = ({
                     setIsUserMenuOpen(false);
                     setIsProfileModalOpen(true);
                   }}
-                  className="w-full mt-1 flex items-center justify-center space-x-1.5 py-2 px-3 text-xs font-bold text-[#0B5D2A] bg-[#EAF7EF] hover:bg-[#d6f0e0] rounded-lg transition-colors border border-[#168A45]/20 cursor-pointer"
+                  className="w-full mt-1 flex items-center justify-center space-x-1.5 py-2 px-3 text-xs font-bold text-[#0E4D40] bg-[#E6F4F0] hover:bg-[#d6f0e0] rounded-lg transition-colors border border-[#19866E]/20 cursor-pointer"
                 >
-                  <UserIcon className="w-3.5 h-3.5 text-[#168A45]" />
+                  <UserIcon className="w-3.5 h-3.5 text-[#19866E]" />
                   <span>View Full Profile Details</span>
                 </button>
               </div>
@@ -417,7 +431,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-md shadow-xl overflow-hidden animate-in fade-in duration-150">
             <div className="bg-slate-50 border-b border-gray-200 px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <UserIcon className="w-4 h-4 text-[#168A45]" />
+                <UserIcon className="w-4 h-4 text-[#19866E]" />
                 <h4 className="font-bold text-sm text-slate-800">User Account Profile</h4>
               </div>
               <button
@@ -433,7 +447,7 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Avatar & Basic Info */}
               <div className="flex items-center space-x-4 pb-4 border-b border-gray-100">
                 <div className="relative group/avatar shrink-0">
-                  <div className="w-16 h-16 rounded-2xl bg-[#168A45] text-white flex items-center justify-center font-bold text-xl overflow-hidden border border-gray-200 shadow-xs">
+                  <div className="w-16 h-16 rounded-2xl bg-[#19866E] text-white flex items-center justify-center font-bold text-xl overflow-hidden border border-gray-200 shadow-xs">
                     {currentUser.avatar ? (
                       <img
                         src={currentUser.avatar}
@@ -476,7 +490,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setIsProfileModalOpen(false);
                         setIsPhotoModalOpen(true);
                       }}
-                      className="mt-1.5 text-[11px] text-[#168A45] hover:text-[#0B5D2A] font-semibold flex items-center space-x-1 cursor-pointer"
+                      className="mt-1.5 text-[11px] text-[#19866E] hover:text-[#0E4D40] font-semibold flex items-center space-x-1 cursor-pointer"
                     >
                       <Camera className="w-3 h-3" />
                       <span>Update Profile Photo</span>
@@ -551,7 +565,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsProfileModalOpen(false)}
-                  className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-lg text-xs shadow-xs cursor-pointer"
+                  className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-lg text-xs shadow-xs cursor-pointer"
                 >
                   Close
                 </button>
@@ -567,9 +581,9 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-md shadow-xl overflow-hidden animate-in fade-in duration-150">
             <div className="bg-slate-50 border-b border-gray-200 px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Camera className="w-4 h-4 text-[#168A45]" />
+                <Camera className="w-4 h-4 text-[#19866E]" />
                 <h4 className="font-bold text-sm text-slate-800">
-                  Update Profile Photo: <span className="text-[#0B5D2A]">{currentUser.name}</span>
+                  Update Profile Photo: <span className="text-[#0E4D40]">{currentUser.name}</span>
                 </h4>
               </div>
               <button
@@ -605,7 +619,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsPhotoModalOpen(false)}
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-lg text-xs shadow-xs"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-lg text-xs shadow-xs"
                 >
                   Done
                 </button>

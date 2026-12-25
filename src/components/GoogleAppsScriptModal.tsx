@@ -66,7 +66,7 @@ export const GoogleAppsScriptModal: React.FC<GoogleAppsScriptModalProps> = ({
         {/* Top Header */}
         <div className="bg-slate-50 border-b border-gray-200 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#168A45] text-white flex items-center justify-center font-bold shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#19866E] text-white flex items-center justify-center font-bold shadow-xs">
               <Code2 className="w-5 h-5" />
             </div>
             <div>
@@ -87,7 +87,7 @@ export const GoogleAppsScriptModal: React.FC<GoogleAppsScriptModalProps> = ({
         </div>
 
         {/* Content Body: Sidebar files + Code preview */}
-        <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-[#F7FAF8]">
+        <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-[#F4F6F5]">
           {/* File list sidebar */}
           <div className="w-full md:w-72 bg-white border-r border-gray-200 p-3 flex flex-col justify-between overflow-y-auto">
             <div className="space-y-1">
@@ -102,14 +102,14 @@ export const GoogleAppsScriptModal: React.FC<GoogleAppsScriptModalProps> = ({
                     onClick={() => setSelectedFile(file)}
                     className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-all flex items-center justify-between ${
                       isSelected
-                        ? 'bg-[#EAF7EF] text-[#0B5D2A] font-bold border border-[#D9E5DD]'
-                        : 'text-slate-700 hover:bg-[#F7FAF8]'
+                        ? 'bg-[#E6F4F0] text-[#0E4D40] font-bold border border-[#D5E2DE]'
+                        : 'text-slate-700 hover:bg-[#F4F6F5]'
                     }`}
                   >
                     <div className="flex items-center space-x-2 truncate">
                       <FileCode
                         className={`w-4 h-4 shrink-0 ${
-                          file.type === 'server' ? 'text-[#168A45]' : 'text-amber-600'
+                          file.type === 'server' ? 'text-[#19866E]' : 'text-amber-600'
                         }`}
                       />
                       <span className="truncate">{file.filename}</span>
@@ -130,25 +130,25 @@ export const GoogleAppsScriptModal: React.FC<GoogleAppsScriptModalProps> = ({
               <div className="grid grid-cols-2 gap-1.5">
                 <button
                   onClick={() => onExportCsv('Leads')}
-                  className="bg-[#F7FAF8] hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 hover:border-[#D9E5DD] px-2 py-1 rounded text-[11px] font-medium transition-colors"
+                  className="bg-[#F4F6F5] hover:bg-[#E6F4F0] text-[#0E4D40] border border-gray-200 hover:border-[#D5E2DE] px-2 py-1 rounded text-[11px] font-medium transition-colors"
                 >
                   Leads.csv
                 </button>
                 <button
                   onClick={() => onExportCsv('Proposals')}
-                  className="bg-[#F7FAF8] hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 hover:border-[#D9E5DD] px-2 py-1 rounded text-[11px] font-medium transition-colors"
+                  className="bg-[#F4F6F5] hover:bg-[#E6F4F0] text-[#0E4D40] border border-gray-200 hover:border-[#D5E2DE] px-2 py-1 rounded text-[11px] font-medium transition-colors"
                 >
                   Proposals.csv
                 </button>
                 <button
                   onClick={() => onExportCsv('FollowUps')}
-                  className="bg-[#F7FAF8] hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 hover:border-[#D9E5DD] px-2 py-1 rounded text-[11px] font-medium transition-colors"
+                  className="bg-[#F4F6F5] hover:bg-[#E6F4F0] text-[#0E4D40] border border-gray-200 hover:border-[#D5E2DE] px-2 py-1 rounded text-[11px] font-medium transition-colors"
                 >
                   FollowUps.csv
                 </button>
                 <button
                   onClick={() => onExportCsv('Users')}
-                  className="bg-[#F7FAF8] hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 hover:border-[#D9E5DD] px-2 py-1 rounded text-[11px] font-medium transition-colors"
+                  className="bg-[#F4F6F5] hover:bg-[#E6F4F0] text-[#0E4D40] border border-gray-200 hover:border-[#D5E2DE] px-2 py-1 rounded text-[11px] font-medium transition-colors"
                 >
                   Users.csv
                 </button>
@@ -156,7 +156,7 @@ export const GoogleAppsScriptModal: React.FC<GoogleAppsScriptModalProps> = ({
 
               <button
                 onClick={handleDownloadAllZip}
-                className="w-full bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold py-2 rounded-lg flex items-center justify-center space-x-1.5 shadow-2xs mt-2 transition-colors active:scale-98"
+                className="w-full bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold py-2 rounded-lg flex items-center justify-center space-x-1.5 shadow-2xs mt-2 transition-colors active:scale-98"
               >
                 <FolderDown className="w-4 h-4" />
                 <span>Download All Files</span>
@@ -185,7 +185,7 @@ export const GoogleAppsScriptModal: React.FC<GoogleAppsScriptModalProps> = ({
                 </button>
                 <button
                   onClick={handleCopyCode}
-                  className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-3.5 py-1.5 rounded-md text-xs font-bold flex items-center space-x-1.5 shadow-xs transition-colors"
+                  className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-3.5 py-1.5 rounded-md text-xs font-bold flex items-center space-x-1.5 shadow-xs transition-colors"
                 >
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied!' : 'Copy Code'}</span>

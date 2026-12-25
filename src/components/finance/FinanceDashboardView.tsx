@@ -489,7 +489,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   className={`w-3.5 h-3.5 ${
                     isActive
                       ? tab.id === 'analytics' || tab.id === 'sales-ar' || tab.id === 'loans'
-                        ? 'text-[#168A45]'
+                        ? 'text-[#19866E]'
                         : tab.id === 'gl' || tab.id === 'planner' || tab.id === 'reports-center'
                         ? 'text-blue-600'
                         : tab.id === 'vendors' || tab.id === 'ar-ap-management'
@@ -790,7 +790,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
       <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start space-x-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-[#168A45] shadow-2xs shrink-0 mt-0.5">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-[#19866E] shadow-2xs shrink-0 mt-0.5">
               <Wallet className="w-6 h-6" />
             </div>
             <div>
@@ -798,7 +798,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                 <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                   Finance & Budgeting Module
                 </h1>
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                   Fiscal Year {selectedYear}
                 </span>
                 {metrics.overBudgetMonthsCount > 0 ? (
@@ -853,7 +853,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
               <select
                 value={selectedDepartment}
                 onChange={(e) => setSelectedDepartment(e.target.value)}
-                className="bg-white border border-gray-200 text-xs font-semibold text-slate-700 rounded-xl px-3 py-2 pr-8 shadow-2xs focus:ring-2 focus:ring-[#168A45] focus:outline-hidden cursor-pointer"
+                className="bg-white border border-gray-200 text-xs font-semibold text-slate-700 rounded-xl px-3 py-2 pr-8 shadow-2xs focus:ring-2 focus:ring-[#19866E] focus:outline-hidden cursor-pointer"
               >
                 <option value="All">All Departments</option>
                 <option value="Sales & Marketing">Sales & Marketing</option>
@@ -901,7 +901,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
             <button
               type="button"
               onClick={() => setIsRecordExpenseOpen(true)}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#116e37] text-white rounded-xl text-xs font-bold shadow-xs transition-all cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#19866E] hover:bg-[#116e37] text-white rounded-xl text-xs font-bold shadow-xs transition-all cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Record Expense</span>
@@ -938,7 +938,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Total Expenditure
             </span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-[#168A45]">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-[#19866E]">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
@@ -970,7 +970,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
             <div
               className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                 metrics.totalVariance >= 0
-                  ? 'bg-emerald-50 text-[#168A45]'
+                  ? 'bg-emerald-50 text-[#19866E]'
                   : 'bg-rose-50 text-rose-600'
               }`}
             >
@@ -1110,14 +1110,14 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
               onClick={() => setShowAverageLine(!showAverageLine)}
               className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 showAverageLine
-                  ? 'bg-emerald-50 text-[#0B5D2A] border-emerald-300'
+                  ? 'bg-emerald-50 text-[#0E4D40] border-emerald-300'
                   : 'bg-white text-slate-600 border-gray-200 hover:bg-slate-50'
               }`}
             >
               <span>Avg Benchmark</span>
               <span
                 className={`w-2 h-2 rounded-full ${
-                  showAverageLine ? 'bg-[#168A45]' : 'bg-slate-300'
+                  showAverageLine ? 'bg-[#19866E]' : 'bg-slate-300'
                 }`}
               />
             </button>
@@ -1125,14 +1125,14 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
         </div>
 
         {/* Legend / Key Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 py-2 px-3 bg-[#F7FAF8] rounded-xl border border-gray-200 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 py-2 px-3 bg-[#F4F6F5] rounded-xl border border-gray-200 text-xs">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center space-x-2">
               <div className="w-3.5 h-3.5 rounded bg-slate-400 border border-slate-500" />
               <span className="font-semibold text-slate-700">Budget Limit (Approved Cap)</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-3.5 h-3.5 rounded bg-[#168A45] border border-[#0B5D2A]" />
+              <div className="w-3.5 h-3.5 rounded bg-[#19866E] border border-[#0E4D40]" />
               <span className="font-semibold text-slate-700">Actual Expenditure (Under/On Track)</span>
             </div>
             <div className="flex items-center space-x-2">
@@ -1218,14 +1218,14 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                               <span className="flex items-center gap-1.5">
                                 <span
                                   className={`w-2.5 h-2.5 rounded-xs ${
-                                    isOver ? 'bg-rose-500' : 'bg-[#168A45]'
+                                    isOver ? 'bg-rose-500' : 'bg-[#19866E]'
                                   }`}
                                 />
                                 Actual Spent:
                               </span>
                               <span
                                 className={`font-bold ${
-                                  isOver ? 'text-rose-600' : 'text-[#168A45]'
+                                  isOver ? 'text-rose-600' : 'text-[#19866E]'
                                 }`}
                               >
                                 {formatINR(data.actualExpenditure)}
@@ -1282,8 +1282,8 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                     const color = isOver
                       ? '#EF4444'
                       : isSelected
-                      ? '#0B5D2A'
-                      : '#168A45';
+                      ? '#0E4D40'
+                      : '#19866E';
                     return <Cell key={`cell-${index}`} fill={color} />;
                   })}
                 </Bar>
@@ -1347,7 +1347,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   {monthlyData.map((entry, index) => (
                     <Cell
                       key={`variance-cell-${index}`}
-                      fill={entry.variance >= 0 ? '#168A45' : '#EF4444'}
+                      fill={entry.variance >= 0 ? '#19866E' : '#EF4444'}
                     />
                   ))}
                 </Bar>
@@ -1358,9 +1358,9 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
 
         {/* Selected Month Drilldown Banner */}
         {selectedMonthDrilldown && activeMonthData && (
-          <div className="bg-[#EAF7EF] border border-[#D9E5DD] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs animate-in fade-in duration-150">
+          <div className="bg-[#E6F4F0] border border-[#D5E2DE] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs animate-in fade-in duration-150">
             <div className="flex items-center space-x-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#168A45]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#19866E]" />
               <span className="font-bold text-slate-900 text-sm">
                 Focus: {activeMonthData.fullMonth} {activeMonthData.year}
               </span>
@@ -1391,7 +1391,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   setAdjustTargetAmount(activeMonthData.budgetLimit);
                   setIsAdjustBudgetOpen(true);
                 }}
-                className="px-2.5 py-1 bg-white text-slate-700 hover:text-[#168A45] border border-gray-200 rounded-lg text-xs font-semibold shadow-2xs cursor-pointer"
+                className="px-2.5 py-1 bg-white text-slate-700 hover:text-[#19866E] border border-gray-200 rounded-lg text-xs font-semibold shadow-2xs cursor-pointer"
               >
                 Adjust This Month's Budget
               </button>
@@ -1446,13 +1446,13 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   <tr
                     key={m.month}
                     className={`transition-colors hover:bg-slate-50/80 ${
-                      isSelected ? 'bg-[#EAF7EF]/70 font-semibold' : ''
+                      isSelected ? 'bg-[#E6F4F0]/70 font-semibold' : ''
                     }`}
                   >
                     <td className="px-4 py-3 font-bold text-slate-900 flex items-center gap-2">
                       <span
                         className={`w-2 h-2 rounded-full ${
-                          isOver ? 'bg-rose-500' : 'bg-[#168A45]'
+                          isOver ? 'bg-rose-500' : 'bg-[#19866E]'
                         }`}
                       />
                       <span>{m.fullMonth}</span>
@@ -1463,7 +1463,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                     </td>
                     <td
                       className={`px-4 py-3 text-right font-mono font-bold ${
-                        isOver ? 'text-rose-600' : 'text-[#168A45]'
+                        isOver ? 'text-rose-600' : 'text-[#19866E]'
                       }`}
                     >
                       {formatINR(m.actualExpenditure)}
@@ -1485,7 +1485,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                                 ? 'bg-rose-500'
                                 : m.variancePercent >= 95
                                 ? 'bg-amber-500'
-                                : 'bg-[#168A45]'
+                                : 'bg-[#19866E]'
                             }`}
                             style={{ width: `${Math.min(m.variancePercent, 100)}%` }}
                           />
@@ -1516,7 +1516,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                           setAdjustTargetAmount(m.budgetLimit);
                           setIsAdjustBudgetOpen(true);
                         }}
-                        className="text-xs text-slate-500 hover:text-[#168A45] font-semibold hover:underline cursor-pointer"
+                        className="text-xs text-slate-500 hover:text-[#19866E] font-semibold hover:underline cursor-pointer"
                       >
                         Edit Limit
                       </button>
@@ -1531,7 +1531,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                 <td className="px-4 py-3 text-right font-mono">
                   {formatINR(metrics.totalAnnualBudget)}
                 </td>
-                <td className="px-4 py-3 text-right font-mono text-[#168A45]">
+                <td className="px-4 py-3 text-right font-mono text-[#19866E]">
                   {formatINR(metrics.totalActualExpenditure)}
                 </td>
                 <td
@@ -1564,7 +1564,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
         <div className="bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-2xs space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-[#168A45]">
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-[#19866E]">
                 <PieIcon className="w-4 h-4" />
               </div>
               <div>
@@ -1599,7 +1599,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${
-                        isOver ? 'bg-rose-500' : 'bg-[#168A45]'
+                        isOver ? 'bg-rose-500' : 'bg-[#19866E]'
                       }`}
                       style={{ width: `${Math.min(utilPercent, 100)}%` }}
                     />
@@ -1647,7 +1647,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   placeholder="Search voucher, vendor..."
                   value={txSearch}
                   onChange={(e) => setTxSearch(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 text-xs rounded-xl text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-1 focus:ring-[#168A45]"
+                  className="pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 text-xs rounded-xl text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-1 focus:ring-[#19866E]"
                 />
               </div>
 
@@ -1729,7 +1729,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
           <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-lg shadow-2xl p-6 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#168A45] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#19866E] flex items-center justify-center">
                   <Plus className="w-4 h-4" />
                 </div>
                 <h3 className="text-base font-bold text-slate-900">Record New Expense</h3>
@@ -1764,7 +1764,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                         year: d.getFullYear(),
                       });
                     }}
-                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                   />
                 </div>
 
@@ -1775,7 +1775,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                     onChange={(e) =>
                       setNewExpense({ ...newExpense, month: e.target.value as MonthShort })
                     }
-                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                   >
                     {[
                       'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -1799,7 +1799,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   placeholder="e.g. 85000"
                   value={newExpense.amount}
                   onChange={(e) => setNewExpense({ ...newExpense, amount: e.target.value })}
-                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold text-sm focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold text-sm focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                 />
               </div>
 
@@ -1813,7 +1813,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   placeholder="e.g. Server hosting renewal, Generator diesel, Lab reagents..."
                   value={newExpense.description}
                   onChange={(e) => setNewExpense({ ...newExpense, description: e.target.value })}
-                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                 />
               </div>
 
@@ -1826,7 +1826,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                     placeholder="e.g. Tata Tele, Voltas Ltd, BPCL..."
                     value={newExpense.vendor}
                     onChange={(e) => setNewExpense({ ...newExpense, vendor: e.target.value })}
-                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                   />
                 </div>
 
@@ -1837,7 +1837,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                     placeholder="e.g. INV-9842"
                     value={newExpense.invoiceRef}
                     onChange={(e) => setNewExpense({ ...newExpense, invoiceRef: e.target.value })}
-                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                   />
                 </div>
               </div>
@@ -1848,7 +1848,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   <select
                     value={newExpense.category}
                     onChange={(e) => setNewExpense({ ...newExpense, category: e.target.value })}
-                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.name}>
@@ -1863,7 +1863,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   <select
                     value={newExpense.department}
                     onChange={(e) => setNewExpense({ ...newExpense, department: e.target.value })}
-                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                   >
                     <option value="Sales & Marketing">Sales & Marketing</option>
                     <option value="Administration">Administration</option>
@@ -1881,7 +1881,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   onChange={(e) =>
                     setNewExpense({ ...newExpense, paymentMode: e.target.value as PaymentMode })
                   }
-                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                 >
                   <option value="NEFT/RTGS">NEFT / RTGS</option>
                   <option value="Bank Transfer">Bank Transfer</option>
@@ -1901,7 +1901,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#116e37] text-white rounded-xl font-bold shadow-xs cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#116e37] text-white rounded-xl font-bold shadow-xs cursor-pointer"
                 >
                   Confirm & Log Expense
                 </button>
@@ -1969,7 +1969,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                       setAdjustTargetAmount(found.budgetLimit);
                     }
                   }}
-                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-medium focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                 >
                   {[
                     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -1992,7 +1992,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                   step={10000}
                   value={adjustTargetAmount}
                   onChange={(e) => setAdjustTargetAmount(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold text-sm focus:ring-2 focus:ring-[#168A45] focus:outline-hidden"
+                  className="w-full bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold text-sm focus:ring-2 focus:ring-[#19866E] focus:outline-hidden"
                 />
                 <div className="text-[11px] text-slate-500 mt-1">
                   Preview: {formatINR(adjustTargetAmount)}
@@ -2009,7 +2009,7 @@ export const FinanceDashboardView: React.FC<FinanceDashboardViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#116e37] text-white rounded-xl font-bold shadow-xs cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#116e37] text-white rounded-xl font-bold shadow-xs cursor-pointer"
                 >
                   Update Budget Limit
                 </button>

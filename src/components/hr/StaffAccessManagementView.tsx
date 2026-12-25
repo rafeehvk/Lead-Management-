@@ -67,7 +67,7 @@ const MODULE_DOMAIN_CONFIG: Array<{
   {
     key: 'coreSelfService',
     label: 'Core & Self-Service',
-    color: '#168A45',
+    color: '#19866E',
     modules: ['Dashboard', 'Attendance & Leave', 'Operations & Schedules'],
   },
   {
@@ -594,7 +594,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
       {/* Top Header Banner */}
       <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start space-x-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-[#EAF7EF] border border-emerald-200 flex items-center justify-center text-[#168A45] shrink-0 shadow-2xs">
+          <div className="w-11 h-11 rounded-2xl bg-[#E6F4F0] border border-emerald-200 flex items-center justify-center text-[#19866E] shrink-0 shadow-2xs">
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
@@ -634,7 +634,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
             <div className="flex items-center space-x-2">
-              <BarChart3 className="w-4 h-4 text-[#168A45]" />
+              <BarChart3 className="w-4 h-4 text-[#19866E]" />
               <h3 className="text-sm font-black text-slate-900">
                 Authorized Module Distribution Across Departments
               </h3>
@@ -818,14 +818,14 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                     <Bar
                       dataKey="avgModulesPerStaff"
                       name="Avg Modules per Staff"
-                      fill="#168A45"
+                      fill="#19866E"
                       radius={[4, 4, 0, 0]}
                       className="cursor-pointer"
                     >
                       {departmentDistributionData.map((entry) => (
                         <Cell
                           key={entry.department}
-                          fill={departmentFilter === entry.department ? '#0B5D2A' : '#168A45'}
+                          fill={departmentFilter === entry.department ? '#0E4D40' : '#19866E'}
                         />
                       ))}
                     </Bar>
@@ -849,7 +849,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
           {/* Right Security Pattern Insights Summary (3 cols) */}
           <div className="lg:col-span-3 space-y-3 border-t lg:border-t-0 lg:border-l border-slate-100 pt-3 lg:pt-0 lg:pl-5">
             <div className="text-[11px] font-bold text-slate-800 flex items-center space-x-1.5">
-              <ShieldAlert className="w-3.5 h-3.5 text-[#168A45]" />
+              <ShieldAlert className="w-3.5 h-3.5 text-[#19866E]" />
               <span>Security Pattern Posture</span>
             </div>
 
@@ -920,7 +920,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
           <div className="p-4 border-b border-slate-200 bg-slate-50/60 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-900 text-xs flex items-center space-x-1.5">
-                <UserCheck className="w-4 h-4 text-[#168A45]" />
+                <UserCheck className="w-4 h-4 text-[#19866E]" />
                 <span>Staff Credentials &amp; Access List ({filteredStaff.length})</span>
               </span>
             </div>
@@ -985,7 +985,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                   onClick={() => setSelectedStaffId(s.id)}
                   className={`p-3.5 transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#EAF7EF]/70 border-l-4 border-l-[#168A45]'
+                      ? 'bg-[#E6F4F0]/70 border-l-4 border-l-[#19866E]'
                       : 'hover:bg-slate-50'
                   }`}
                 >
@@ -1074,7 +1074,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                           type="button"
                           onClick={() => handleLoginAsStaff(s)}
                           title={`Simulate login as ${s.fullName} to verify module visibility`}
-                          className="flex items-center space-x-1 px-2 py-1 rounded-lg bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold text-[10px] cursor-pointer shadow-2xs"
+                          className="flex items-center space-x-1 px-2 py-1 rounded-lg bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold text-[10px] cursor-pointer shadow-2xs"
                         >
                           <LogIn className="w-3 h-3" />
                           <span>Login As</span>
@@ -1157,7 +1157,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                   <button
                     type="button"
                     onClick={handleSaveStaffAccess}
-                    className="flex items-center space-x-1.5 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold text-xs cursor-pointer shadow-xs"
+                    className="flex items-center space-x-1.5 px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold text-xs cursor-pointer shadow-xs"
                   >
                     <Check className="w-4 h-4" />
                     <span>Save Access Config</span>
@@ -1169,7 +1169,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
                 <div>
                   <div className="font-bold text-slate-900 flex items-center space-x-2">
-                    <Key className="w-4 h-4 text-[#168A45]" />
+                    <Key className="w-4 h-4 text-[#19866E]" />
                     <span>ERP Portal Login Access</span>
                   </div>
                   <p className="text-[11px] text-slate-500 mt-0.5">
@@ -1184,7 +1184,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                     onChange={(e) => setEnableLogin(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#168A45]"></div>
+                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#19866E]"></div>
                 </label>
               </div>
 
@@ -1361,7 +1361,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
               {/* Dedicated Attendance Marking & Leave Request Access */}
               <div className="bg-emerald-50/70 border border-emerald-300 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
                 <div className="flex items-start space-x-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#168A45] text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#19866E] text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
@@ -1400,7 +1400,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer shadow-xs ${
                     assignedModules.includes('Attendance & Leave')
                       ? 'bg-white hover:bg-rose-50 text-rose-700 border border-rose-300'
-                      : 'bg-[#168A45] hover:bg-[#0B5D2A] text-white active:scale-98'
+                      : 'bg-[#19866E] hover:bg-[#0E4D40] text-white active:scale-98'
                   }`}
                 >
                   {assignedModules.includes('Attendance & Leave')
@@ -1473,7 +1473,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <h4 className="font-bold text-slate-900 flex items-center space-x-1.5 text-xs">
-                      <Sliders className="w-4 h-4 text-[#168A45]" />
+                      <Sliders className="w-4 h-4 text-[#19866E]" />
                       <span>
                         Side Menu Item Action Permissions (View Only • Entry (New) • Edit • Delete)
                       </span>
@@ -1604,7 +1604,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                         const isAllChecked = p.viewOnly && p.entry && p.edit && p.delete;
 
                         return (
-                          <tr key={item.id} className="hover:bg-[#F7FAF8] transition-colors">
+                          <tr key={item.id} className="hover:bg-[#F4F6F5] transition-colors">
                             <td className="py-2.5 px-4">
                               <div className="font-bold text-slate-900 flex flex-wrap items-center gap-1.5">
                                 <span>{item.name}</span>
@@ -1665,7 +1665,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                                 type="checkbox"
                                 checked={p.entry}
                                 onChange={() => handleToggleSideMenuCheckbox(item.id, 'entry')}
-                                className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45] cursor-pointer"
+                                className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E] cursor-pointer"
                               />
                             </td>
 
@@ -1698,7 +1698,7 @@ export const StaffAccessManagementView: React.FC<StaffAccessManagementViewProps>
                                   title="Tick All 4 (Can Do All)"
                                   className={`px-1.5 py-0.5 text-[10px] font-bold rounded border cursor-pointer ${
                                     isAllChecked
-                                      ? 'bg-[#168A45] text-white border-[#168A45]'
+                                      ? 'bg-[#19866E] text-white border-[#19866E]'
                                       : 'text-emerald-700 border-emerald-200 hover:bg-emerald-50'
                                   }`}
                                 >

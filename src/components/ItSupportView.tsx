@@ -35,6 +35,10 @@ import {
 interface ItSupportViewProps {
   currentUser: User;
   permissions: UserSideMenuPermission;
+  initialCreateType?: ItSupportRequestType | null;
+  initialCreateQuery?: string;
+  initialCreateNonce?: number;
+  onInitialCreateHandled?: () => void;
 }
 
 const STATUS_OPTIONS: ItSupportStatus[] = ['Open', 'In Progress', 'Resolved', 'Closed'];
@@ -56,7 +60,7 @@ const REQUEST_TYPE_TABS: Array<{
 function getStatusBadgeClass(status: ItSupportStatus): string {
   switch (status) {
     case 'Resolved':
-      return 'bg-[#EAF7EF] text-[#0E4D40] border-[#B8D8C6]';
+      return 'bg-[#E6F4F0] text-[#0E4D40] border-[#B8D8C6]';
     case 'In Progress':
       return 'bg-sky-50 text-sky-800 border-sky-200';
     case 'Open':
@@ -74,7 +78,7 @@ function getPriorityBadgeClass(priority: RequestPriority): string {
     case 'High':
       return 'bg-amber-50 text-amber-700 border-amber-200';
     case 'Normal':
-      return 'bg-[#F0F5F1] text-[#0E4D40] border-[#C0C9C0]';
+      return 'bg-[#E6F4F0] text-[#0E4D40] border-[#D5E2DE]';
     case 'Low':
     default:
       return 'bg-slate-50 text-slate-600 border-slate-200';
@@ -98,7 +102,14 @@ function matchesCategoryFilter(row: ItSupportTicket, filter: CategoryFilter): bo
   return row.requestType === 'ticket';
 }
 
-export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permissions }) => {
+export const ItSupportView: React.FC<ItSupportViewProps> = ({
+  currentUser,
+  permissions,
+  initialCreateType,
+  initialCreateQuery,
+  initialCreateNonce,
+  onInitialCreateHandled,
+}) => {
   const [tickets, setTickets] = useState<ItSupportTicket[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [syncError, setSyncError] = useState<string | null>(null);
@@ -173,6 +184,22 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
     );
     return () => unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (!initialCreateType || !initialCreateNonce) return;
+    setFormError(null);
+    setRequestType(initialCreateType);
+    setResetEmpId(currentUser.staffId || '');
+    if (initialCreateQuery && initialCreateQuery.trim()) {
+      const q = initialCreateQuery.trim();
+      if (initialCreateType === 'ticket') setTicketSubject(q);
+      else if (initialCreateType === 'hardware') setHwDescription(q);
+      else if (initialCreateType === 'software') setSwApp(q);
+      else if (initialCreateType === 'network') setNetServices(q);
+    }
+    setIsCreateOpen(true);
+    if (onInitialCreateHandled) onInitialCreateHandled();
+  }, [initialCreateType, initialCreateQuery, initialCreateNonce, currentUser.staffId, onInitialCreateHandled]);
 
   const kpiCards = useMemo(() => {
     const openCount = tickets.filter((t) => t.status === 'Open').length;
@@ -395,7 +422,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
             className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
               active
                 ? 'bg-[#0E4D40] text-white border-[#0E4D40]'
-                : 'bg-white text-[#181D1B] border-[#C0C9C0] hover:bg-[#F0F5F1]'
+                : 'bg-white text-[#17211F] border-[#D5E2DE] hover:bg-[#E6F4F0]'
             }`}
           >
             {opt}
@@ -406,7 +433,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
   );
 
   const inputCls =
-    'w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white text-[#181D1B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]';
+    'w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white text-[#17211F] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]';
 
   return (
     <div className="space-y-5 max-w-[1440px] mx-auto">
@@ -415,7 +442,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
         <div
           className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-sm font-medium ${
             toast.type === 'success'
-              ? 'bg-[#EAF7EF] border-[#B8D8C6] text-[#0E4D40]'
+              ? 'bg-[#E6F4F0] border-[#B8D8C6] text-[#0E4D40]'
               : 'bg-rose-50 border-rose-200 text-rose-800'
           }`}
         >
@@ -446,14 +473,14 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
       )}
 
       {/* Header card */}
-      <div className="bg-white rounded-2xl border border-[#C0C9C0]/80 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xs">
+      <div className="bg-white rounded-2xl border border-[#D5E2DE]/80 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xs">
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#F0F5F1] border border-[#C0C9C0] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#E6F4F0] border border-[#D5E2DE] flex items-center justify-center shrink-0">
             <LifeBuoy className="w-5 h-5 text-[#0E4D40]" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-[#181D1B] tracking-tight">IT Support</h1>
-            <p className="text-sm text-[#404942] mt-0.5">
+            <h1 className="text-xl font-bold text-[#17211F] tracking-tight">IT Support</h1>
+            <p className="text-sm text-[#4D5C58] mt-0.5">
               Track and manage password resets, hardware issues, app access, Wi-Fi tickets, and general IT requests.
             </p>
           </div>
@@ -476,13 +503,13 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
         {kpiCards.map((card) => (
           <div
             key={card.label}
-            className="bg-white rounded-2xl border border-[#C0C9C0]/80 p-4 shadow-2xs flex flex-col justify-between"
+            className="bg-white rounded-2xl border border-[#D5E2DE]/80 p-4 shadow-2xs flex flex-col justify-between"
           >
-            <span className="text-xs font-semibold text-[#404942] uppercase tracking-wider">
+            <span className="text-xs font-semibold text-[#4D5C58] uppercase tracking-wider">
               {card.label}
             </span>
             <div className="mt-2.5 flex items-baseline justify-between gap-2">
-              <span className="text-2xl font-bold text-[#181D1B] tabular-nums">{card.value}</span>
+              <span className="text-2xl font-bold text-[#17211F] tabular-nums">{card.value}</span>
               <span className="text-xs text-slate-500">{card.helper}</span>
             </div>
           </div>
@@ -490,9 +517,9 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
       </div>
 
       {/* Table Card */}
-      <div className="bg-white rounded-2xl border border-[#C0C9C0]/80 shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#D5E2DE]/80 shadow-2xs overflow-hidden">
         {/* Filter Bar & Search */}
-        <div className="p-4 border-b border-[#C0C9C0]/70 flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-[#F8FAF8]">
+        <div className="p-4 border-b border-[#D5E2DE]/70 flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-[#F4F6F5]">
           <div className="flex flex-wrap items-center gap-1.5">
             {CATEGORY_FILTERS.map((tab) => {
               const active = filterTab === tab;
@@ -504,7 +531,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer border ${
                     active
                       ? 'bg-[#0E4D40] text-white border-[#0E4D40]'
-                      : 'bg-white text-[#404942] border-[#C0C9C0] hover:bg-[#F0F5F1]'
+                      : 'bg-white text-[#4D5C58] border-[#D5E2DE] hover:bg-[#E6F4F0]'
                   }`}
                 >
                   {tab}
@@ -520,7 +547,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search IT support tickets..."
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white text-[#181D1B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white text-[#17211F] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
             />
           </div>
         </div>
@@ -528,14 +555,14 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
         {/* Table */}
         <div className="overflow-x-auto">
           {isLoading ? (
-            <div className="p-12 text-center text-sm text-[#404942]">Loading tickets...</div>
+            <div className="p-12 text-center text-sm text-[#4D5C58]">Loading tickets...</div>
           ) : filteredTickets.length === 0 ? (
             <div className="p-12 text-center space-y-3">
-              <div className="w-12 h-12 mx-auto rounded-xl bg-[#F0F5F1] border border-[#C0C9C0] flex items-center justify-center">
+              <div className="w-12 h-12 mx-auto rounded-xl bg-[#E6F4F0] border border-[#D5E2DE] flex items-center justify-center">
                 <LifeBuoy className="w-6 h-6 text-[#0E4D40]" />
               </div>
-              <div className="text-base font-semibold text-[#181D1B]">No requests found</div>
-              <p className="text-sm text-[#404942] max-w-md mx-auto">
+              <div className="text-base font-semibold text-[#17211F]">No requests found</div>
+              <p className="text-sm text-[#4D5C58] max-w-md mx-auto">
                 {searchQuery || filterTab !== 'All'
                   ? 'Try adjusting your search or filter selection.'
                   : 'No IT support requests have been submitted yet.'}
@@ -554,7 +581,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
           ) : (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F0F5F1] border-b border-[#C0C9C0] text-[11px] font-bold text-[#404942] uppercase tracking-wider">
+                <tr className="bg-[#E6F4F0] border-b border-[#D5E2DE] text-[11px] font-bold text-[#4D5C58] uppercase tracking-wider">
                   <th className="py-3 px-4">Reference</th>
                   <th className="py-3 px-4">Category</th>
                   <th className="py-3 px-4">Summary</th>
@@ -567,15 +594,15 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredTickets.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#F8FAF8] transition-colors">
+                  <tr key={row.id} className="hover:bg-[#F4F6F5] transition-colors">
                     <td className="py-3 px-4 font-mono text-xs font-semibold text-[#0E4D40] tabular-nums whitespace-nowrap">
                       {row.ticketRef}
                     </td>
-                    <td className="py-3 px-4 text-[#404942] whitespace-nowrap">{row.category}</td>
-                    <td className="py-3 px-4 font-medium text-[#181D1B] max-w-xs truncate">
+                    <td className="py-3 px-4 text-[#4D5C58] whitespace-nowrap">{row.category}</td>
+                    <td className="py-3 px-4 font-medium text-[#17211F] max-w-xs truncate">
                       {row.summary}
                     </td>
-                    <td className="py-3 px-4 text-[#181D1B] whitespace-nowrap">{row.requester}</td>
+                    <td className="py-3 px-4 text-[#17211F] whitespace-nowrap">{row.requester}</td>
                     <td className="py-3 px-4 whitespace-nowrap">
                       <span
                         className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-md border ${getPriorityBadgeClass(
@@ -585,7 +612,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                         {row.priority}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-xs text-[#404942] tabular-nums whitespace-nowrap">
+                    <td className="py-3 px-4 text-xs text-[#4D5C58] tabular-nums whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         <span>
@@ -630,7 +657,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                           type="button"
                           onClick={() => setViewTicket(row)}
                           title="View details"
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-[#0E4D40] hover:bg-[#F0F5F1] cursor-pointer"
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-[#0E4D40] hover:bg-[#E6F4F0] cursor-pointer"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
@@ -657,11 +684,11 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
       {/* Create IT Support Request Modal */}
       {isCreateOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl border border-[#C0C9C0] shadow-xl w-full max-w-2xl overflow-hidden my-auto">
-            <div className="px-5 py-4 border-b border-[#C0C9C0]/70 bg-[#F0F5F1] flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-[#D5E2DE] shadow-xl w-full max-w-2xl overflow-hidden my-auto">
+            <div className="px-5 py-4 border-b border-[#D5E2DE]/70 bg-[#E6F4F0] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <LifeBuoy className="w-5 h-5 text-[#0E4D40]" />
-                <h2 className="text-base font-bold text-[#181D1B]">New IT Support Request</h2>
+                <h2 className="text-base font-bold text-[#17211F]">New IT Support Request</h2>
               </div>
               <button
                 type="button"
@@ -675,7 +702,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
             <form onSubmit={handleSubmit} className="p-5 space-y-4">
               {/* Request Type Selector */}
               <div>
-                <label className="block text-xs font-semibold text-[#404942] mb-2">
+                <label className="block text-xs font-semibold text-[#4D5C58] mb-2">
                   Request Type
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -693,7 +720,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#0E4D40] text-white border-[#0E4D40]'
-                            : 'bg-white text-[#404942] border-[#C0C9C0] hover:bg-[#F0F5F1]'
+                            : 'bg-white text-[#4D5C58] border-[#D5E2DE] hover:bg-[#E6F4F0]'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -715,7 +742,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                 <div className="space-y-3.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Issue Type *
                       </label>
                       <select
@@ -733,7 +760,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Subject *
                       </label>
                       <input
@@ -747,7 +774,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Description *
                     </label>
                     <textarea
@@ -761,20 +788,20 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Urgency
                       </label>
                       {renderSegmentedOption(['Low', 'Normal', 'Urgent'], ticketUrgency, setTicketUrgency)}
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Screenshot (Optional)
                       </label>
                       <input
                         type="file"
                         accept="image/*"
                         onChange={(e) => setTicketFileName(e.target.files?.[0]?.name || '')}
-                        className="w-full rounded-lg border border-[#C0C9C0] bg-white px-2.5 py-1.5 text-xs text-[#404942] file:mr-2 file:rounded file:border-0 file:bg-[#F0F5F1] file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-[#0E4D40]"
+                        className="w-full rounded-lg border border-[#D5E2DE] bg-white px-2.5 py-1.5 text-xs text-[#4D5C58] file:mr-2 file:rounded file:border-0 file:bg-[#E6F4F0] file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-[#0E4D40]"
                       />
                     </div>
                   </div>
@@ -785,7 +812,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                 <div className="space-y-3.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Employee ID *
                       </label>
                       <input
@@ -798,7 +825,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Account *
                       </label>
                       <input
@@ -812,7 +839,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Reason
                     </label>
                     {renderSegmentedOption(['Forgot it', 'Expired', 'Locked out'], resetReason, setResetReason)}
@@ -826,14 +853,14 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
               {requestType === 'hardware' && (
                 <div className="space-y-3.5">
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Device Type
                     </label>
                     {renderSegmentedOption(['Laptop', 'Phone', 'Tablet'], hwDevice, setHwDevice)}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Make and Model *
                       </label>
                       <input
@@ -846,7 +873,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Asset Tag *
                       </label>
                       <input
@@ -860,7 +887,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       What&apos;s Happening *
                     </label>
                     <textarea
@@ -879,7 +906,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                 <div className="space-y-3.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         App or Tool *
                       </label>
                       <input
@@ -892,7 +919,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Manager *
                       </label>
                       <input
@@ -906,13 +933,13 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Access Level
                     </label>
                     {renderSegmentedOption(['View', 'Edit', 'Admin'], swAccess, setSwAccess)}
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Business Reason *
                     </label>
                     <textarea
@@ -931,7 +958,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                 <div className="space-y-3.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Location *
                       </label>
                       <input
@@ -944,7 +971,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Affected Services *
                       </label>
                       <input
@@ -959,13 +986,13 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Connection
                       </label>
                       {renderSegmentedOption(['Wi-Fi', 'Cable', 'VPN'], netConn, setNetConn)}
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Who Else Is Affected
                       </label>
                       {renderSegmentedOption(['Just me', 'My team', 'Everyone'], netScope, setNetScope)}
@@ -978,7 +1005,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen(false)}
-                  className="px-4 py-2 rounded-lg border border-[#C0C9C0] text-sm font-semibold text-[#404942] hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#D5E2DE] text-sm font-semibold text-[#4D5C58] hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -999,13 +1026,13 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
       {/* Ticket Detail Modal */}
       {viewTicket && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="bg-white rounded-2xl border border-[#C0C9C0] shadow-xl w-full max-w-lg overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#C0C9C0]/70 bg-[#F0F5F1] flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-[#D5E2DE] shadow-xl w-full max-w-lg overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#D5E2DE]/70 bg-[#E6F4F0] flex items-center justify-between">
               <div>
                 <span className="font-mono text-xs font-bold text-[#0E4D40]">
                   {viewTicket.ticketRef}
                 </span>
-                <h3 className="text-base font-bold text-[#181D1B]">{viewTicket.category}</h3>
+                <h3 className="text-base font-bold text-[#17211F]">{viewTicket.category}</h3>
               </div>
               <button
                 type="button"
@@ -1017,28 +1044,28 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
             </div>
             <div className="p-5 space-y-4 text-sm">
               <div>
-                <div className="text-xs font-semibold text-[#404942] uppercase">Summary</div>
-                <div className="font-semibold text-[#181D1B] mt-0.5">{viewTicket.summary}</div>
+                <div className="text-xs font-semibold text-[#4D5C58] uppercase">Summary</div>
+                <div className="font-semibold text-[#17211F] mt-0.5">{viewTicket.summary}</div>
               </div>
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <span className="text-slate-500 block">Requester</span>
-                  <span className="font-semibold text-[#181D1B]">{viewTicket.requester}</span>
+                  <span className="font-semibold text-[#17211F]">{viewTicket.requester}</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block">Priority / Status</span>
-                  <span className="font-semibold text-[#181D1B]">
+                  <span className="font-semibold text-[#17211F]">
                     {viewTicket.priority} · {viewTicket.status}
                   </span>
                 </div>
               </div>
-              <div className="bg-[#F8FAF8] rounded-xl border border-[#C0C9C0]/70 p-4 space-y-2">
+              <div className="bg-[#F4F6F5] rounded-xl border border-[#D5E2DE]/70 p-4 space-y-2">
                 {Object.entries(viewTicket.details || {}).map(([key, val]) => (
                   <div key={key} className="text-xs">
-                    <span className="font-semibold text-[#404942] capitalize">
+                    <span className="font-semibold text-[#4D5C58] capitalize">
                       {key.replace(/([A-Z])/g, ' $1')}:
                     </span>{' '}
-                    <span className="text-[#181D1B]">{val}</span>
+                    <span className="text-[#17211F]">{val}</span>
                   </div>
                 ))}
               </div>
@@ -1059,16 +1086,16 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="bg-white rounded-2xl border border-[#C0C9C0] shadow-xl w-full max-w-sm p-5 space-y-4">
+          <div className="bg-white rounded-2xl border border-[#D5E2DE] shadow-xl w-full max-w-sm p-5 space-y-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0">
                 <Trash2 className="w-5 h-5 text-rose-600" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#181D1B]">
+                <h3 className="text-base font-bold text-[#17211F]">
                   Delete {deleteTarget.ticketRef}?
                 </h3>
-                <p className="text-sm text-[#404942] mt-1">
+                <p className="text-sm text-[#4D5C58] mt-1">
                   This will permanently remove{' '}
                   <span className="font-semibold">{deleteTarget.summary}</span>.
                 </p>
@@ -1078,7 +1105,7 @@ export const ItSupportView: React.FC<ItSupportViewProps> = ({ currentUser, permi
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C0C9C0] text-sm font-semibold text-[#404942] hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-[#D5E2DE] text-sm font-semibold text-[#4D5C58] hover:bg-slate-50 cursor-pointer"
               >
                 Cancel
               </button>

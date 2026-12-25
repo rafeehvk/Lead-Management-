@@ -196,7 +196,7 @@ export const AssetRegisterView: React.FC<AssetRegisterViewProps> = ({
         return 'bg-emerald-50 text-emerald-800 border-emerald-200';
       case 'Deployed':
       case 'Allocated':
-        return 'bg-[#EAF7EF] text-[#0B5D2A] border-[#D9E5DD] font-bold';
+        return 'bg-[#E6F4F0] text-[#0E4D40] border-[#D5E2DE] font-bold';
       case 'Checked Out':
         return 'bg-indigo-50 text-indigo-800 border-indigo-200';
       case 'In Maintenance':
@@ -261,7 +261,7 @@ export const AssetRegisterView: React.FC<AssetRegisterViewProps> = ({
           </button>
           <button
             onClick={onOpenCreateAsset}
-            className="px-3 py-1.5 text-xs font-bold text-white bg-[#168A45] hover:bg-[#0B5D2A] rounded-lg shadow-2xs flex items-center space-x-1.5 transition-colors"
+            className="px-3 py-1.5 text-xs font-bold text-white bg-[#19866E] hover:bg-[#0E4D40] rounded-lg shadow-2xs flex items-center space-x-1.5 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Asset</span>
@@ -429,7 +429,7 @@ export const AssetRegisterView: React.FC<AssetRegisterViewProps> = ({
                   return (
                     <tr
                       key={asset.id}
-                      className={`hover:bg-[#F7FAF8] transition-colors group ${
+                      className={`hover:bg-[#F4F6F5] transition-colors group ${
                         isChecked ? 'bg-emerald-50/30' : ''
                       }`}
                     >
@@ -446,7 +446,7 @@ export const AssetRegisterView: React.FC<AssetRegisterViewProps> = ({
                       <td className="py-3 px-3 font-mono font-black text-slate-900 whitespace-nowrap">
                         <button
                           onClick={() => onSelectAsset(asset)}
-                          className="hover:text-[#168A45] hover:underline flex items-center space-x-1 cursor-pointer"
+                          className="hover:text-[#19866E] hover:underline flex items-center space-x-1 cursor-pointer"
                         >
                           <span>{asset.id}</span>
                         </button>

@@ -311,7 +311,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     'hr-attendance',
     'hr-payroll',
     'hr-kpi',
-    'hr-settings',
   ].includes(activeTab);
 
   const isRecruitmentTabActive = [
@@ -424,6 +423,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [isRecruitmentsOpen, setIsRecruitmentsOpen] = useState<boolean>(false);
   const [isDocExpiryOpen, setIsDocExpiryOpen] = useState<boolean>(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  const [openSettingsSubGroups, setOpenSettingsSubGroups] = useState<Record<string, boolean>>({});
   const [isAssetManagementOpen, setIsAssetManagementOpen] = useState<boolean>(false);
   const [isRequestOpen, setIsRequestOpen] = useState<boolean>(false);
   const [isPartyManagementOpen, setIsPartyManagementOpen] = useState<boolean>(false);
@@ -618,7 +618,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           'hr-attendance',
           'hr-payroll',
           'hr-kpi',
-          'hr-settings',
           'hr-recruitment-positions',
           'hr-recruitment-applicants',
           'hr-recruitment-interviews',
@@ -1080,7 +1079,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: 'Task Allocation',
       icon: CheckSquare,
       badge: (taskMetrics.inProgress + taskMetrics.underReview) > 0 ? (taskMetrics.inProgress + taskMetrics.underReview) : null,
-      badgeColor: 'bg-emerald-100 text-[#0B5D2A] border border-emerald-300 font-bold',
+      badgeColor: 'bg-emerald-100 text-[#0E4D40] border border-emerald-300 font-bold',
     },
     {
       id: 'hr-staff-access' as NavTab,
@@ -1107,13 +1106,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: 'hr-kpi' as NavTab,
       label: 'KPI & Appraisals',
       icon: Award,
-      badge: null,
-      badgeColor: undefined,
-    },
-    {
-      id: 'hr-settings' as NavTab,
-      label: 'HR Configuration',
-      icon: Sliders,
       badge: null,
       badgeColor: undefined,
     },
@@ -1641,7 +1633,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
     }
     return canManageSettings;
   });
-  const isSettingsGroupVisible = visibleSettingsItems.length > 0;
+  const isHrSettingsVisible = isTabAuthorized('hr-settings');
+  const isSettingsTabActive = activeTab === 'settings' || activeTab === 'hr-settings';
+  const isSettingsGroupVisible = visibleSettingsItems.length > 0 || isHrSettingsVisible;
 
   const handleCollapseAll = () => {
     setExclusiveOpenGroup(null);
@@ -1767,9 +1761,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
       },
       {
         key: 'settings',
-        label: 'Settings',
+        label: 'System Settings',
         icon: SettingsIcon,
-        active: activeTab === 'settings',
+        active: isSettingsTabActive,
         visible: isSettingsGroupVisible,
         onClick: () => expandSidebarAndOpenGroup(handleSettingsClick, isSettingsOpen),
       },
@@ -2852,26 +2846,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={handleSettingsClick}
             className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-              activeTab === 'settings'
+              isSettingsTabActive
                 ? 'bg-white/15 text-white border border-white/25'
                 : 'text-white/90 hover:bg-white/10 hover:text-white'
             }`}
-            title="Settings (Click to navigate, Chevron to toggle)"
+            title="System Settings (Click to navigate, Chevron to toggle)"
           >
             <div className="flex items-center space-x-3">
               <SettingsIcon
                 className={`w-4 h-4 ${
-                  activeTab === 'settings' ? 'text-white' : 'text-emerald-200/80'
+                  isSettingsTabActive ? 'text-white' : 'text-emerald-200/80'
                 }`}
               />
-              <span>Settings</span>
+              <span>System Settings</span>
             </div>
 
             <div
               role="button"
               tabIndex={0}
               onClick={toggleSettingsOnly}
-              title={isSettingsOpen ? 'Collapse Settings' : 'Expand Settings'}
+              title={isSettingsOpen ? 'Collapse System Settings' : 'Expand System Settings'}
               className="p-1 hover:bg-white/15 rounded-md transition-colors"
             >
               {isSettingsOpen ? (
@@ -2885,36 +2879,147 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Group Children: Settings Sub-Buttons */}
           {isSettingsOpen && (
             <div className="mt-1 ml-4 pl-2.5 border-l-2 border-white/20 space-y-1 animate-in fade-in duration-150">
-              {visibleSettingsItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeTab === 'settings' && settingsSubTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      if (onSettingsSubTabChange) {
-                        onSettingsSubTabChange(item.id);
-                      }
-                      onTabChange('settings');
-                    }}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-left ${
-                      isActive
-                        ? 'bg-white text-[#0E4D40] font-bold border border-white shadow-2xs'
-                        : 'text-emerald-50/85 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    <div className="flex items-center space-x-2.5 min-w-0">
-                      <Icon
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          isActive ? 'text-[#0E4D40]' : 'text-emerald-200/80'
+              {(() => {
+                const settingsSubGroups: Array<{
+                  key: string;
+                  label: string;
+                  icon: React.ComponentType<{ className?: string }>;
+                  itemIds: SettingsSubTab[];
+                }> = [
+                  { key: 'company', label: 'Company', icon: Building2, itemIds: ['company'] },
+                  {
+                    key: 'proposals',
+                    label: 'Proposals',
+                    icon: FileText,
+                    itemIds: ['proposal', 'templates'],
+                  },
+                  { key: 'users', label: 'Users', icon: Users, itemIds: ['users'] },
+                  { key: 'automation', label: 'Automation', icon: Bell, itemIds: ['integrations'] },
+                  { key: 'designs', label: 'Designs', icon: Sparkles, itemIds: ['themes'] },
+                  {
+                    key: 'setup-master',
+                    label: 'Setup Master',
+                    icon: Layers,
+                    itemIds: ['pricing', 'import'],
+                  },
+                ];
+
+                return settingsSubGroups.map((group) => {
+                  const groupItems = group.itemIds
+                    .map((id) => visibleSettingsItems.find((s) => s.id === id))
+                    .filter((item): item is (typeof visibleSettingsItems)[number] => Boolean(item));
+
+                  if (groupItems.length === 0) return null;
+
+                  const GroupIcon = group.icon;
+                  const isOpen = Boolean(openSettingsSubGroups[group.key]);
+                  const isGroupActive =
+                    activeTab === 'settings' && groupItems.some((item) => item.id === settingsSubTab);
+
+                  return (
+                    <div key={`settings-group-${group.key}`} className="pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenSettingsSubGroups((prev) => ({
+                            ...prev,
+                            [group.key]: !prev[group.key],
+                          }))
+                        }
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-left ${
+                          isGroupActive && !isOpen
+                            ? 'bg-white text-[#0E4D40] font-bold border border-white shadow-2xs'
+                            : isGroupActive
+                              ? 'bg-white/15 text-white font-semibold'
+                              : 'text-emerald-50/85 hover:bg-white/10 hover:text-white'
                         }`}
-                      />
-                      <span className="truncate">{item.label}</span>
+                        title={group.label}
+                      >
+                        <div className="flex items-center space-x-2.5 min-w-0">
+                          <GroupIcon
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              isGroupActive && !isOpen ? 'text-[#0E4D40]' : 'text-emerald-200/80'
+                            }`}
+                          />
+                          <span className="truncate font-semibold">{group.label}</span>
+                        </div>
+                        {isOpen ? (
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              isGroupActive && !isOpen ? 'text-[#0E4D40]' : 'text-emerald-200/80'
+                            }`}
+                          />
+                        ) : (
+                          <ChevronRight
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              isGroupActive && !isOpen ? 'text-[#0E4D40]' : 'text-emerald-200/80'
+                            }`}
+                          />
+                        )}
+                      </button>
+
+                      {isOpen && (
+                        <div className="mt-1 ml-3 pl-2.5 border-l-2 border-white/25 space-y-0.5 animate-in fade-in duration-100">
+                          {groupItems.map((subItem) => {
+                            const SubIcon = subItem.icon;
+                            const isSubActive =
+                              activeTab === 'settings' && settingsSubTab === subItem.id;
+                            return (
+                              <button
+                                key={subItem.id}
+                                type="button"
+                                onClick={() => {
+                                  if (onSettingsSubTabChange) {
+                                    onSettingsSubTabChange(subItem.id);
+                                  }
+                                  onTabChange('settings');
+                                }}
+                                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer text-left ${
+                                  isSubActive
+                                    ? 'bg-white text-[#0E4D40] font-bold shadow-2xs'
+                                    : 'text-emerald-50/85 hover:bg-white/10 hover:text-white'
+                                }`}
+                                title={subItem.label}
+                              >
+                                <div className="flex items-center space-x-2 min-w-0">
+                                  <SubIcon
+                                    className={`w-3.5 h-3.5 shrink-0 ${
+                                      isSubActive ? 'text-[#0E4D40]' : 'text-emerald-200/80'
+                                    }`}
+                                  />
+                                  <span className="truncate">{subItem.label}</span>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
-                  </button>
-                );
-              })}
+                  );
+                });
+              })()}
+
+              {isHrSettingsVisible && (
+                <button
+                  type="button"
+                  onClick={() => onTabChange('hr-settings')}
+                  title="HR Configuration"
+                  className={`w-full flex items-center px-3 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-left mt-0.5 ${
+                    activeTab === 'hr-settings'
+                      ? 'bg-white text-[#0E4D40] font-bold border border-white shadow-2xs'
+                      : 'text-emerald-50/85 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  <div className="flex items-center space-x-2.5 min-w-0 w-full">
+                    <Sliders
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        activeTab === 'hr-settings' ? 'text-[#0E4D40]' : 'text-emerald-200/80'
+                      }`}
+                    />
+                    <span className="truncate font-semibold">HR Configuration</span>
+                  </div>
+                </button>
+              )}
             </div>
           )}
         </div>

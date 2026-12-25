@@ -416,7 +416,7 @@ export const FinanceKpiDrilldownModal: React.FC<FinanceKpiDrilldownModalProps> =
               placeholder="Search by reference, party, or keyword..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#168A45]"
+              className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#19866E]"
             />
           </div>
 

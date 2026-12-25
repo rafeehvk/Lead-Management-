@@ -31,7 +31,7 @@ export const AssetQrModal: React.FC<AssetQrModalProps> = ({ asset, isOpen = true
         {/* Modal Header */}
         <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAF7EF] text-[#0B5D2A] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#E6F4F0] text-[#0E4D40] flex items-center justify-center">
               <QrCode className="w-4 h-4" />
             </div>
             <div>
@@ -101,7 +101,7 @@ export const AssetQrModal: React.FC<AssetQrModalProps> = ({ asset, isOpen = true
                 </span>
               </div>
               {asset.currentAssignment && (
-                <div className="col-span-2 bg-[#EAF7EF] p-1.5 rounded border border-[#D9E5DD]">
+                <div className="col-span-2 bg-[#E6F4F0] p-1.5 rounded border border-[#D5E2DE]">
                   <span className="text-emerald-800 font-bold block text-[9px]">CURRENT CUSTODIAN</span>
                   <span className="font-bold text-slate-900 block truncate">
                     {asset.currentAssignment.employeeName} ({asset.currentAssignment.department})
@@ -132,7 +132,7 @@ export const AssetQrModal: React.FC<AssetQrModalProps> = ({ asset, isOpen = true
           </button>
           <button
             onClick={handlePrintTag}
-            className="px-4 py-2 text-xs font-bold text-white bg-[#168A45] hover:bg-[#0B5D2A] rounded-lg shadow-sm flex items-center space-x-1.5 transition-colors"
+            className="px-4 py-2 text-xs font-bold text-white bg-[#19866E] hover:bg-[#0E4D40] rounded-lg shadow-sm flex items-center space-x-1.5 transition-colors"
           >
             <Printer className="w-4 h-4" />
             <span>Print Asset Tag</span>

@@ -161,7 +161,7 @@ export function printDocumentCertificate(doc: ExpiryDocument): void {
           <td>${r.renewalDate || r.createdAt?.split('T')[0]}</td>
           <td>${r.renewedBy}</td>
           <td style="font-family: monospace;">${r.previousStartDate} → ${r.previousExpiryDate}</td>
-          <td style="font-family: monospace; font-weight: 600; color: #0B5D2A;">${r.newStartDate} → ${r.newExpiryDate}</td>
+          <td style="font-family: monospace; font-weight: 600; color: #0E4D40;">${r.newStartDate} → ${r.newExpiryDate}</td>
           <td style="font-weight: 700;">₹ ${(r.newAmount || 0).toLocaleString()}</td>
           <td>${r.invoiceOrReceiptNumber || '—'}</td>
         </tr>
@@ -171,11 +171,11 @@ export function printDocumentCertificate(doc: ExpiryDocument): void {
       : `<tr><td colspan="7" style="text-align: center; color: #94A3B8; padding: 16px;">No renewals logged yet. Operating on primary registered term.</td></tr>`;
 
   const html = `
-    <div style="padding: 24px; border: 2px solid #0B5D2A; border-radius: 12px; margin-bottom: 20px;">
+    <div style="padding: 24px; border: 2px solid #0E4D40; border-radius: 12px; margin-bottom: 20px;">
       <!-- Header Banner -->
       <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #E2E8F0; padding-bottom: 16px; margin-bottom: 20px;">
         <div>
-          <div style="display: inline-block; font-size: 8pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #0B5D2A; background-color: #EAF7EF; padding: 4px 10px; border-radius: 9999px; margin-bottom: 6px;">
+          <div style="display: inline-block; font-size: 8pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #0E4D40; background-color: #E6F4F0; padding: 4px 10px; border-radius: 9999px; margin-bottom: 6px;">
             Enterprise Compliance & Continuity Registry
           </div>
           <h1 style="font-size: 18pt; font-weight: 800; color: #0F172A; margin: 4px 0 2px 0;">
@@ -210,7 +210,7 @@ export function printDocumentCertificate(doc: ExpiryDocument): void {
             </tr>
             <tr>
               <td style="color: #64748B; font-weight: 500;">Category / Type:</td>
-              <td style="font-weight: 600; color: #0B5D2A;">${doc.documentTypeName}</td>
+              <td style="font-weight: 600; color: #0E4D40;">${doc.documentTypeName}</td>
             </tr>
             <tr>
               <td style="color: #64748B; font-weight: 500;">Reference / Contract:</td>
@@ -242,7 +242,7 @@ export function printDocumentCertificate(doc: ExpiryDocument): void {
             </tr>
             <tr>
               <td style="color: #64748B; font-weight: 500;">Renewal Amount:</td>
-              <td style="font-weight: 700; color: #0B5D2A;">₹ ${(doc.amount || 0).toLocaleString()}</td>
+              <td style="font-weight: 700; color: #0E4D40;">₹ ${(doc.amount || 0).toLocaleString()}</td>
             </tr>
             <tr>
               <td style="color: #64748B; font-weight: 500;">Department:</td>
@@ -313,7 +313,7 @@ export function printDocumentCertificate(doc: ExpiryDocument): void {
           <div style="font-size: 8pt; color: #64748B;">${doc.department}</div>
         </div>
 
-        <div style="text-align: center; border: 2px dashed #0B5D2A; border-radius: 50%; width: 90px; height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #0B5D2A; font-size: 7pt; font-weight: 800; text-transform: uppercase;">
+        <div style="text-align: center; border: 2px dashed #0E4D40; border-radius: 50%; width: 90px; height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #0E4D40; font-size: 7pt; font-weight: 800; text-transform: uppercase;">
           <span>CASBIRO ERP</span>
           <span style="font-size: 6.5pt; color: #166534;">VERIFIED</span>
           <span>COMPLIANCE</span>
@@ -355,7 +355,7 @@ export function printRegistryReport(documents: ExpiryDocument[], filterMeta?: { 
           <div style="font-weight: 700; color: #0F172A;">${d.documentName}</div>
           <div style="font-size: 7.5pt; color: #64748B;">Ref: ${d.referenceNumber}</div>
         </td>
-        <td><span style="font-weight: 600; color: #0B5D2A;">${d.documentTypeName}</span></td>
+        <td><span style="font-weight: 600; color: #0E4D40;">${d.documentTypeName}</span></td>
         <td>
           <div>${d.relatedParty}</div>
           <div style="font-size: 7.5pt; color: #64748B;">${d.department}</div>
@@ -388,7 +388,7 @@ export function printRegistryReport(documents: ExpiryDocument[], filterMeta?: { 
 
   const html = `
     <div>
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0B5D2A; padding-bottom: 12px; margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0E4D40; padding-bottom: 12px; margin-bottom: 16px;">
         <div>
           <h1 style="font-size: 16pt; font-weight: 800; color: #0F172A; margin: 0 0 4px 0;">
             Document & Expiry Management Registry Report
@@ -398,7 +398,7 @@ export function printRegistryReport(documents: ExpiryDocument[], filterMeta?: { 
           </p>
         </div>
         <div style="text-align: right; font-size: 8.5pt;">
-          <div style="font-weight: 700; color: #0B5D2A;">Total Registered: ${documents.length} Records</div>
+          <div style="font-weight: 700; color: #0E4D40;">Total Registered: ${documents.length} Records</div>
           <div style="color: #64748B;">Total Renewal Exposure: ₹ ${totalAmount.toLocaleString()}</div>
         </div>
       </div>
@@ -477,7 +477,7 @@ export function printRenewalLedgerReport(
           <div style="font-size: 7.5pt; color: #64748B;">${item.record.vendorOrIssuer || item.parentDoc.relatedParty}</div>
         </td>
         <td style="font-family: monospace; font-size: 8pt; color: #64748B;">${item.record.previousStartDate} → ${item.record.previousExpiryDate}</td>
-        <td style="font-family: monospace; font-size: 8pt; font-weight: 700; color: #0B5D2A;">${item.record.newStartDate} → ${item.record.newExpiryDate}</td>
+        <td style="font-family: monospace; font-size: 8pt; font-weight: 700; color: #0E4D40;">${item.record.newStartDate} → ${item.record.newExpiryDate}</td>
         <td style="font-weight: 700; text-align: right;">₹ ${(item.record.newAmount || 0).toLocaleString()}</td>
         <td style="font-family: monospace; font-size: 8pt;">${item.record.invoiceOrReceiptNumber || '—'}</td>
         <td style="font-size: 7.5pt; color: #475569; max-width: 140px;">${item.record.remarks || '—'}</td>
@@ -488,7 +488,7 @@ export function printRenewalLedgerReport(
 
   const html = `
     <div>
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0B5D2A; padding-bottom: 12px; margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0E4D40; padding-bottom: 12px; margin-bottom: 16px;">
         <div>
           <h1 style="font-size: 16pt; font-weight: 800; color: #0F172A; margin: 0 0 4px 0;">
             Document Renewal History & Audit Ledger
@@ -498,7 +498,7 @@ export function printRenewalLedgerReport(
           </p>
         </div>
         <div style="text-align: right; font-size: 8.5pt;">
-          <div style="font-weight: 700; color: #0B5D2A;">Total Renewals: ${renewals.length} Records</div>
+          <div style="font-weight: 700; color: #0E4D40;">Total Renewals: ${renewals.length} Records</div>
           <div style="color: #64748B;">Cumulative Spend: ₹ ${totalSpend.toLocaleString()}</div>
         </div>
       </div>

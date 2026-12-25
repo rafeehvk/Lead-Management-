@@ -209,13 +209,13 @@ export const PaymentManagementView: React.FC<PaymentManagementViewProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2.5">
-              <span className="p-2 bg-emerald-50 rounded-xl text-[#0B5D2A] border border-[#D9E5DD]">
+              <span className="p-2 bg-emerald-50 rounded-xl text-[#0E4D40] border border-[#D5E2DE]">
                 <CreditCard className="w-5 h-5" />
               </span>
               <h2 className="text-xl font-bold text-slate-900 tracking-tight">
                 Vendor Payments & Outflow Management
               </h2>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                 Sequential Approval Guard
               </span>
             </div>
@@ -229,7 +229,7 @@ export const PaymentManagementView: React.FC<PaymentManagementViewProps> = ({
             <button
               type="button"
               onClick={() => setIsNewPaymentModalOpen(true)}
-              className="inline-flex items-center space-x-2 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Record Payment / Advance</span>
@@ -1402,7 +1402,7 @@ const RecordPaymentModal: React.FC<RecordPaymentModalProps> = ({
             <button
               type="submit"
               disabled={parsedGrossAmount <= 0}
-              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#168A45] hover:bg-[#0B5D2A] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#19866E] hover:bg-[#0E4D40] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer"
             >
               <span>Submit Payment into Approval Chain ({formatINR(netPaid)})</span>
               <ArrowRight className="w-4 h-4" />

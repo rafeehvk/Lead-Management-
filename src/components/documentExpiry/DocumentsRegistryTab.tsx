@@ -274,7 +274,7 @@ export const DocumentsRegistryTab: React.FC<DocumentsRegistryTabProps> = ({
               <button
                 onClick={() => setViewMode('table')}
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  viewMode === 'table' ? 'bg-white shadow-2xs text-[#168A45]' : 'text-slate-500'
+                  viewMode === 'table' ? 'bg-white shadow-2xs text-[#19866E]' : 'text-slate-500'
                 }`}
                 title="Table View"
               >
@@ -283,7 +283,7 @@ export const DocumentsRegistryTab: React.FC<DocumentsRegistryTabProps> = ({
               <button
                 onClick={() => setViewMode('grid')}
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  viewMode === 'grid' ? 'bg-white shadow-2xs text-[#168A45]' : 'text-slate-500'
+                  viewMode === 'grid' ? 'bg-white shadow-2xs text-[#19866E]' : 'text-slate-500'
                 }`}
                 title="Grid Cards View"
               >
@@ -293,7 +293,7 @@ export const DocumentsRegistryTab: React.FC<DocumentsRegistryTabProps> = ({
 
             <button
               onClick={onOpenNewDocument}
-              className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-all flex items-center space-x-1.5 cursor-pointer shrink-0"
+              className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-all flex items-center space-x-1.5 cursor-pointer shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Register Document</span>
@@ -536,7 +536,7 @@ export const DocumentsRegistryTab: React.FC<DocumentsRegistryTabProps> = ({
                           <button
                             type="button"
                             onClick={() => onOpenRenew(doc)}
-                            className="p-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg transition-colors cursor-pointer shadow-2xs"
+                            className="p-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg transition-colors cursor-pointer shadow-2xs"
                             title="Renew Document"
                           >
                             <RefreshCw className="w-3.5 h-3.5" />
@@ -650,7 +650,7 @@ export const DocumentsRegistryTab: React.FC<DocumentsRegistryTabProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenRenew(doc)}
-                      className="px-2.5 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold transition-all flex items-center space-x-1 cursor-pointer"
+                      className="px-2.5 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold transition-all flex items-center space-x-1 cursor-pointer"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>Renew</span>

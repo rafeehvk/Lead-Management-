@@ -167,7 +167,7 @@ export const AssetModule: React.FC<AssetModuleProps> = ({
                 onClick={() => handleSubTabChange(tab.id as AssetSubTab)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center space-x-1.5 transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#168A45] text-white shadow-2xs'
+                    ? 'bg-[#19866E] text-white shadow-2xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                 }`}
               >

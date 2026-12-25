@@ -35,11 +35,11 @@ export const PartyManagementModule: React.FC<PartyManagementModuleProps> = ({
               onClick={() => handleTabSelect('directory')}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'directory'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <Users className={`w-3.5 h-3.5 ${activeSubTab === 'directory' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <Users className={`w-3.5 h-3.5 ${activeSubTab === 'directory' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Party Directory & Master</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
                 Unified
@@ -50,11 +50,11 @@ export const PartyManagementModule: React.FC<PartyManagementModuleProps> = ({
               onClick={() => handleTabSelect('ledger')}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'ledger'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <Receipt className={`w-3.5 h-3.5 ${activeSubTab === 'ledger' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <Receipt className={`w-3.5 h-3.5 ${activeSubTab === 'ledger' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Party Sub-Ledger & Statements</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                 PDF

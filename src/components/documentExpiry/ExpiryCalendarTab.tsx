@@ -104,7 +104,7 @@ export const ExpiryCalendarTab: React.FC<ExpiryCalendarTabProps> = ({
         {/* Month Navigation Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-emerald-50 text-[#0B5D2A] rounded-xl">
+            <div className="p-2 bg-emerald-50 text-[#0E4D40] rounded-xl">
               <CalendarIcon className="w-5 h-5" />
             </div>
             <div>
@@ -212,7 +212,7 @@ export const ExpiryCalendarTab: React.FC<ExpiryCalendarTabProps> = ({
                       isToday
                         ? 'bg-amber-500 text-white'
                         : isSelected
-                        ? 'bg-[#168A45] text-white'
+                        ? 'bg-[#19866E] text-white'
                         : 'text-slate-700'
                     }`}
                   >
@@ -335,7 +335,7 @@ export const ExpiryCalendarTab: React.FC<ExpiryCalendarTabProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenRenew(doc)}
-                        className="flex-1 py-1 px-2 rounded-lg bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold text-xs flex items-center justify-center space-x-1 cursor-pointer"
+                        className="flex-1 py-1 px-2 rounded-lg bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold text-xs flex items-center justify-center space-x-1 cursor-pointer"
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
                         <span>Renew</span>
@@ -357,7 +357,7 @@ export const ExpiryCalendarTab: React.FC<ExpiryCalendarTabProps> = ({
         </div>
 
         {/* Calendar Footer Tip */}
-        <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-[11px] text-[#0B5D2A]">
+        <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-[11px] text-[#0E4D40]">
           <strong>Pro-Tip:</strong> The ERP automated background cron checks these dates daily and dispatches notifications via Email, SMS, WhatsApp, and Dashboard alerts.
         </div>
       </div>

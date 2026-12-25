@@ -181,11 +181,11 @@ export const KpiManagementView: React.FC<KpiManagementViewProps> = ({
             onClick={() => setActiveTab('staff-evaluations')}
             className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'staff-evaluations'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <Award className="w-4 h-4 text-[#168A45]" />
+            <Award className="w-4 h-4 text-[#19866E]" />
             <span>Staff Evaluations ({performanceRecords.length})</span>
           </button>
 
@@ -193,11 +193,11 @@ export const KpiManagementView: React.FC<KpiManagementViewProps> = ({
             onClick={() => setActiveTab('kpi-setup')}
             className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'kpi-setup'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <Sliders className="w-4 h-4 text-[#168A45]" />
+            <Sliders className="w-4 h-4 text-[#19866E]" />
             <span>Position KPI Metrics Setup</span>
           </button>
         </div>
@@ -209,13 +209,13 @@ export const KpiManagementView: React.FC<KpiManagementViewProps> = ({
               title="Download Staff Performance CSV for External Analysis"
               className="flex items-center space-x-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 rounded-xl text-xs font-semibold transition-all shadow-2xs cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-[#168A45]" />
+              <Download className="w-3.5 h-3.5 text-[#19866E]" />
               <span>Export to CSV</span>
             </button>
 
             <button
               onClick={() => setIsNewEvalOpen(true)}
-              className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+              className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Conduct Staff Evaluation</span>
@@ -452,7 +452,7 @@ export const KpiManagementView: React.FC<KpiManagementViewProps> = ({
                     reviewFrequency: 'Quarterly',
                   });
                 }}
-                className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 Save KPI Parameters
               </button>
@@ -582,7 +582,7 @@ export const KpiManagementView: React.FC<KpiManagementViewProps> = ({
                   });
                   setIsNewEvalOpen(false);
                 }}
-                className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold cursor-pointer shadow-xs"
+                className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold cursor-pointer shadow-xs"
               >
                 Save Appraisal Evaluation
               </button>

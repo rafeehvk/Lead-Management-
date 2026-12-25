@@ -108,6 +108,7 @@ export interface ProposalAgreementDetails {
   clientDesignation?: string;
   companyAuthorizedPerson?: string;
   companyDesignation?: string;
+  selectedPlanIds?: string[];
 }
 
 export interface ProposalPricingItem {
@@ -191,10 +192,10 @@ export interface PaymentTransactionRecord {
 
 export interface ProposalPaymentStage {
   stageKey: PaymentStageKey;
-  stageName: string; // "Registration", "Onboarding", "2-Month Mark"
-  title: string; // "Stage 1: Registration Fee", "Stage 2: Student Onboarding (60%)", "Stage 3: 2-Month Mark (40%)"
+  stageName: string; // e.g. "Registration"
+  title: string; // e.g. "Registration Fee"
   description: string;
-  percentage?: number; // 60, 40 or undefined for fixed
+  percentage?: number;
   targetAmount: number;
   paidAmount: number;
   status: PaymentStageStatus;

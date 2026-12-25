@@ -621,7 +621,7 @@ export const VendorManagementView: React.FC<VendorManagementViewProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="p-2 bg-emerald-50 rounded-xl text-[#0B5D2A] border border-emerald-200/80">
+              <span className="p-2 bg-emerald-50 rounded-xl text-[#0E4D40] border border-emerald-200/80">
                 <Building2 className="w-5 h-5" />
               </span>
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -642,7 +642,7 @@ export const VendorManagementView: React.FC<VendorManagementViewProps> = ({
               type="button"
               id="btn-add-supplier"
               onClick={() => setIsAddVendorOpen(true)}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Supplier</span>
@@ -766,7 +766,7 @@ export const VendorManagementView: React.FC<VendorManagementViewProps> = ({
           <div id="metric-paid-ytd" className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-100">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-500">Disbursed YTD (2026)</span>
-              <span className="p-1.5 rounded-lg bg-emerald-100/60 text-[#168A45]">
+              <span className="p-1.5 rounded-lg bg-emerald-100/60 text-[#19866E]">
                 <CheckCircle2 className="w-4 h-4" />
               </span>
             </div>
@@ -867,7 +867,7 @@ export const VendorManagementView: React.FC<VendorManagementViewProps> = ({
                 : 'text-slate-600 hover:text-slate-900 font-semibold'
             }`}
           >
-            <Building2 className="w-3.5 h-3.5 text-[#168A45]" />
+            <Building2 className="w-3.5 h-3.5 text-[#19866E]" />
             <span>Suppliers Directory</span>
             <span className="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded-full font-bold">
               {vendors.length}
@@ -1119,7 +1119,7 @@ export const VendorManagementView: React.FC<VendorManagementViewProps> = ({
 
                           {/* Budget Category */}
                           <td className="py-3.5 px-4">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-[#0B5D2A] border border-emerald-200/80">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-[#0E4D40] border border-emerald-200/80">
                               {vendor.categoryName}
                             </span>
                             <div className="text-[10px] text-slate-400 mt-0.5">{vendor.department}</div>
@@ -1402,7 +1402,7 @@ export const VendorManagementView: React.FC<VendorManagementViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => openPaymentModal(inv)}
-                                className="inline-flex items-center space-x-1 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold shadow-2xs transition-all cursor-pointer"
+                                className="inline-flex items-center space-x-1 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold shadow-2xs transition-all cursor-pointer"
                               >
                                 <DollarSign className="w-3.5 h-3.5" />
                                 <span>Pay / Settle</span>
@@ -1614,7 +1614,7 @@ export const VendorManagementView: React.FC<VendorManagementViewProps> = ({
                 <button
                   type="submit"
                   id="btn-confirm-payment"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
                 >
                   Confirm & Disburse Payment
                 </button>
@@ -1861,7 +1861,7 @@ export const VendorManagementView: React.FC<VendorManagementViewProps> = ({
                 <button
                   type="submit"
                   id="btn-save-new-supplier"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
                 >
                   Onboard Supplier
                 </button>
@@ -2200,7 +2200,7 @@ export const VendorManagementView: React.FC<VendorManagementViewProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => openPaymentModal(inv)}
-                                    className="px-2.5 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold cursor-pointer"
+                                    className="px-2.5 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold cursor-pointer"
                                   >
                                     Pay
                                   </button>

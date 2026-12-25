@@ -92,7 +92,7 @@ const CustomPerformanceTooltip: React.FC<KpiTooltipProps> = ({ active, payload, 
   const score = typeof data.overallScore === 'number'
     ? data.overallScore
     : (typeof first?.value === 'number' ? first.value : 0);
-  const color = data.color || (score >= 90 ? '#168A45' : score >= 85 ? '#0D9488' : score >= 75 ? '#2563EB' : '#E11D48');
+  const color = data.color || (score >= 90 ? '#19866E' : score >= 85 ? '#0D9488' : score >= 75 ? '#2563EB' : '#E11D48');
   const ratingTier = data.ratingTier || (score >= 90 ? 'Outstanding' : score >= 85 ? 'Excellent' : score >= 75 ? 'Good' : 'Needs Improvement');
   const variance = typeof data.varianceFromTarget === 'number' ? data.varianceFromTarget : (score - 85);
   const isAbove = variance >= 0;
@@ -248,7 +248,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
       let color = '#2563EB'; // Blue
       if (avgScore >= 90) {
         ratingTier = 'Outstanding';
-        color = '#168A45'; // Emerald
+        color = '#19866E'; // Emerald
       } else if (avgScore >= 85) {
         ratingTier = 'Excellent';
         color = '#0D9488'; // Teal
@@ -290,12 +290,12 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Top Banner with Quick Actions Only */}
-      <div className="bg-gradient-to-r from-[#0B5D2A] via-[#127237] to-[#168A45] rounded-2xl p-3.5 sm:p-4 text-white shadow-sm flex flex-wrap items-center gap-2.5">
+      <div className="bg-gradient-to-r from-[#0E4D40] via-[#127237] to-[#19866E] rounded-2xl p-3.5 sm:p-4 text-white shadow-sm flex flex-wrap items-center gap-2.5">
         <button
           onClick={onOpenAddStaff}
-          className="flex items-center space-x-1.5 px-3.5 py-2 bg-white text-[#0B5D2A] hover:bg-emerald-50 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+          className="flex items-center space-x-1.5 px-3.5 py-2 bg-white text-[#0E4D40] hover:bg-emerald-50 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
         >
-          <UserPlus className="w-4 h-4 text-[#168A45]" />
+          <UserPlus className="w-4 h-4 text-[#19866E]" />
           <span>+ Add Staff</span>
         </button>
         <button
@@ -340,7 +340,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         {/* Total Staff */}
         <div
           onClick={() => onNavigate('hr-staff')}
-          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#168A45] hover:shadow-xs transition-all cursor-pointer"
+          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#19866E] hover:shadow-xs transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
             <span className="text-xs font-medium">Total Staff</span>
@@ -353,7 +353,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         {/* Active Staff */}
         <div
           onClick={() => onNavigate('hr-staff')}
-          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#168A45] hover:shadow-xs transition-all cursor-pointer"
+          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#19866E] hover:shadow-xs transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
             <span className="text-xs font-medium">Active Staff</span>
@@ -366,7 +366,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         {/* New Joiners */}
         <div
           onClick={() => onNavigate('hr-staff')}
-          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#168A45] hover:shadow-xs transition-all cursor-pointer"
+          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#19866E] hover:shadow-xs transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
             <span className="text-xs font-medium">New Joiners</span>
@@ -444,7 +444,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         {/* Open Positions */}
         <div
           onClick={() => onNavigate('hr-recruitment', 'positions')}
-          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#168A45] hover:shadow-xs transition-all cursor-pointer"
+          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#19866E] hover:shadow-xs transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
             <span className="text-xs font-medium">Open Positions</span>
@@ -457,7 +457,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         {/* Candidates in Interview */}
         <div
           onClick={() => onNavigate('hr-recruitment', 'interview')}
-          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#168A45] hover:shadow-xs transition-all cursor-pointer"
+          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#19866E] hover:shadow-xs transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
             <span className="text-xs font-medium">In Interview</span>
@@ -470,7 +470,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         {/* Pending Offer Letters */}
         <div
           onClick={() => onNavigate('hr-recruitment', 'offers')}
-          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#168A45] hover:shadow-xs transition-all cursor-pointer"
+          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#19866E] hover:shadow-xs transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
             <span className="text-xs font-medium">Pending Offers</span>
@@ -483,7 +483,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         {/* Pending Appointment Letters */}
         <div
           onClick={() => onNavigate('hr-recruitment', 'appointments')}
-          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#168A45] hover:shadow-xs transition-all cursor-pointer"
+          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs hover:border-[#19866E] hover:shadow-xs transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
             <span className="text-xs font-medium">Pending Appt</span>
@@ -501,7 +501,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-[#168A45] shadow-2xs shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-[#19866E] shadow-2xs shrink-0">
                 <Award className="w-5 h-5" />
               </div>
               <div>
@@ -555,7 +555,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('hr-kpi')}
-                className="flex items-center space-x-1 px-3 py-1.5 text-xs font-bold text-[#0B5D2A] bg-[#EAF7EF] hover:bg-emerald-100 rounded-xl transition-colors cursor-pointer"
+                className="flex items-center space-x-1 px-3 py-1.5 text-xs font-bold text-[#0E4D40] bg-[#E6F4F0] hover:bg-emerald-100 rounded-xl transition-colors cursor-pointer"
               >
                 <span>KPI Hub</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -593,7 +593,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
                 <span className="text-sm font-bold text-slate-900 truncate">
                   {topDepartment?.department || 'Administration'}
                 </span>
-                <span className="text-xs font-bold text-[#168A45]">
+                <span className="text-xs font-bold text-[#19866E]">
                   ({topDepartment?.overallScore || 95}%)
                 </span>
               </div>
@@ -700,7 +700,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
             <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
               <span className="font-semibold text-slate-700">Tiers:</span>
               <div className="flex items-center space-x-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#168A45]" />
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#19866E]" />
                 <span>Outstanding (≥90%)</span>
               </div>
               <div className="flex items-center space-x-1.5">
@@ -728,7 +728,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-slate-800 flex items-center space-x-2">
-              <Clock className="w-4 h-4 text-[#168A45]" />
+              <Clock className="w-4 h-4 text-[#19866E]" />
               <span>Monthly Staff Attendance</span>
             </h3>
             <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
@@ -744,7 +744,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
                 <span className="font-bold text-emerald-700">88%</span>
               </div>
               <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                <div className="h-full bg-[#168A45] rounded-full" style={{ width: '88%' }} />
+                <div className="h-full bg-[#19866E] rounded-full" style={{ width: '88%' }} />
               </div>
             </div>
             <div>
@@ -781,7 +781,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-slate-800 flex items-center space-x-2">
-              <Building className="w-4 h-4 text-[#168A45]" />
+              <Building className="w-4 h-4 text-[#19866E]" />
               <span>Department-wise Staff</span>
             </h3>
             <span className="text-xs text-slate-500">{Object.keys(deptCounts).length} Departments</span>
@@ -813,7 +813,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-slate-800 flex items-center space-x-2">
-              <Briefcase className="w-4 h-4 text-[#168A45]" />
+              <Briefcase className="w-4 h-4 text-[#19866E]" />
               <span>Position-wise Hiring</span>
             </h3>
             <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">
@@ -855,7 +855,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-slate-800 flex items-center space-x-2">
-              <TrendingUp className="w-4 h-4 text-[#168A45]" />
+              <TrendingUp className="w-4 h-4 text-[#19866E]" />
               <span>Retention & Turnover</span>
             </h3>
             <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
@@ -885,7 +885,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-slate-800 flex items-center space-x-2">
-              <CreditCard className="w-4 h-4 text-[#168A45]" />
+              <CreditCard className="w-4 h-4 text-[#19866E]" />
               <span>Payroll Summary</span>
             </h3>
             <span className="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -913,7 +913,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
 
           <button
             onClick={() => onNavigate('hr-payroll')}
-            className="w-full text-center text-xs text-[#0B5D2A] hover:text-[#168A45] font-bold py-1.5 bg-[#EAF7EF] rounded-xl hover:bg-emerald-100 transition-colors"
+            className="w-full text-center text-xs text-[#0E4D40] hover:text-[#19866E] font-bold py-1.5 bg-[#E6F4F0] rounded-xl hover:bg-emerald-100 transition-colors"
           >
             View Monthly Payroll & Payslips →
           </button>
@@ -923,7 +923,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-slate-800 flex items-center space-x-2">
-              <Award className="w-4 h-4 text-[#168A45]" />
+              <Award className="w-4 h-4 text-[#19866E]" />
               <span>Company KPI Index</span>
             </h3>
             <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
@@ -963,12 +963,12 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-2">
-              <UserSearch className="w-4 h-4 text-[#168A45]" />
+              <UserSearch className="w-4 h-4 text-[#19866E]" />
               <span>Active Recruitment Pipeline</span>
             </h3>
             <button
               onClick={() => onNavigate('hr-recruitment', 'applicants')}
-              className="text-xs text-[#168A45] hover:text-[#0B5D2A] font-bold"
+              className="text-xs text-[#19866E] hover:text-[#0E4D40] font-bold"
             >
               Open Kanban Board →
             </button>
@@ -978,7 +978,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
             {applicants.slice(0, 5).map((app) => (
               <div
                 key={app.id}
-                className="flex items-center justify-between p-3 bg-slate-50 hover:bg-[#F7FAF8] rounded-xl border border-slate-200/60 transition-colors"
+                className="flex items-center justify-between p-3 bg-slate-50 hover:bg-[#F4F6F5] rounded-xl border border-slate-200/60 transition-colors"
               >
                 <div>
                   <div className="text-xs font-bold text-slate-900">{app.name}</div>
@@ -1012,7 +1012,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-2">
-              <FileText className="w-4 h-4 text-[#168A45]" />
+              <FileText className="w-4 h-4 text-[#19866E]" />
               <span>HR Activity & Compliance Log</span>
             </h3>
             <span className="text-[11px] text-slate-400">Audited Actions</span>
@@ -1021,7 +1021,7 @@ export const HrDashboardView: React.FC<HrDashboardViewProps> = ({
           <div className="space-y-3 overflow-y-auto max-h-64 pr-1">
             {(activityLogs || []).map((log, index) => (
               <div key={log.id ? `${log.id}-${index}` : `hr-log-${index}`} className="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
-                <div className="w-2 h-2 rounded-full bg-[#168A45] mt-1.5 shrink-0" />
+                <div className="w-2 h-2 rounded-full bg-[#19866E] mt-1.5 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-slate-800">{log.action}</span>

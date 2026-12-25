@@ -325,12 +325,12 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
     <div className="space-y-6">
       {/* Toast Banner */}
       {toastMessage && (
-        <div className="bg-[#EAF7EF] border border-[#168A45] text-[#0B5D2A] text-xs font-bold px-4 py-3 rounded-xl flex items-center justify-between shadow-xs transition-all animate-in fade-in">
+        <div className="bg-[#E6F4F0] border border-[#19866E] text-[#0E4D40] text-xs font-bold px-4 py-3 rounded-xl flex items-center justify-between shadow-xs transition-all animate-in fade-in">
           <div className="flex items-center space-x-2">
-            <CheckCircle2 className="w-4 h-4 text-[#168A45] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#19866E] shrink-0" />
             <span>{toastMessage}</span>
           </div>
-          <button onClick={() => setToastMessage(null)} className="text-[#0B5D2A] hover:opacity-75">
+          <button onClick={() => setToastMessage(null)} className="text-[#0E4D40] hover:opacity-75">
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -347,14 +347,14 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
         </div>
         <div className="bg-white border border-gray-200 rounded-xl p-3.5 shadow-2xs">
           <span className="text-slate-400 block text-[11px] font-medium">Active Accounts</span>
-          <div className="text-lg font-bold text-[#168A45] mt-0.5 flex items-center justify-between">
+          <div className="text-lg font-bold text-[#19866E] mt-0.5 flex items-center justify-between">
             <span>{activeCount}</span>
-            <span className="w-2 h-2 rounded-full bg-[#168A45]"></span>
+            <span className="w-2 h-2 rounded-full bg-[#19866E]"></span>
           </div>
         </div>
         <div className="bg-white border border-gray-200 rounded-xl p-3.5 shadow-2xs">
           <span className="text-slate-400 block text-[11px] font-medium">Admins</span>
-          <div className="text-lg font-bold text-[#0B5D2A] mt-0.5">
+          <div className="text-lg font-bold text-[#0E4D40] mt-0.5">
             <span>{adminCount}</span>
           </div>
         </div>
@@ -378,7 +378,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
           <div>
             <div className="flex items-center space-x-2">
               <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#168A45]" />
+                <ShieldCheck className="w-4 h-4 text-[#19866E]" />
                 Role-Based Access Control (RBAC) Permissions Matrix
               </h3>
               {hasCustomOverrides && (
@@ -407,7 +407,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                   <button
                     type="button"
                     onClick={handleSaveRbac}
-                    className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow-xs transition-all active:scale-98"
+                    className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow-xs transition-all active:scale-98"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Save Permissions</span>
@@ -417,7 +417,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsCustomizingRbac(true)}
-                  className="bg-[#EAF7EF] hover:bg-[#168A45] text-[#0B5D2A] hover:text-white border border-[#D9E5DD] px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all shadow-2xs"
+                  className="bg-[#E6F4F0] hover:bg-[#19866E] text-[#0E4D40] hover:text-white border border-[#D5E2DE] px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all shadow-2xs"
                 >
                   <Sliders className="w-3.5 h-3.5" />
                   <span>Customize Permissions</span>
@@ -450,7 +450,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
             <thead>
               <tr className="border-b border-gray-200 text-slate-500 uppercase text-[10px] font-bold bg-slate-50/80">
                 <th className="py-2.5 px-3">Capability / Operation</th>
-                <th className="py-2.5 px-3 w-32 text-center bg-emerald-50/40 text-[#0B5D2A]">
+                <th className="py-2.5 px-3 w-32 text-center bg-emerald-50/40 text-[#0E4D40]">
                   Admin
                 </th>
                 <th className="py-2.5 px-3 w-32 text-center text-teal-800">
@@ -477,7 +477,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                       const salesVal = rbacConfig.Salesperson[p.key];
 
                       return (
-                        <tr key={p.key} className="hover:bg-[#F7FAF8] transition-colors">
+                        <tr key={p.key} className="hover:bg-[#F4F6F5] transition-colors">
                           <td className="py-2.5 px-3">
                             <div className="font-semibold text-slate-800">{p.label}</div>
                             <div className="text-[11px] text-slate-400">{p.description}</div>
@@ -490,10 +490,10 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                                 type="checkbox"
                                 checked={adminVal}
                                 onChange={() => handleTogglePermission('Admin', p.key)}
-                                className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45] cursor-pointer"
+                                className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E] cursor-pointer"
                               />
                             ) : adminVal ? (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                                 <Check className="w-3 h-3 mr-0.5 inline" /> Allowed
                               </span>
                             ) : (
@@ -510,7 +510,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                                 type="checkbox"
                                 checked={managerVal}
                                 onChange={() => handleTogglePermission('Manager', p.key)}
-                                className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45] cursor-pointer"
+                                className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E] cursor-pointer"
                               />
                             ) : managerVal ? (
                               <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200">
@@ -530,10 +530,10 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                                 type="checkbox"
                                 checked={salesVal}
                                 onChange={() => handleTogglePermission('Salesperson', p.key)}
-                                className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45] cursor-pointer"
+                                className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E] cursor-pointer"
                               />
                             ) : salesVal ? (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#EAF7EF] text-[#168A45] border border-[#D9E5DD]">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#E6F4F0] text-[#19866E] border border-[#D5E2DE]">
                                 <Check className="w-3 h-3 mr-0.5 inline" /> Allowed
                               </span>
                             ) : (
@@ -559,7 +559,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-gray-100">
           <div>
             <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#168A45]" />
+              <Users className="w-4 h-4 text-[#19866E]" />
               Team Members & Role Assignments (Google Sheets Users Table)
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -570,7 +570,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
           {canManage && (
             <button
               onClick={() => setIsAddModalOpen(true)}
-              className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow-xs transition-all active:scale-98"
+              className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow-xs transition-all active:scale-98"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>+ Add Team Member</span>
@@ -587,7 +587,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
               placeholder="Search member by name, email, phone, ID..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+              className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
             />
             {searchQuery && (
               <button
@@ -604,7 +604,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as any)}
-              className="bg-[#F7FAF8] border border-gray-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:border-[#168A45]"
+              className="bg-[#F4F6F5] border border-gray-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:border-[#19866E]"
             >
               <option value="All">All Roles ({userList.length})</option>
               <option value="Admin">Admins ({adminCount})</option>
@@ -616,7 +616,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="bg-[#F7FAF8] border border-gray-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:border-[#168A45]"
+              className="bg-[#F4F6F5] border border-gray-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:border-[#19866E]"
             >
               <option value="All">All Statuses</option>
               <option value="Active">Active Only ({activeCount})</option>
@@ -657,13 +657,13 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                   return (
                     <tr
                       key={u.id}
-                      className={`hover:bg-[#F7FAF8] transition-colors ${
-                        isCurrent ? 'bg-[#EAF7EF]/30 font-medium' : ''
+                      className={`hover:bg-[#F4F6F5] transition-colors ${
+                        isCurrent ? 'bg-[#E6F4F0]/30 font-medium' : ''
                       }`}
                     >
                       {/* System ID */}
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <span className="font-mono font-bold text-[#0B5D2A] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                        <span className="font-mono font-bold text-[#0E4D40] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                           {u.id}
                         </span>
                       </td>
@@ -683,7 +683,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                           <div
                             onClick={() => canManage && setPhotoTargetUser(u)}
                             className={`relative w-8 h-8 rounded-full overflow-hidden shrink-0 group ${
-                              canManage ? 'cursor-pointer hover:ring-2 hover:ring-[#168A45]/40' : ''
+                              canManage ? 'cursor-pointer hover:ring-2 hover:ring-[#19866E]/40' : ''
                             } border border-gray-200 bg-slate-100 flex items-center justify-center transition-all`}
                             title={canManage ? 'Click to change profile photo' : u.name}
                           >
@@ -695,7 +695,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <div className="w-full h-full bg-[#168A45] text-white flex items-center justify-center font-bold text-xs">
+                              <div className="w-full h-full bg-[#19866E] text-white flex items-center justify-center font-bold text-xs">
                                 {u.name.charAt(0)}
                               </div>
                             )}
@@ -742,11 +742,11 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                           <button
                             type="button"
                             onClick={() => copyPassword(u.id, displayPassword)}
-                            className="p-1 text-slate-400 hover:text-[#168A45] hover:bg-emerald-50 rounded transition-colors"
+                            className="p-1 text-slate-400 hover:text-[#19866E] hover:bg-emerald-50 rounded transition-colors"
                             title="Copy password"
                           >
                             {copiedUserId === u.id ? (
-                              <Check className="w-3.5 h-3.5 text-[#168A45]" />
+                              <Check className="w-3.5 h-3.5 text-[#19866E]" />
                             ) : (
                               <Copy className="w-3.5 h-3.5" />
                             )}
@@ -777,10 +777,10 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                               onChange={(e) => handleInlineRoleChange(u, e.target.value as UserRole)}
                               className={`text-[11px] font-bold px-2 py-1 rounded border cursor-pointer focus:outline-none ${
                                 u.role === 'Admin'
-                                  ? 'bg-emerald-50 text-[#0B5D2A] border-emerald-300'
+                                  ? 'bg-emerald-50 text-[#0E4D40] border-emerald-300'
                                   : u.role === 'Manager'
                                   ? 'bg-teal-50 text-teal-800 border-teal-200'
-                                  : 'bg-[#EAF7EF] text-[#168A45] border-[#D9E5DD]'
+                                  : 'bg-[#E6F4F0] text-[#19866E] border-[#D5E2DE]'
                               }`}
                             >
                               <option value="Admin">Admin (Full Control)</option>
@@ -794,7 +794,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                                   ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                                   : u.role === 'Manager'
                                   ? 'bg-teal-50 text-teal-800 border-teal-200'
-                                  : 'bg-[#EAF7EF] text-[#168A45] border-[#D9E5DD]'
+                                  : 'bg-[#E6F4F0] text-[#19866E] border-[#D5E2DE]'
                               }`}
                             >
                               {u.role}
@@ -806,10 +806,10 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                             type="button"
                             onClick={() => setPermissionsTargetUser(u)}
                             title={`View & configure side menu access permissions for ${u.name}`}
-                            className="p-1.5 text-slate-500 hover:text-[#168A45] hover:bg-emerald-50 bg-white rounded-lg border border-gray-200 hover:border-[#168A45]/40 transition-all shadow-2xs cursor-pointer flex items-center gap-1 group shrink-0"
+                            className="p-1.5 text-slate-500 hover:text-[#19866E] hover:bg-emerald-50 bg-white rounded-lg border border-gray-200 hover:border-[#19866E]/40 transition-all shadow-2xs cursor-pointer flex items-center gap-1 group shrink-0"
                           >
-                            <Eye className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#168A45]" />
-                            <span className="text-[10px] font-bold text-slate-600 group-hover:text-[#168A45]">
+                            <Eye className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#19866E]" />
+                            <span className="text-[10px] font-bold text-slate-600 group-hover:text-[#19866E]">
                               View
                             </span>
                           </button>
@@ -824,7 +824,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                             onClick={() => handleToggleStatus(u)}
                             className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border transition-colors cursor-pointer ${
                               u.status === 'Active'
-                                ? 'bg-[#EAF7EF] text-[#0B5D2A] border-emerald-300 hover:bg-emerald-100'
+                                ? 'bg-[#E6F4F0] text-[#0E4D40] border-emerald-300 hover:bg-emerald-100'
                                 : 'bg-slate-100 text-slate-500 border-gray-200 hover:bg-slate-200'
                             }`}
                             title="Click to toggle status"
@@ -835,7 +835,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
                               u.status === 'Active'
-                                ? 'bg-[#EAF7EF] text-[#0B5D2A] border-emerald-200'
+                                ? 'bg-[#E6F4F0] text-[#0E4D40] border-emerald-200'
                                 : 'bg-slate-100 text-slate-500 border-gray-200'
                             }`}
                           >
@@ -858,7 +858,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                                 });
                                 setShowEditPassword(false);
                               }}
-                              className="p-1.5 text-slate-400 hover:text-[#168A45] hover:bg-emerald-50 rounded-md transition-colors"
+                              className="p-1.5 text-slate-400 hover:text-[#19866E] hover:bg-emerald-50 rounded-md transition-colors"
                               title="Edit Member Details"
                             >
                               <Edit2 className="w-3.5 h-3.5" />
@@ -894,7 +894,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
           <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-lg shadow-xl overflow-hidden animate-in fade-in duration-150">
             <div className="bg-slate-50 border-b border-gray-200 px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <UserPlus className="w-4 h-4 text-[#168A45]" />
+                <UserPlus className="w-4 h-4 text-[#19866E]" />
                 <h4 className="font-bold text-sm text-slate-800">Add Team Member</h4>
               </div>
               <button
@@ -930,7 +930,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                     const autoUid = newUser.userId ? newUser.userId : val.toLowerCase().replace(/[^a-z0-9]/g, '.');
                     setNewUser({ ...newUser, name: val, userId: newUser.userId || autoUid });
                   }}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
 
@@ -948,7 +948,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                       placeholder="e.g. rahul.v"
                       value={newUser.userId || ''}
                       onChange={(e) => setNewUser({ ...newUser, userId: e.target.value.toLowerCase().replace(/\s+/g, '.') })}
-                      className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg pl-7 pr-3 py-2 text-slate-800 font-mono text-xs focus:outline-none focus:bg-white focus:border-[#168A45]"
+                      className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg pl-7 pr-3 py-2 text-slate-800 font-mono text-xs focus:outline-none focus:bg-white focus:border-[#19866E]"
                     />
                   </div>
                 </div>
@@ -961,7 +961,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => setNewUser({ ...newUser, password: generateRandomPassword() })}
-                      className="text-[10px] text-[#168A45] hover:text-[#0B5D2A] flex items-center space-x-1 font-semibold"
+                      className="text-[10px] text-[#19866E] hover:text-[#0E4D40] flex items-center space-x-1 font-semibold"
                     >
                       <Sparkles className="w-2.5 h-2.5" />
                       <span>Generate</span>
@@ -974,7 +974,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                       placeholder="Password@123"
                       value={newUser.password || ''}
                       onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-                      className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg pl-3 pr-8 py-2 text-slate-800 font-mono text-xs focus:outline-none focus:bg-white focus:border-[#168A45]"
+                      className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg pl-3 pr-8 py-2 text-slate-800 font-mono text-xs focus:outline-none focus:bg-white focus:border-[#19866E]"
                     />
                     <button
                       type="button"
@@ -995,7 +995,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                     placeholder="e.g. rahul.v@casbiro.com"
                     value={newUser.email}
                     onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
 
@@ -1006,7 +1006,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                     placeholder="e.g. +91 98450 11223"
                     value={newUser.mobile}
                     onChange={(e) => setNewUser({ ...newUser, mobile: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
               </div>
@@ -1018,7 +1018,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                 <select
                   value={newUser.role}
                   onChange={(e) => setNewUser({ ...newUser, role: e.target.value as any })}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#19866E]"
                 >
                   <option value="Admin">Admin (Full Control, Reassign & System Settings)</option>
                   <option value="Manager">Manager (Team Leads Overview & Reassign)</option>
@@ -1028,9 +1028,9 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
 
               {/* Role Scope Card Preview */}
               {newUser.role && (
-                <div className="bg-[#F7FAF8] border border-gray-200 rounded-lg p-3 text-[11px] text-slate-600 space-y-1">
+                <div className="bg-[#F4F6F5] border border-gray-200 rounded-lg p-3 text-[11px] text-slate-600 space-y-1">
                   <div className="font-bold text-slate-800 flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#168A45]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#19866E]" />
                     {ROLE_DEFINITIONS[newUser.role as UserRole]?.title} Access Scope:
                   </div>
                   <p>{ROLE_DEFINITIONS[newUser.role as UserRole]?.description}</p>
@@ -1042,7 +1042,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                 <select
                   value={newUser.status}
                   onChange={(e) => setNewUser({ ...newUser, status: e.target.value as any })}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                 >
                   <option value="Active">Active (Can log in & receive leads)</option>
                   <option value="Inactive">Inactive (Disabled)</option>
@@ -1059,7 +1059,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-lg text-xs shadow-xs"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-lg text-xs shadow-xs"
                 >
                   Save Team Member
                 </button>
@@ -1075,9 +1075,9 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
           <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-lg shadow-xl overflow-hidden animate-in fade-in duration-150">
             <div className="bg-slate-50 border-b border-gray-200 px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Edit2 className="w-4 h-4 text-[#168A45]" />
+                <Edit2 className="w-4 h-4 text-[#19866E]" />
                 <h4 className="font-bold text-sm text-slate-800">
-                  Edit Member: <span className="text-[#0B5D2A]">{editingUser.name}</span>
+                  Edit Member: <span className="text-[#0E4D40]">{editingUser.name}</span>
                 </h4>
               </div>
               <button
@@ -1091,7 +1091,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
             <form onSubmit={handleUpdateSubmit} className="p-5 space-y-3.5 text-xs">
               <div className="flex items-center justify-between bg-slate-50 p-2.5 rounded-lg border border-gray-200">
                 <span className="font-bold text-slate-600">System User ID:</span>
-                <span className="font-mono font-bold text-[#0B5D2A]">{editingUser.id}</span>
+                <span className="font-mono font-bold text-[#0E4D40]">{editingUser.id}</span>
               </div>
 
               {/* Profile Photo Option */}
@@ -1117,7 +1117,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                       required
                       value={editingUser.userId || ''}
                       onChange={(e) => setEditingUser({ ...editingUser, userId: e.target.value.toLowerCase().replace(/\s+/g, '.') })}
-                      className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg pl-7 pr-3 py-2 text-slate-800 font-mono text-xs focus:outline-none focus:bg-white focus:border-[#168A45]"
+                      className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg pl-7 pr-3 py-2 text-slate-800 font-mono text-xs focus:outline-none focus:bg-white focus:border-[#19866E]"
                     />
                   </div>
                 </div>
@@ -1130,7 +1130,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => setEditingUser({ ...editingUser, password: generateRandomPassword() })}
-                      className="text-[10px] text-[#168A45] hover:text-[#0B5D2A] flex items-center space-x-1 font-semibold"
+                      className="text-[10px] text-[#19866E] hover:text-[#0E4D40] flex items-center space-x-1 font-semibold"
                     >
                       <Sparkles className="w-2.5 h-2.5" />
                       <span>Generate</span>
@@ -1142,7 +1142,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                       required
                       value={editingUser.password || ''}
                       onChange={(e) => setEditingUser({ ...editingUser, password: e.target.value })}
-                      className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg pl-3 pr-8 py-2 text-slate-800 font-mono text-xs focus:outline-none focus:bg-white focus:border-[#168A45]"
+                      className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg pl-3 pr-8 py-2 text-slate-800 font-mono text-xs focus:outline-none focus:bg-white focus:border-[#19866E]"
                     />
                     <button
                       type="button"
@@ -1164,7 +1164,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                   required
                   value={editingUser.name}
                   onChange={(e) => setEditingUser({ ...editingUser, name: e.target.value })}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
 
@@ -1175,7 +1175,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                     type="email"
                     value={editingUser.email}
                     onChange={(e) => setEditingUser({ ...editingUser, email: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
 
@@ -1185,7 +1185,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                     type="text"
                     value={editingUser.mobile}
                     onChange={(e) => setEditingUser({ ...editingUser, mobile: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
               </div>
@@ -1195,7 +1195,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                 <select
                   value={editingUser.role}
                   onChange={(e) => setEditingUser({ ...editingUser, role: e.target.value as any })}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#19866E]"
                 >
                   <option value="Admin">Admin (Full Unrestricted Access)</option>
                   <option value="Manager">Manager (Pipeline Management & Reassignment)</option>
@@ -1208,7 +1208,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                 <select
                   value={editingUser.status}
                   onChange={(e) => setEditingUser({ ...editingUser, status: e.target.value as any })}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
@@ -1225,7 +1225,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-lg text-xs shadow-xs"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-lg text-xs shadow-xs"
                 >
                   Save Changes
                 </button>
@@ -1274,9 +1274,9 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
           <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-md shadow-xl overflow-hidden animate-in fade-in duration-150">
             <div className="bg-slate-50 border-b border-gray-200 px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Camera className="w-4 h-4 text-[#168A45]" />
+                <Camera className="w-4 h-4 text-[#19866E]" />
                 <h4 className="font-bold text-sm text-slate-800">
-                  Update Photo: <span className="text-[#0B5D2A]">{photoTargetUser.name}</span>
+                  Update Photo: <span className="text-[#0E4D40]">{photoTargetUser.name}</span>
                 </h4>
               </div>
               <button
@@ -1321,7 +1321,7 @@ export const TeamRbacManager: React.FC<TeamRbacManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setPhotoTargetUser(null)}
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-lg text-xs shadow-xs"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-lg text-xs shadow-xs"
                 >
                   Done
                 </button>

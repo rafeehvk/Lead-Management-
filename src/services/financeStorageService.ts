@@ -43,7 +43,7 @@ const DEFAULT_BUDGET_CAPS: CategoryBudgetCapConfig[] = [
     code: 'SALARIES',
     department: 'Corporate & Admin',
     annualCap: 6000000,
-    color: '#168A45',
+    color: '#19866E',
     description: 'Corporate staff salaries, consultant retainers and employee benefits',
     alertThresholdPercent: 90,
     isHardCap: true,
@@ -154,7 +154,7 @@ const DEFAULT_CATEGORIES: ExpenseCategory[] = [
     code: 'PAYROLL',
     allocatedBudget: 7200000,
     actualSpend: 0,
-    color: '#168A45',
+    color: '#19866E',
     description: 'Executive, engineering, administrative staff salaries and consultant retainers',
   },
   {
@@ -1532,8 +1532,8 @@ class FinanceStorageService {
           : c.monthlyCaps?.[month] || Math.round((c.annualCap || 1200000) / 12);
       categoryCapMap[c.categoryId] = capVal;
       categoryCapMap[c.categoryName] = capVal;
-      categoryColorMap[c.categoryName] = c.color || '#168A45';
-      categoryColorMap[c.categoryId] = c.color || '#168A45';
+      categoryColorMap[c.categoryName] = c.color || '#19866E';
+      categoryColorMap[c.categoryId] = c.color || '#19866E';
     });
 
     // Strategy & Cost driver mappings for known procurement archetypes
@@ -1669,7 +1669,7 @@ class FinanceStorageService {
         paymentTerms: v.paymentTerms,
         invoicesCount: vInvoices.length,
         paymentsCount: vPayments.length,
-        color: categoryColorMap[v.categoryName] || '#168A45',
+        color: categoryColorMap[v.categoryName] || '#19866E',
         rank: 0,
       };
     });
@@ -1732,7 +1732,7 @@ class FinanceStorageService {
         vendorsCount: 0,
         topVendorName: 'None',
         topVendorSpend: 0,
-        color: c.color || '#168A45',
+        color: c.color || '#19866E',
       };
     });
 

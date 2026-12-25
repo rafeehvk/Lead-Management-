@@ -176,7 +176,7 @@ export const DocumentTypesSettingsTab: React.FC<DocumentTypesSettingsTabProps> =
 
         <button
           onClick={openCreateModal}
-          className="px-4 py-2.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-all flex items-center space-x-2 cursor-pointer shrink-0"
+          className="px-4 py-2.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-all flex items-center space-x-2 cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add Custom Expiry Type</span>
@@ -446,14 +446,14 @@ export const DocumentTypesSettingsTab: React.FC<DocumentTypesSettingsTabProps> =
                         onClick={() => toggleReminder(opt.days)}
                         className={`p-1.5 rounded-lg border text-left cursor-pointer flex items-center space-x-1.5 ${
                           isSelected
-                            ? 'bg-emerald-50 border-emerald-500 text-[#0B5D2A] font-bold'
+                            ? 'bg-emerald-50 border-emerald-500 text-[#0E4D40] font-bold'
                             : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
                         <div
                           className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
                             isSelected
-                              ? 'bg-[#168A45] text-white border-[#168A45]'
+                              ? 'bg-[#19866E] text-white border-[#19866E]'
                               : 'border-slate-300'
                           }`}
                         >
@@ -511,7 +511,7 @@ export const DocumentTypesSettingsTab: React.FC<DocumentTypesSettingsTabProps> =
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold text-white bg-[#168A45] hover:bg-[#0B5D2A] rounded-xl shadow-xs hover:shadow-md cursor-pointer"
+                  className="px-5 py-2 text-xs font-bold text-white bg-[#19866E] hover:bg-[#0E4D40] rounded-xl shadow-xs hover:shadow-md cursor-pointer"
                 >
                   {editItem ? 'Save Changes' : 'Create Expiry Type'}
                 </button>

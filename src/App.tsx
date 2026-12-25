@@ -66,6 +66,8 @@ import { AssetModule } from './components/assets/AssetModule';
 // Request Management Module
 import { RequestsView } from './components/RequestsView';
 import { ItSupportView } from './components/ItSupportView';
+import { EmployeePortalHome } from './components/EmployeePortalHome';
+import { ItSupportRequestType } from './types/requests';
 
 // Finance & Budgeting Module
 import { FinanceDashboardView } from './components/finance/FinanceDashboardView';
@@ -124,6 +126,14 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState<User | null>(() => {
     return storage.getSessionUser();
   });
+
+  // Post-login Employee Portal Home screen
+  const [showEmployeePortal, setShowEmployeePortal] = useState<boolean>(false);
+  const [pendingSupportLaunch, setPendingSupportLaunch] = useState<{
+    type: ItSupportRequestType;
+    query?: string;
+    nonce: number;
+  } | null>(null);
 
   // Department-based access control & module authorization
   const [departmentsList, setDepartmentsList] = useState<DepartmentMaster[]>(() =>
@@ -507,6 +517,8 @@ export default function App() {
   const handleLogout = () => {
     storage.clearSession();
     setSettings(storage.getSettings());
+    setShowEmployeePortal(false);
+    setPendingSupportLaunch(null);
     setCurrentUser(null);
   };
 
@@ -935,6 +947,7 @@ export default function App() {
       <LoginPage
         onLoginSuccess={(user) => {
           setCurrentUser(user);
+          setShowEmployeePortal(true);
           refreshAllData();
         }}
         settings={settings}
@@ -943,8 +956,31 @@ export default function App() {
     );
   }
 
+  // Immediately after login, open the Employee Portal Home
+  if (showEmployeePortal) {
+    return (
+      <EmployeePortalHome
+        currentUser={currentUser}
+        settings={settings}
+        hrLeaveRequests={hrLeaveRequests}
+        onOpenErp={(targetTab) => {
+          if (targetTab) {
+            setActiveTab(targetTab);
+          }
+          setShowEmployeePortal(false);
+        }}
+        onOpenSupportAction={(type, query) => {
+          setPendingSupportLaunch({ type, query, nonce: Date.now() });
+          setActiveTab('request-it-support');
+          setShowEmployeePortal(false);
+        }}
+        onLogout={handleLogout}
+      />
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#F7FAF8] flex flex-col font-sans text-[#1F2937] selection:bg-[#EAF7EF] selection:text-[#0B5D2A]">
+    <div className="min-h-screen bg-[#F4F6F5] flex flex-col font-sans text-[#1F2937] selection:bg-[#E6F4F0] selection:text-[#0E4D40]">
       {/* Header */}
       <Header
         onOpenNewLead={() => {
@@ -969,6 +1005,7 @@ export default function App() {
         onOpenNotifications={() => setIsNotificationModalOpen(true)}
         settings={settings}
         isFullScreen={isSubpageFullScreen}
+        onOpenPortal={() => setShowEmployeePortal(true)}
         onToggleFullScreen={() => {
           setIsSubpageFullScreen((prev) => {
             const next = !prev;
@@ -1037,7 +1074,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('my-allowed-pages')}
-                  className="px-5 py-2.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer flex items-center space-x-1.5"
+                  className="px-5 py-2.5 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer flex items-center space-x-1.5"
                 >
                   <span>View My Allowed Pages</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1784,6 +1821,10 @@ export default function App() {
             <ItSupportView
               currentUser={currentUser}
               permissions={currentMenuPermission}
+              initialCreateType={pendingSupportLaunch?.type || null}
+              initialCreateQuery={pendingSupportLaunch?.query || ''}
+              initialCreateNonce={pendingSupportLaunch?.nonce || 0}
+              onInitialCreateHandled={() => setPendingSupportLaunch(null)}
             />
           )}
             </>

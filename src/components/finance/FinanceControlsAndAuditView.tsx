@@ -391,7 +391,7 @@ export const FinanceControlsAndAuditView: React.FC<FinanceControlsAndAuditViewPr
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-[#0B5D2A] font-semibold">
+              <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-[#0E4D40] font-semibold">
                 ✓ Current Active Period: Q2 FY 2026-27 (Open for Posting)
               </div>
 

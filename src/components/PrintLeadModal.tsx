@@ -101,7 +101,7 @@ export const PrintLeadModal: React.FC<PrintLeadModalProps> = ({
         {/* Top Floating Control Bar - Hidden during printing */}
         <div className="no-print bg-slate-900 text-white px-5 py-3 flex items-center justify-between border-b border-slate-800 shrink-0">
           <div className="flex items-center space-x-2.5">
-            <div className="p-1.5 bg-[#168A45] rounded-lg">
+            <div className="p-1.5 bg-[#19866E] rounded-lg">
               <Printer className="w-4 h-4 text-white" />
             </div>
             <div>
@@ -115,7 +115,7 @@ export const PrintLeadModal: React.FC<PrintLeadModalProps> = ({
           <div className="flex items-center space-x-2">
             <button
               onClick={handleTriggerPrint}
-              className="px-4 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-lg transition-all shadow-xs flex items-center space-x-1.5 active:scale-98"
+              className="px-4 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-lg transition-all shadow-xs flex items-center space-x-1.5 active:scale-98"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print Document</span>
@@ -138,7 +138,7 @@ export const PrintLeadModal: React.FC<PrintLeadModalProps> = ({
           {/* Document Header */}
           <div className="flex items-start justify-between border-b-2 border-slate-900 pb-5 mb-6">
             <div className="flex items-center space-x-3.5">
-              <div className="w-12 h-12 rounded-xl bg-[#0B5D2A] text-white flex items-center justify-center font-black text-xl tracking-tight shadow-xs print:border print:border-slate-800">
+              <div className="w-12 h-12 rounded-xl bg-[#0E4D40] text-white flex items-center justify-center font-black text-xl tracking-tight shadow-xs print:border print:border-slate-800">
                 SAR
               </div>
               <div>
@@ -200,7 +200,7 @@ export const PrintLeadModal: React.FC<PrintLeadModalProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               <div>
                 <span className="text-slate-500 block text-[11px]">Total Student Strength</span>
-                <span className="text-sm font-black text-[#0B5D2A]">
+                <span className="text-sm font-black text-[#0E4D40]">
                   {lead.studentCount.toLocaleString('en-IN')} Students
                 </span>
               </div>
@@ -224,7 +224,7 @@ export const PrintLeadModal: React.FC<PrintLeadModalProps> = ({
             {/* Contact Details */}
             <div className="border border-slate-200 rounded-xl p-4 bg-white">
               <div className="flex items-center space-x-2 text-slate-900 font-bold text-xs pb-2.5 mb-3 border-b border-slate-100 uppercase tracking-wider">
-                <UserIcon className="w-3.5 h-3.5 text-[#168A45]" />
+                <UserIcon className="w-3.5 h-3.5 text-[#19866E]" />
                 <span>Authorized Contact Information</span>
               </div>
               <div className="space-y-2.5 text-xs">
@@ -252,7 +252,7 @@ export const PrintLeadModal: React.FC<PrintLeadModalProps> = ({
             {/* Sales & Follow-up Tracking */}
             <div className="border border-slate-200 rounded-xl p-4 bg-white">
               <div className="flex items-center space-x-2 text-slate-900 font-bold text-xs pb-2.5 mb-3 border-b border-slate-100 uppercase tracking-wider">
-                <Calendar className="w-3.5 h-3.5 text-[#168A45]" />
+                <Calendar className="w-3.5 h-3.5 text-[#19866E]" />
                 <span>Account Pipeline & Engagement</span>
               </div>
               <div className="space-y-2.5 text-xs">
@@ -262,7 +262,7 @@ export const PrintLeadModal: React.FC<PrintLeadModalProps> = ({
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500">Next Follow-up Scheduled:</span>
-                  <span className="font-bold text-[#0B5D2A] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="font-bold text-[#0E4D40] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                     {lead.followUpDate || 'None Scheduled'}
                   </span>
                 </div>
@@ -281,7 +281,7 @@ export const PrintLeadModal: React.FC<PrintLeadModalProps> = ({
           {/* Strategic Remarks & Requirements */}
           <div className="border border-slate-200 rounded-xl p-4 mb-6 bg-slate-50/50">
             <div className="flex items-center space-x-2 text-slate-900 font-bold text-xs pb-2 mb-2 border-b border-slate-200/60 uppercase tracking-wider">
-              <FileText className="w-3.5 h-3.5 text-[#168A45]" />
+              <FileText className="w-3.5 h-3.5 text-[#19866E]" />
               <span>Institutional Requirements & Discussion Notes</span>
             </div>
             <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line">
@@ -344,7 +344,7 @@ export const PrintLeadModal: React.FC<PrintLeadModalProps> = ({
                 <tbody className="divide-y divide-slate-200 text-[11px] text-slate-700">
                   {leadProposals.map((p) => (
                     <tr key={p.id} className="hover:bg-slate-50">
-                      <td className="py-2 px-3 font-mono font-bold text-[#0B5D2A]">{p.proposalNumber}</td>
+                      <td className="py-2 px-3 font-mono font-bold text-[#0E4D40]">{p.proposalNumber}</td>
                       <td className="py-2 px-3">{p.proposalDate}</td>
                       <td className="py-2 px-3 font-semibold">{p.studentCount}</td>
                       <td className="py-2 px-3">₹{p.pricePerStudent}</td>

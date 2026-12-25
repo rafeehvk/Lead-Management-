@@ -78,7 +78,7 @@ export const PayrollManagementView: React.FC<PayrollManagementViewProps> = ({
       <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-bold text-slate-900 flex items-center space-x-2">
-            <CreditCard className="w-5 h-5 text-[#168A45]" />
+            <CreditCard className="w-5 h-5 text-[#19866E]" />
             <span>Monthly Payroll & Payslip Processing</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -114,7 +114,7 @@ export const PayrollManagementView: React.FC<PayrollManagementViewProps> = ({
           {/* Run Payroll Button */}
           <button
             onClick={() => onGeneratePayroll(selectedMonth, selectedYear)}
-            className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+            className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             <span>Calculate & Run {selectedMonth} Payroll</span>
@@ -254,7 +254,7 @@ export const PayrollManagementView: React.FC<PayrollManagementViewProps> = ({
                       {pay.status !== 'Paid' && (
                         <button
                           onClick={() => onUpdatePayrollStatus(pay.id, 'Paid')}
-                          className="px-2.5 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-[10px] font-bold transition-all shadow-xs cursor-pointer"
+                          className="px-2.5 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-[10px] font-bold transition-all shadow-xs cursor-pointer"
                         >
                           Mark Paid
                         </button>
@@ -273,14 +273,14 @@ export const PayrollManagementView: React.FC<PayrollManagementViewProps> = ({
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white w-full max-w-2xl rounded-2xl p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto text-xs">
             {/* Header */}
-            <div className="border-b-2 border-[#168A45] pb-4 mb-6 flex justify-between items-start">
+            <div className="border-b-2 border-[#19866E] pb-4 mb-6 flex justify-between items-start">
               <div>
-                <h1 className="text-xl font-bold text-[#0B5D2A]">CASBIRO – Corporate Enterprise Suite</h1>
+                <h1 className="text-xl font-bold text-[#0E4D40]">CASBIRO – Corporate Enterprise Suite</h1>
                 <p className="text-xs font-semibold text-slate-700">Casbiro Solutions Private Limited</p>
                 <p className="text-[10px] text-slate-400">Valamkattil Tower, Judgemukku, Kakkanad, Kochi – 682021</p>
               </div>
               <div className="text-right">
-                <span className="text-xs font-bold bg-emerald-50 text-[#0B5D2A] px-2.5 py-1 rounded-full border border-emerald-200">
+                <span className="text-xs font-bold bg-emerald-50 text-[#0E4D40] px-2.5 py-1 rounded-full border border-emerald-200">
                   SALARY PAYSLIP
                 </span>
                 <p className="text-[10px] text-slate-500 mt-1 font-bold">
@@ -381,7 +381,7 @@ export const PayrollManagementView: React.FC<PayrollManagementViewProps> = ({
             <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 p-4 rounded-xl flex items-center justify-between mb-6">
               <div>
                 <span className="text-slate-500 text-[11px] font-semibold">NET SALARY PAYABLE:</span>
-                <div className="text-2xl font-extrabold text-[#0B5D2A] mt-0.5">
+                <div className="text-2xl font-extrabold text-[#0E4D40] mt-0.5">
                   ₹{selectedPayslip.netSalary.toLocaleString('en-IN')}
                 </div>
               </div>
@@ -407,7 +407,7 @@ export const PayrollManagementView: React.FC<PayrollManagementViewProps> = ({
                 </button>
                 <button
                   onClick={() => setSelectedPayslip(null)}
-                  className="px-4 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold cursor-pointer"
+                  className="px-4 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold cursor-pointer"
                 >
                   Close
                 </button>

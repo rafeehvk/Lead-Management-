@@ -94,7 +94,7 @@ export const AssetRequestsView: React.FC<{
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="px-3.5 py-1.5 text-xs font-bold text-white bg-[#168A45] hover:bg-[#0B5D2A] rounded-lg shadow-2xs flex items-center space-x-1.5"
+          className="px-3.5 py-1.5 text-xs font-bold text-white bg-[#19866E] hover:bg-[#0E4D40] rounded-lg shadow-2xs flex items-center space-x-1.5"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>New Requisition</span>
@@ -119,7 +119,7 @@ export const AssetRequestsView: React.FC<{
             </thead>
             <tbody className="divide-y divide-slate-100">
               {requests.map((req) => (
-                <tr key={req.id} className="hover:bg-[#F7FAF8]">
+                <tr key={req.id} className="hover:bg-[#F4F6F5]">
                   <td className="py-3 px-4 font-mono font-bold text-slate-900">{req.id}</td>
                   <td className="py-3 px-4">
                     <span className="font-bold text-slate-800 block">{req.employeeName}</span>
@@ -377,7 +377,7 @@ export const PurchaseOrdersView: React.FC<{
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="px-3.5 py-1.5 text-xs font-bold text-white bg-[#168A45] hover:bg-[#0B5D2A] rounded-lg shadow-2xs flex items-center space-x-1.5"
+          className="px-3.5 py-1.5 text-xs font-bold text-white bg-[#19866E] hover:bg-[#0E4D40] rounded-lg shadow-2xs flex items-center space-x-1.5"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Generate PO</span>
@@ -401,7 +401,7 @@ export const PurchaseOrdersView: React.FC<{
             </thead>
             <tbody className="divide-y divide-slate-100">
               {pos.map((po) => (
-                <tr key={po.id} className="hover:bg-[#F7FAF8]">
+                <tr key={po.id} className="hover:bg-[#F4F6F5]">
                   <td className="py-3 px-4 font-mono font-bold text-emerald-800">{po.poNumber}</td>
                   <td className="py-3 px-4 font-bold text-slate-800">{po.vendorName}</td>
                   <td className="py-3 px-4 font-mono text-slate-600">{po.orderDate}</td>

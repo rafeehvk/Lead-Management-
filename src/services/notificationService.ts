@@ -136,27 +136,27 @@ sales@mysar.in | +91 98450 12345
 <head>
   <meta charset="utf-8">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F7FAF8; margin: 0; padding: 20px; color: #1F2937; }
-    .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #D9E5DD; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .header { background-color: #168A45; color: #ffffff; padding: 24px; text-align: center; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F4F6F5; margin: 0; padding: 20px; color: #1F2937; }
+    .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #D5E2DE; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .header { background-color: #19866E; color: #ffffff; padding: 24px; text-align: center; }
     .brand { font-size: 20px; font-weight: bold; letter-spacing: 0.5px; }
-    .subtitle { font-size: 12px; color: #EAF7EF; margin-top: 4px; }
+    .subtitle { font-size: 12px; color: #E6F4F0; margin-top: 4px; }
     .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-top: 12px; }
     .badge-today { background: #FEF9C3; color: #854D0E; }
-    .badge-tomorrow { background: #EAF7EF; color: #0B5D2A; }
+    .badge-tomorrow { background: #E6F4F0; color: #0E4D40; }
     .badge-overdue { background: #FEE2E2; color: #991B1B; }
     .badge-upcoming { background: #F3F4F6; color: #374151; }
     .body { padding: 24px; }
     .greeting { font-size: 15px; font-weight: 600; color: #1F2937; margin-bottom: 12px; }
-    .card { background-color: #F7FAF8; border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-    .card-title { font-size: 12px; font-weight: bold; text-transform: uppercase; color: #0B5D2A; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .card { background-color: #F4F6F5; border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .card-title { font-size: 12px; font-weight: bold; text-transform: uppercase; color: #0E4D40; letter-spacing: 0.5px; margin-bottom: 8px; }
     .row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
     .label { color: #6B7280; font-weight: 500; }
     .value { color: #111827; font-weight: 600; text-align: right; }
-    .notes-box { background: #FFFFFF; border-left: 3px solid #168A45; padding: 10px 14px; font-size: 12px; color: #374151; margin-top: 8px; border-radius: 0 6px 6px 0; }
+    .notes-box { background: #FFFFFF; border-left: 3px solid #19866E; padding: 10px 14px; font-size: 12px; color: #374151; margin-top: 8px; border-radius: 0 6px 6px 0; }
     .btn-container { text-align: center; margin: 24px 0 12px 0; }
-    .btn { background-color: #168A45; color: #ffffff !important; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-weight: bold; font-size: 14px; display: inline-block; }
-    .footer { background-color: #F7FAF8; border-top: 1px solid #E5E7EB; padding: 16px; text-align: center; font-size: 11px; color: #9CA3AF; }
+    .btn { background-color: #19866E; color: #ffffff !important; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-weight: bold; font-size: 14px; display: inline-block; }
+    .footer { background-color: #F4F6F5; border-top: 1px solid #E5E7EB; padding: 16px; text-align: center; font-size: 11px; color: #9CA3AF; }
   </style>
 </head>
 <body>
@@ -196,8 +196,8 @@ sales@mysar.in | +91 98450 12345
           </tr>
           <tr>
             <td style="padding: 4px 0; color: #6B7280;">Mobile Number:</td>
-            <td style="padding: 4px 0; text-align: right; font-weight: 600; color: #168A45;">
-              <a href="tel:${notif.mobile}" style="color: #168A45; text-decoration: none;">${notif.mobile}</a>
+            <td style="padding: 4px 0; text-align: right; font-weight: 600; color: #19866E;">
+              <a href="tel:${notif.mobile}" style="color: #19866E; text-decoration: none;">${notif.mobile}</a>
             </td>
           </tr>
           ${
@@ -220,7 +220,7 @@ sales@mysar.in | +91 98450 12345
         <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
           <tr>
             <td style="padding: 4px 0; color: #6B7280;">Follow-up Date:</td>
-            <td style="padding: 4px 0; text-align: right; font-weight: 600; color: #0B5D2A;">${notif.followUpDate}</td>
+            <td style="padding: 4px 0; text-align: right; font-weight: 600; color: #0E4D40;">${notif.followUpDate}</td>
           </tr>
           <tr>
             <td style="padding: 4px 0; color: #6B7280;">Interaction Mode:</td>

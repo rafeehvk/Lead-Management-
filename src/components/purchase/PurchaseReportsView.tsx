@@ -357,7 +357,7 @@ export const PurchaseReportsView: React.FC<PurchaseReportsViewProps> = ({
       <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="p-3 rounded-2xl bg-emerald-50 text-[#168A45] border border-emerald-200 shadow-2xs">
+            <div className="p-3 rounded-2xl bg-emerald-50 text-[#19866E] border border-emerald-200 shadow-2xs">
               <FileSpreadsheet className="w-6 h-6" />
             </div>
             <div>
@@ -375,7 +375,7 @@ export const PurchaseReportsView: React.FC<PurchaseReportsViewProps> = ({
             {onNavigateTab && (
               <button
                 onClick={() => onNavigateTab(meta.workflowTab)}
-                className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-[#0B5D2A] hover:bg-emerald-100 border border-emerald-200 transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-[#0E4D40] hover:bg-emerald-100 border border-emerald-200 transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowRight className="w-3.5 h-3.5" />
                 <span>Go to {meta.docName}s</span>
@@ -383,7 +383,7 @@ export const PurchaseReportsView: React.FC<PurchaseReportsViewProps> = ({
             )}
             <button
               onClick={handleExportCsv}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#168A45] hover:bg-[#0B5D2A] text-white shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#19866E] hover:bg-[#0E4D40] text-white shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -676,7 +676,7 @@ export const PurchaseReportsView: React.FC<PurchaseReportsViewProps> = ({
                     <td className="py-3 px-4 font-mono text-slate-500">{o.quotationNumber || '—'}</td>
                     <td className="py-3 px-4 text-right font-bold text-slate-900">{formatINR(o.grandTotal)}</td>
                     <td className="py-3 px-4 text-center">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-[#0B5D2A] border border-emerald-200">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-[#0E4D40] border border-emerald-200">
                         {o.status}
                       </span>
                     </td>

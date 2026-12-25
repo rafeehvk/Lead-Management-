@@ -92,11 +92,11 @@ export const QuickReportModal: React.FC<QuickReportModalProps> = ({
 
     const html = `
       <div class="print-container" style="font-family: Arial, sans-serif; padding: 24px;">
-        <div style="border-bottom: 2px solid #168A45; padding-bottom: 16px; margin-bottom: 20px;">
+        <div style="border-bottom: 2px solid #19866E; padding-bottom: 16px; margin-bottom: 20px;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
               <h1 style="font-size: 20pt; font-weight: bold; color: #0F172A; margin: 0;">Casbiro Solutions Enterprise</h1>
-              <h2 style="font-size: 14pt; color: #168A45; margin: 4px 0 0 0;">Executive Management Briefing & Operational Audit</h2>
+              <h2 style="font-size: 14pt; color: #19866E; margin: 4px 0 0 0;">Executive Management Briefing & Operational Audit</h2>
             </div>
             <div style="text-align: right; font-size: 9pt; color: #64748B;">
               <div>Generated: ${printDate}</div>
@@ -122,13 +122,13 @@ export const QuickReportModal: React.FC<QuickReportModalProps> = ({
                 <td style="padding: 8px; border: 1px solid #E2E8F0; font-weight: bold;">Lead Management</td>
                 <td style="padding: 8px; border: 1px solid #E2E8F0;">Total Active Pipeline</td>
                 <td style="padding: 8px; border: 1px solid #E2E8F0;">${leads.length} Leads</td>
-                <td style="padding: 8px; border: 1px solid #E2E8F0; color: #168A45;">${wonLeads} Converted Deals</td>
+                <td style="padding: 8px; border: 1px solid #E2E8F0; color: #19866E;">${wonLeads} Converted Deals</td>
               </tr>
               <tr>
                 <td style="padding: 8px; border: 1px solid #E2E8F0; font-weight: bold;">HR & Workforce</td>
                 <td style="padding: 8px; border: 1px solid #E2E8F0;">Total Staff Headcount</td>
                 <td style="padding: 8px; border: 1px solid #E2E8F0;">${staff.length} Employees</td>
-                <td style="padding: 8px; border: 1px solid #E2E8F0; color: ${pendingLeaves > 0 ? '#D97706' : '#168A45'};">
+                <td style="padding: 8px; border: 1px solid #E2E8F0; color: ${pendingLeaves > 0 ? '#D97706' : '#19866E'};">
                   ${pendingLeaves} Leaves Awaiting Sign-off
                 </td>
               </tr>
@@ -136,7 +136,7 @@ export const QuickReportModal: React.FC<QuickReportModalProps> = ({
                 <td style="padding: 8px; border: 1px solid #E2E8F0; font-weight: bold;">Document Compliance</td>
                 <td style="padding: 8px; border: 1px solid #E2E8F0;">Tracked Legal Registry</td>
                 <td style="padding: 8px; border: 1px solid #E2E8F0;">${documents.length} Documents</td>
-                <td style="padding: 8px; border: 1px solid #E2E8F0; color: ${expiredDocs > 0 ? '#DC2626' : '#168A45'}; font-weight: bold;">
+                <td style="padding: 8px; border: 1px solid #E2E8F0; color: ${expiredDocs > 0 ? '#DC2626' : '#19866E'}; font-weight: bold;">
                   ${expiredDocs} Expired | ${exp7dDocs} ≤7 Days
                 </td>
               </tr>
@@ -191,7 +191,7 @@ export const QuickReportModal: React.FC<QuickReportModalProps> = ({
                 onClick={() => setReportType('combined')}
                 className={`p-2.5 rounded-xl border text-xs font-bold text-center cursor-pointer transition-all ${
                   reportType === 'combined'
-                    ? 'border-[#168A45] bg-[#EAF7EF] text-[#0B5D2A]'
+                    ? 'border-[#19866E] bg-[#E6F4F0] text-[#0E4D40]'
                     : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -280,7 +280,7 @@ export const QuickReportModal: React.FC<QuickReportModalProps> = ({
           </button>
           <button
             onClick={handlePrint}
-            className="px-4 py-2 rounded-xl bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-2xs"
+            className="px-4 py-2 rounded-xl bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-2xs"
           >
             <Printer className="w-4 h-4" />
             <span>Print Report (PDF)</span>

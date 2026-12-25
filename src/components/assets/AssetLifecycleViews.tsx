@@ -93,7 +93,7 @@ export const AssetMaintenanceView: React.FC<{
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filtered.map((m) => (
-                <tr key={m.id} className="hover:bg-[#F7FAF8]">
+                <tr key={m.id} className="hover:bg-[#F4F6F5]">
                   <td className="py-3 px-4 font-mono font-bold text-amber-800">{m.id}</td>
                   <td className="py-3 px-4 font-mono font-bold text-slate-900">{m.assetId}</td>
                   <td className="py-3 px-4 font-mono text-slate-600">{m.serviceDate}</td>
@@ -359,7 +359,7 @@ export const AssetRetirementView: React.FC = () => {
                 </tr>
               ) : (
                 retirements.map((r) => (
-                  <tr key={r.id} className="hover:bg-[#F7FAF8]">
+                  <tr key={r.id} className="hover:bg-[#F4F6F5]">
                     <td className="py-3 px-4 font-mono font-bold text-slate-900">{r.assetId}</td>
                     <td className="py-3 px-4 font-mono text-slate-600">{r.retirementDate}</td>
                     <td className="py-3 px-4 font-semibold text-slate-800">{r.reason}</td>

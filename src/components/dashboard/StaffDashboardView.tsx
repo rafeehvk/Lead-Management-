@@ -475,7 +475,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
       )}
 
       {/* Staff Profile & Welcome Banner */}
-      <div className="bg-gradient-to-r from-[#0B5D2A] via-[#127237] to-[#168A45] rounded-2xl p-6 text-white shadow-sm border border-[#0B5D2A]/30">
+      <div className="bg-gradient-to-r from-[#0E4D40] via-[#127237] to-[#19866E] rounded-2xl p-6 text-white shadow-sm border border-[#0E4D40]/30">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="flex items-center space-x-4">
             <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white font-black text-2xl shadow-inner shrink-0">
@@ -537,7 +537,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
             <button
               type="button"
               onClick={() => setIsLeaveModalOpen(true)}
-              className="px-4 py-2.5 bg-white text-[#0B5D2A] hover:bg-emerald-50 text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer flex items-center space-x-1.5 whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 bg-white text-[#0E4D40] hover:bg-emerald-50 text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer flex items-center space-x-1.5 whitespace-nowrap shrink-0"
             >
               <Calendar className="w-4 h-4" />
               <span>Submit Leave Request</span>
@@ -554,7 +554,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-gray-100 gap-4">
             <div>
               <div className="flex items-center space-x-2">
-                <span className="p-2 bg-[#EAF7EF] text-[#168A45] rounded-xl border border-[#168A45]/20">
+                <span className="p-2 bg-[#E6F4F0] text-[#19866E] rounded-xl border border-[#19866E]/20">
                   <Clock className="w-5 h-5" />
                 </span>
                 <div>
@@ -651,7 +651,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                 onClick={() => setIsCheckInModalOpen(true)}
                 className={`w-full py-4 px-6 rounded-xl font-black text-sm md:text-base flex items-center justify-between transition-all cursor-pointer shadow-sm ${
                   !todayAttendance?.checkIn
-                    ? 'bg-[#168A45] hover:bg-[#0B5D2A] text-white hover:shadow-md'
+                    ? 'bg-[#19866E] hover:bg-[#0E4D40] text-white hover:shadow-md'
                     : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
                 }`}
               >
@@ -722,7 +722,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
       <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-100 gap-4">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 bg-[#EAF7EF] text-[#168A45] rounded-xl border border-[#168A45]/20">
+            <div className="p-2.5 bg-[#E6F4F0] text-[#19866E] rounded-xl border border-[#19866E]/20">
               <CalendarCheck2 className="w-5 h-5" />
             </div>
             <div>
@@ -738,7 +738,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
           <button
             type="button"
             onClick={() => setIsLeaveModalOpen(true)}
-            className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center space-x-1.5 self-start sm:self-auto whitespace-nowrap shrink-0"
+            className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center space-x-1.5 self-start sm:self-auto whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Submit Leave Request</span>
@@ -746,7 +746,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
         </div>
 
         {myLeaveRequests.length === 0 ? (
-          <div className="bg-[#F7FAF8] rounded-xl p-6 text-center border border-dashed border-gray-200">
+          <div className="bg-[#F4F6F5] rounded-xl p-6 text-center border border-dashed border-gray-200">
             <p className="text-xs text-slate-500">
               You have not submitted any leave requests yet.
             </p>
@@ -805,7 +805,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
       <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-100 gap-4">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 bg-[#EAF7EF] text-[#168A45] rounded-xl border border-[#168A45]/20">
+            <div className="p-2.5 bg-[#E6F4F0] text-[#19866E] rounded-xl border border-[#19866E]/20">
               <CheckSquare className="w-6 h-6" />
             </div>
             <div>
@@ -912,7 +912,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
               placeholder="Search my allocated tasks..."
               value={taskSearchQuery}
               onChange={(e) => setTaskSearchQuery(e.target.value)}
-              className="w-full bg-[#F7FAF8] border border-gray-200 text-slate-800 text-xs rounded-xl pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#168A45] focus:bg-white transition-all"
+              className="w-full bg-[#F4F6F5] border border-gray-200 text-slate-800 text-xs rounded-xl pl-9 pr-3 py-2.5 focus:outline-none focus:border-[#19866E] focus:bg-white transition-all"
             />
           </div>
 
@@ -920,7 +920,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-white border border-gray-200 text-slate-700 text-xs rounded-xl px-3 py-2 font-medium focus:outline-none focus:border-[#168A45]"
+              className="bg-white border border-gray-200 text-slate-700 text-xs rounded-xl px-3 py-2 font-medium focus:outline-none focus:border-[#19866E]"
             >
               <option value="all">All Statuses</option>
               <option value="Pending">Pending</option>
@@ -932,7 +932,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
             <select
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              className="bg-white border border-gray-200 text-slate-700 text-xs rounded-xl px-3 py-2 font-medium focus:outline-none focus:border-[#168A45]"
+              className="bg-white border border-gray-200 text-slate-700 text-xs rounded-xl px-3 py-2 font-medium focus:outline-none focus:border-[#19866E]"
             >
               <option value="all">All Priorities</option>
               <option value="Critical">Critical</option>
@@ -946,9 +946,9 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
 
         {/* Task Cards List / Empty State */}
         {filteredTasks.length === 0 ? (
-          <div className="bg-[#F7FAF8] rounded-2xl p-10 text-center border-2 border-dashed border-gray-200">
+          <div className="bg-[#F4F6F5] rounded-2xl p-10 text-center border-2 border-dashed border-gray-200">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-white shadow-xs border border-gray-200 flex items-center justify-center text-slate-400 mb-3">
-              <CheckSquare className="w-7 h-7 text-[#168A45]" />
+              <CheckSquare className="w-7 h-7 text-[#19866E]" />
             </div>
             <h3 className="text-base font-bold text-slate-800">
               No Allocated Tasks Found
@@ -1000,7 +1000,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
               return (
                 <div
                   key={task.id}
-                  className="bg-white rounded-xl p-5 border border-gray-200 hover:border-[#168A45]/40 transition-all shadow-xs hover:shadow-sm"
+                  className="bg-white rounded-xl p-5 border border-gray-200 hover:border-[#19866E]/40 transition-all shadow-xs hover:shadow-sm"
                 >
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
                     <div className="flex-1">
@@ -1067,7 +1067,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                               ? 'bg-emerald-600'
                               : task.progress >= 50
                               ? 'bg-blue-600'
-                              : 'bg-[#168A45]'
+                              : 'bg-[#19866E]'
                           }`}
                           style={{ width: `${task.progress}%` }}
                         ></div>
@@ -1107,7 +1107,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                     <div className="mt-4 pt-4 border-t border-gray-100 bg-slate-50/70 -mx-5 -mb-5 p-4 rounded-b-xl">
                       <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
                         <span className="flex items-center gap-1.5">
-                          <ListTodo className="w-4 h-4 text-[#168A45]" />
+                          <ListTodo className="w-4 h-4 text-[#19866E]" />
                           Checklist Items ({completedChecklists}/{totalChecklists})
                         </span>
                       </div>
@@ -1119,14 +1119,14 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                             className={`flex items-start space-x-2 text-xs p-2 rounded-lg border transition-all cursor-pointer ${
                               chk.completed
                                 ? 'bg-emerald-50/60 border-emerald-200 text-slate-500 line-through'
-                                : 'bg-white border-gray-200 text-slate-800 hover:border-[#168A45]/40'
+                                : 'bg-white border-gray-200 text-slate-800 hover:border-[#19866E]/40'
                             }`}
                           >
                             <input
                               type="checkbox"
                               checked={chk.completed}
                               onChange={() => handleToggleChecklist(task.id, chk.id)}
-                              className="mt-0.5 rounded text-[#168A45] focus:ring-[#168A45] cursor-pointer"
+                              className="mt-0.5 rounded text-[#19866E] focus:ring-[#19866E] cursor-pointer"
                             />
                             <span className="font-medium leading-snug">{chk.title}</span>
                           </label>
@@ -1142,7 +1142,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleStartTask(task.id)}
-                          className="px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center space-x-1"
+                          className="px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center space-x-1"
                         >
                           <Play className="w-3.5 h-3.5" />
                           <span>Start Working</span>
@@ -1229,7 +1229,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                 placeholder="e.g. Office Desk, Kakkanad Campus, On-site meeting"
                 value={checkInNotes}
                 onChange={(e) => setCheckInNotes(e.target.value)}
-                className="w-full bg-[#F7FAF8] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                className="w-full bg-[#F4F6F5] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
               />
             </div>
 
@@ -1244,7 +1244,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
               <button
                 type="button"
                 onClick={handleCheckIn}
-                className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center space-x-1"
+                className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center space-x-1"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Confirm Check In</span>
@@ -1295,7 +1295,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                 placeholder="e.g. Completed documentation, resolved client queries"
                 value={checkOutRemarks}
                 onChange={(e) => setCheckOutRemarks(e.target.value)}
-                className="w-full bg-[#F7FAF8] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                className="w-full bg-[#F4F6F5] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
               ></textarea>
             </div>
 
@@ -1355,7 +1355,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                 placeholder="https://drive.google.com/..."
                 value={deliverableLinkInput}
                 onChange={(e) => setDeliverableLinkInput(e.target.value)}
-                className="w-full bg-[#F7FAF8] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                className="w-full bg-[#F4F6F5] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
               />
             </div>
 
@@ -1368,7 +1368,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                 placeholder="Explain the work done, milestone reached, or instructions for the manager review..."
                 value={deliverableNotesInput}
                 onChange={(e) => setDeliverableNotesInput(e.target.value)}
-                className="w-full bg-[#F7FAF8] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                className="w-full bg-[#F4F6F5] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
               ></textarea>
             </div>
 
@@ -1383,7 +1383,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
               <button
                 type="button"
                 onClick={handleSubmitDeliverable}
-                className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center space-x-1"
+                className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center space-x-1"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit for Review</span>
@@ -1404,7 +1404,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
           >
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div className="flex items-center space-x-2">
-                <Calendar className="w-5 h-5 text-[#168A45]" />
+                <Calendar className="w-5 h-5 text-[#19866E]" />
                 <h3 className="text-base font-black text-slate-900">
                   Submit Leave Request
                 </h3>
@@ -1425,7 +1425,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
               <select
                 value={leaveTypeInput}
                 onChange={(e) => setLeaveTypeInput(e.target.value as LeaveType)}
-                className="w-full bg-[#F7FAF8] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#168A45]"
+                className="w-full bg-[#F4F6F5] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#19866E]"
               >
                 <option value="Casual Leave">Casual Leave (CL)</option>
                 <option value="Sick Leave">Sick Leave (SL)</option>
@@ -1445,7 +1445,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                   required
                   value={leaveStartDate}
                   onChange={(e) => setLeaveStartDate(e.target.value)}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                 />
               </div>
               <div>
@@ -1457,7 +1457,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                   required
                   value={leaveEndDate}
                   onChange={(e) => setLeaveEndDate(e.target.value)}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                 />
               </div>
             </div>
@@ -1472,7 +1472,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
                 placeholder="Specify reason for leave application..."
                 value={leaveReason}
                 onChange={(e) => setLeaveReason(e.target.value)}
-                className="w-full bg-[#F7FAF8] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                className="w-full bg-[#F4F6F5] border border-gray-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
               ></textarea>
             </div>
 
@@ -1486,7 +1486,7 @@ export const StaffDashboardView: React.FC<StaffDashboardViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center space-x-1"
+                className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center space-x-1"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit Leave</span>

@@ -274,7 +274,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh] animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="px-6 py-4.5 bg-gradient-to-r from-[#0B5D2A] to-[#168A45] text-white flex items-center justify-between shrink-0">
+        <div className="px-6 py-4.5 bg-gradient-to-r from-[#0E4D40] to-[#19866E] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center backdrop-blur-md">
               <CheckSquare className="w-5 h-5 text-white" />
@@ -301,9 +301,9 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
         <form onSubmit={handleSubmit} className="overflow-y-auto p-6 space-y-5 flex-1">
           {/* Allocation Authority Banner */}
           <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-start space-x-3">
-            <Shield className="w-5 h-5 text-[#168A45] shrink-0 mt-0.5" />
+            <Shield className="w-5 h-5 text-[#19866E] shrink-0 mt-0.5" />
             <div className="text-xs text-emerald-900 leading-relaxed">
-              <span className="font-bold text-[#0B5D2A]">
+              <span className="font-bold text-[#0E4D40]">
                 {allocatorType === 'Director' ? 'Director Allocation Authority' : 'Department Manager Delegation'}:
               </span>{' '}
               {allocatorType === 'Director'
@@ -329,7 +329,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                     setAllocatorRole(`${selectedDept || 'Department'} Manager`);
                   }
                 }}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
               >
                 <option value="Director">Director (Executive Level)</option>
                 <option value="Department Manager">Department Manager (Operational Level)</option>
@@ -346,7 +346,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                 value={allocatorName}
                 onChange={(e) => setAllocatorName(e.target.value)}
                 placeholder="e.g. Muhammed Rafeeh"
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
               />
             </div>
 
@@ -360,7 +360,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                 value={allocatorRole}
                 onChange={(e) => setAllocatorRole(e.target.value)}
                 placeholder="e.g. Director of Operations"
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
               />
             </div>
           </div>
@@ -377,7 +377,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Q4 Financial Statements Consolidation & Advance Tax Filing"
-                className="w-full text-sm font-semibold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                className="w-full text-sm font-semibold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
               />
             </div>
 
@@ -389,7 +389,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as TaskCategory)}
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
                 >
                   <option value="Operational">Operational</option>
                   <option value="Client Project">Client Project</option>
@@ -409,7 +409,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                 <select
                   value={selectedDept}
                   onChange={(e) => setSelectedDept(e.target.value)}
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
                 >
                   {departments.map((d) => (
                     <option key={d.id} value={d.departmentName}>
@@ -455,7 +455,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Specify the background, required outcomes, acceptance standards, and deliverable format for this task..."
-                className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
               />
             </div>
           </div>
@@ -464,7 +464,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
               <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center space-x-2">
-                <UserCheck className="w-4 h-4 text-[#168A45]" />
+                <UserCheck className="w-4 h-4 text-[#19866E]" />
                 <span>Employee Assignment</span>
               </h4>
               <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded">
@@ -498,7 +498,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                     value={assignedStaffId}
                     onChange={(e) => setAssignedStaffId(e.target.value)}
                     required
-                    className="w-full text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                    className="w-full text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
                   >
                     <option value="">-- Choose Staff Member --</option>
                     {eligibleStaff.length > 0 ? (
@@ -529,7 +529,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                   value={estimatedHours}
                   onChange={(e) => setEstimatedHours(Number(e.target.value))}
                   placeholder="e.g. 16"
-                  className="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                  className="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
                 />
               </div>
             </div>
@@ -557,7 +557,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                         }}
                         className={`text-[11px] px-2.5 py-1 rounded-lg border font-medium transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-emerald-100 text-[#0B5D2A] border-emerald-300 shadow-2xs font-semibold'
+                            ? 'bg-emerald-100 text-[#0E4D40] border-emerald-300 shadow-2xs font-semibold'
                             : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                         }`}
                       >
@@ -581,7 +581,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                 required
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
               />
             </div>
 
@@ -594,7 +594,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                 required
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
               />
             </div>
 
@@ -606,7 +606,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                 type="time"
                 value={dueTime}
                 onChange={(e) => setDueTime(e.target.value)}
-                className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
               />
             </div>
           </div>
@@ -658,7 +658,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
                   }
                 }}
                 placeholder="Add another verifiable deliverable or milestone..."
-                className="flex-1 text-xs px-3 py-2 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                className="flex-1 text-xs px-3 py-2 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
               />
               <button
                 type="button"
@@ -681,7 +681,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
               value={tagsInput}
               onChange={(e) => setTagsInput(e.target.value)}
               placeholder="e.g. Audit, Q4, Priority, ISO, Finance"
-              className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+              className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
             />
           </div>
 
@@ -697,7 +697,7 @@ export const TaskAllocationModal: React.FC<TaskAllocationModalProps> = ({
             <button
               type="submit"
               disabled={staffList.length === 0}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0B5D2A] to-[#168A45] hover:from-[#094d23] hover:to-[#127239] text-white text-xs font-bold shadow-md shadow-emerald-900/10 transition-all cursor-pointer flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0E4D40] to-[#19866E] hover:from-[#094d23] hover:to-[#127239] text-white text-xs font-bold shadow-md shadow-emerald-900/10 transition-all cursor-pointer flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <CheckSquare className="w-4 h-4" />
               <span>{taskToEdit ? 'Save Task Changes' : staffList.length === 0 ? 'No Staff Available' : 'Confirm & Allocate Task'}</span>

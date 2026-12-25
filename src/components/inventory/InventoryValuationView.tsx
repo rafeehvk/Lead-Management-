@@ -191,13 +191,13 @@ export const InventoryValuationView: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-100">
           <div>
             <div className="flex items-center space-x-2.5">
-              <span className="p-2 bg-emerald-50 rounded-xl text-[#168A45] border border-emerald-200/80">
+              <span className="p-2 bg-emerald-50 rounded-xl text-[#19866E] border border-emerald-200/80">
                 <Landmark className="w-5 h-5" />
               </span>
               <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                 Live Inventory Valuation & Asset Breakdown
               </h2>
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-[#0B5D2A] border border-emerald-200">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-[#0E4D40] border border-emerald-200">
                 GL 1300 Synced
               </span>
             </div>
@@ -235,11 +235,11 @@ export const InventoryValuationView: React.FC = () => {
               <span className="text-[11px] font-bold text-emerald-900 uppercase tracking-wider">
                 Total Stock Valuation
               </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white text-[#0B5D2A] border border-emerald-200">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white text-[#0E4D40] border border-emerald-200">
                 Cost Basis
               </span>
             </div>
-            <div className="text-xl font-extrabold font-mono text-[#0B5D2A] mt-1.5">
+            <div className="text-xl font-extrabold font-mono text-[#0E4D40] mt-1.5">
               {formatINR(metrics.totalAssetValue)}
             </div>
             <p className="text-[11px] text-emerald-800/80 mt-1">Carried on Balance Sheet (Asset 1300)</p>
@@ -456,7 +456,7 @@ export const InventoryValuationView: React.FC = () => {
                         </div>
                         <div className="text-[10px] text-slate-400">Reorder at {item.reorderLevel}</div>
                       </td>
-                      <td className="py-3 px-4 text-right font-mono font-bold text-[#0B5D2A]">
+                      <td className="py-3 px-4 text-right font-mono font-bold text-[#0E4D40]">
                         {formatINR(assetVal)}
                       </td>
                       <td className="py-3 px-4 text-right font-mono font-semibold text-blue-900">

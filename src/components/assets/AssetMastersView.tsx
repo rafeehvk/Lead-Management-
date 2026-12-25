@@ -120,7 +120,7 @@ export const AssetCategoriesView: React.FC = () => {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {categories.map((c) => (
-              <tr key={c.id} className="hover:bg-[#F7FAF8]">
+              <tr key={c.id} className="hover:bg-[#F4F6F5]">
                 <td className="py-3 px-4 font-mono font-bold text-emerald-800">{c.code}</td>
                 <td className="py-3 px-4 font-bold text-slate-800">{c.name}</td>
                 <td className="py-3 px-4 font-semibold text-slate-600">{c.usefulLifeYears} Years</td>
@@ -247,7 +247,7 @@ export const AssetLocationsView: React.FC = () => {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {locations.map((loc) => (
-              <tr key={loc.id} className="hover:bg-[#F7FAF8]">
+              <tr key={loc.id} className="hover:bg-[#F4F6F5]">
                 <td className="py-3 px-4 font-bold text-slate-800">{loc.branch}</td>
                 <td className="py-3 px-4 text-slate-600">{loc.building}</td>
                 <td className="py-3 px-4 text-slate-600">{loc.department}</td>

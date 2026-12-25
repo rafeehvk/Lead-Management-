@@ -894,7 +894,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b border-slate-200">
         <div>
           <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <Building2 className="w-5 h-5 text-[#168A45]" />
+            <Building2 className="w-5 h-5 text-[#19866E]" />
             <span>Company Department & Roles Definition Matrix</span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -914,7 +914,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
           <button
             type="button"
             onClick={handleOpenCreateRole}
-            className="px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-extrabold rounded-xl text-xs flex items-center space-x-1.5 transition-all shadow-xs cursor-pointer active:scale-98"
+            className="px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white font-extrabold rounded-xl text-xs flex items-center space-x-1.5 transition-all shadow-xs cursor-pointer active:scale-98"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>+ Define New Role</span>
@@ -945,8 +945,8 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
         </div>
 
         <div className="bg-emerald-50/50 border border-emerald-200/70 rounded-xl p-3 shadow-2xs">
-          <div className="text-[10px] font-bold uppercase text-[#0B5D2A]">Defined Roles</div>
-          <div className="text-xl font-extrabold text-[#0B5D2A] mt-0.5">{totalRolesCount}</div>
+          <div className="text-[10px] font-bold uppercase text-[#0E4D40]">Defined Roles</div>
+          <div className="text-xl font-extrabold text-[#0E4D40] mt-0.5">{totalRolesCount}</div>
           <div className="text-[10px] text-emerald-700 mt-0.5">Designations configured</div>
         </div>
 
@@ -976,7 +976,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
               onClick={() => setSelectedDeptFilter('All')}
               className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0 ${
                 selectedDeptFilter === 'All'
-                  ? 'bg-[#168A45] text-white shadow-2xs'
+                  ? 'bg-[#19866E] text-white shadow-2xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -990,7 +990,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   onClick={() => setSelectedDeptFilter(d.departmentCode)}
                   className={`px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0 flex items-center space-x-1.5 ${
                     selectedDeptFilter === d.departmentCode
-                      ? 'bg-[#168A45] text-white shadow-2xs'
+                      ? 'bg-[#19866E] text-white shadow-2xs'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -1018,7 +1018,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
               placeholder="Search roles, responsibilities, reporting..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#F7FAF8] border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+              className="w-full bg-[#F4F6F5] border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
             />
             {searchQuery && (
               <button
@@ -1090,7 +1090,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
             <div className="mt-2">
               <button
                 onClick={handleOpenCreateRole}
-                className="text-[#168A45] font-bold hover:underline"
+                className="text-[#19866E] font-bold hover:underline"
               >
                 + Define a new role in this department
               </button>
@@ -1112,7 +1112,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
                         isSuperAdmin
-                          ? 'bg-emerald-100 text-[#0B5D2A] border border-emerald-300'
+                          ? 'bg-emerald-100 text-[#0E4D40] border border-emerald-300'
                           : isManager
                           ? 'bg-teal-100 text-teal-800 border border-teal-300'
                           : 'bg-blue-100 text-blue-800 border border-blue-300'
@@ -1135,7 +1135,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                         <span
                           className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${
                             isSuperAdmin
-                              ? 'bg-emerald-50 text-[#0B5D2A] border-emerald-200'
+                              ? 'bg-emerald-50 text-[#0E4D40] border-emerald-200'
                               : isManager
                               ? 'bg-teal-50 text-teal-800 border-teal-200'
                               : 'bg-blue-50 text-blue-800 border-blue-200'
@@ -1150,7 +1150,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                           className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 hover:text-emerald-800 border border-slate-200 transition-colors text-[10px] font-bold cursor-pointer"
                           title="View & configure side menu access permissions for this role"
                         >
-                          <Eye className="w-3 h-3 text-[#168A45]" />
+                          <Eye className="w-3 h-3 text-[#19866E]" />
                           <span>View Access</span>
                         </button>
                       </div>
@@ -1207,7 +1207,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-slate-700">
                       {role.keyResponsibilities.map((resp, idx) => (
                         <li key={idx} className="flex items-start space-x-1.5">
-                          <Check className="w-3 h-3 text-[#168A45] shrink-0 mt-0.5" />
+                          <Check className="w-3 h-3 text-[#19866E] shrink-0 mt-0.5" />
                           <span>{resp}</span>
                         </li>
                       ))}
@@ -1327,7 +1327,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
           <div className="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
             <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Briefcase className="w-4 h-4 text-[#168A45]" />
+                <Briefcase className="w-4 h-4 text-[#19866E]" />
                 <h3 className="font-extrabold text-sm">
                   {editingRole ? 'Edit Corporate Role' : 'Define New Department Role'}
                 </h3>
@@ -1351,7 +1351,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   placeholder="e.g. Vice President & Operations Director"
                   value={roleForm.roleTitle || ''}
                   onChange={(e) => setRoleForm({ ...roleForm, roleTitle: e.target.value })}
-                  className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
 
@@ -1361,7 +1361,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   <select
                     value={roleForm.departmentCode || '101'}
                     onChange={(e) => setRoleForm({ ...roleForm, departmentCode: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                   >
                     {departments.map((d) => (
                       <option key={d.id} value={d.departmentCode}>
@@ -1376,7 +1376,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   <select
                     value={roleForm.accessLevel || 'Operational (Entry & Edit)'}
                     onChange={(e) => setRoleForm({ ...roleForm, accessLevel: e.target.value as any })}
-                    className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                   >
                     <option value="Super Admin (Full Control)">Super Admin (Full Control)</option>
                     <option value="Department Manager">Department Manager</option>
@@ -1394,7 +1394,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                     placeholder="e.g. Chief Executive Officer & Operations Director"
                     value={roleForm.reportingTo || ''}
                     onChange={(e) => setRoleForm({ ...roleForm, reportingTo: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
 
@@ -1405,7 +1405,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                     min={1}
                     value={roleForm.headcount || 1}
                     onChange={(e) => setRoleForm({ ...roleForm, headcount: Number(e.target.value) })}
-                    className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
               </div>
@@ -1417,7 +1417,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   placeholder="Summary of this role's purpose within the department..."
                   value={roleForm.description || ''}
                   onChange={(e) => setRoleForm({ ...roleForm, description: e.target.value })}
-                  className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
 
@@ -1430,7 +1430,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   placeholder="Client delivery & project execution&#10;Mentoring assigned project teams&#10;Evaluating quarterly performance deliverables"
                   value={responsibilitiesInput}
                   onChange={(e) => setResponsibilitiesInput(e.target.value)}
-                  className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
 
@@ -1460,7 +1460,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                           },
                         })
                       }
-                      className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45]"
+                      className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E]"
                     />
                     <span className="font-semibold text-slate-700">Can Approve Staff Leaves</span>
                   </label>
@@ -1485,7 +1485,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                           },
                         })
                       }
-                      className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45]"
+                      className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E]"
                     />
                     <span className="font-semibold text-slate-700">Can Evaluate Candidates</span>
                   </label>
@@ -1510,7 +1510,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                           },
                         })
                       }
-                      className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45]"
+                      className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E]"
                     />
                     <span className="font-semibold text-slate-700">Can Issue Offer/Appt Letters</span>
                   </label>
@@ -1535,7 +1535,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                           },
                         })
                       }
-                      className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45]"
+                      className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E]"
                     />
                     <span className="font-semibold text-slate-700">Can Access Payroll Slabs</span>
                   </label>
@@ -1560,7 +1560,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                           },
                         })
                       }
-                      className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45]"
+                      className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E]"
                     />
                     <span className="font-semibold text-slate-700">Can Review Staff KPIs</span>
                   </label>
@@ -1585,7 +1585,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                           },
                         })
                       }
-                      className="w-4 h-4 rounded text-[#168A45] focus:ring-[#168A45]"
+                      className="w-4 h-4 rounded text-[#19866E] focus:ring-[#19866E]"
                     />
                     <span className="font-semibold text-slate-700">Can Approve Requisitions</span>
                   </label>
@@ -1602,7 +1602,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-extrabold rounded-xl shadow-xs"
+                  className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-extrabold rounded-xl shadow-xs"
                 >
                   {editingRole ? 'Save Role Changes' : 'Define Role'}
                 </button>
@@ -1618,7 +1618,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
           <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
             <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Building2 className="w-4 h-4 text-[#168A45]" />
+                <Building2 className="w-4 h-4 text-[#19866E]" />
                 <h3 className="font-extrabold text-sm">
                   {editingDept ? 'Edit Company Department' : 'Create New Department'}
                 </h3>
@@ -1641,7 +1641,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                     placeholder="e.g. 108"
                     value={deptForm.departmentCode || ''}
                     onChange={(e) => setDeptForm({ ...deptForm, departmentCode: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-bold uppercase focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-bold uppercase focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
                 <div className="col-span-2">
@@ -1652,7 +1652,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                     placeholder="e.g. Research & Innovation"
                     value={deptForm.departmentName || ''}
                     onChange={(e) => setDeptForm({ ...deptForm, departmentName: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
               </div>
@@ -1664,7 +1664,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   placeholder="e.g. K. Radhakrishnan"
                   value={deptForm.headOfDepartment || ''}
                   onChange={(e) => setDeptForm({ ...deptForm, headOfDepartment: e.target.value })}
-                  className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
 
@@ -1675,7 +1675,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   placeholder="e.g. Managing Director / Operations Head"
                   value={deptForm.reporting || ''}
                   onChange={(e) => setDeptForm({ ...deptForm, reporting: e.target.value })}
-                  className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
 
@@ -1686,7 +1686,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   placeholder="Operational remit and core departmental duties..."
                   value={deptForm.description || ''}
                   onChange={(e) => setDeptForm({ ...deptForm, description: e.target.value })}
-                  className="w-full bg-[#F7FAF8] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-slate-200 rounded-xl px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
               </div>
 
@@ -1700,7 +1700,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-extrabold rounded-xl shadow-xs"
+                  className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-extrabold rounded-xl shadow-xs"
                 >
                   {editingDept ? 'Save Department' : 'Create Department'}
                 </button>
@@ -1718,7 +1718,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
             <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
               <div className="space-y-0.5">
                 <div className="flex items-center space-x-2">
-                  <Eye className="w-5 h-5 text-[#168A45]" />
+                  <Eye className="w-5 h-5 text-[#19866E]" />
                   <h3 className="font-extrabold text-sm sm:text-base">
                     Role Menu Access Matrix: {viewingRoleForPermissions.roleTitle}
                   </h3>
@@ -1756,7 +1756,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                     placeholder="Search side menus by name, path..."
                     value={roleModalSearch}
                     onChange={(e) => setRoleModalSearch(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-7 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                    className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-7 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                   />
                   {roleModalSearch && (
                     <button
@@ -1852,7 +1852,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                   onClick={() => setRoleModalCategory('All')}
                   className={`px-2.5 py-1 rounded-md font-bold transition-colors cursor-pointer shrink-0 ${
                     roleModalCategory === 'All'
-                      ? 'bg-[#168A45] text-white shadow-2xs'
+                      ? 'bg-[#19866E] text-white shadow-2xs'
                       : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                   }`}
                 >
@@ -1865,7 +1865,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                     onClick={() => setRoleModalCategory(cat)}
                     className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer shrink-0 font-medium ${
                       roleModalCategory === cat
-                        ? 'bg-[#168A45] text-white font-bold shadow-2xs'
+                        ? 'bg-[#19866E] text-white font-bold shadow-2xs'
                         : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                     }`}
                   >
@@ -1935,7 +1935,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                             type="checkbox"
                             checked={perm.view}
                             onChange={() => handleToggleRolePermission(item.id, 'view')}
-                            className="w-4 h-4 rounded text-[#168A45] border-slate-300 focus:ring-[#168A45] accent-[#168A45] cursor-pointer"
+                            className="w-4 h-4 rounded text-[#19866E] border-slate-300 focus:ring-[#19866E] accent-[#19866E] cursor-pointer"
                           />
                         </td>
 
@@ -1982,7 +1982,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                               }}
                               className={`px-1.5 py-0.5 rounded text-[10px] font-bold border cursor-pointer ${
                                 isFull
-                                  ? 'bg-[#168A45] text-white border-[#168A45]'
+                                  ? 'bg-[#19866E] text-white border-[#19866E]'
                                   : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-200'
                               }`}
                             >
@@ -2021,7 +2021,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
             {/* Modal Footer */}
             <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shrink-0">
               <div className="flex items-center space-x-2 text-slate-600 text-[11px]">
-                <Info className="w-3.5 h-3.5 text-[#168A45]" />
+                <Info className="w-3.5 h-3.5 text-[#19866E]" />
                 <span>
                   Permissions define module accessibility for staff members appointed under this designation.
                 </span>
@@ -2038,7 +2038,7 @@ export const DepartmentRolesMatrixView: React.FC<DepartmentRolesMatrixViewProps>
                 <button
                   type="button"
                   onClick={handleSaveRoleMenuPermissions}
-                  className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-extrabold rounded-xl shadow-xs cursor-pointer flex items-center space-x-1.5"
+                  className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-extrabold rounded-xl shadow-xs cursor-pointer flex items-center space-x-1.5"
                 >
                   <Check className="w-4 h-4" />
                   <span>Save Role Access Matrix</span>

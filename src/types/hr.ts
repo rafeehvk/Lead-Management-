@@ -679,9 +679,9 @@ export interface IdCardTemplateSettings {
   useFullBackgroundArtwork: boolean; // if true, suppresses default top banner so uploaded template artwork is full card
   backgroundImage?: string; // Base64 data URL or image URL for front
   backBackgroundImage?: string; // Base64 data URL or image URL for back
-  headerBgColor: string; // default '#0B5D2A'
+  headerBgColor: string; // default '#0E4D40'
   headerTextColor: string; // default '#ffffff'
-  accentColor: string; // default '#168A45'
+  accentColor: string; // default '#19866E'
   institutionName: string; // default 'CASBIRO SOLUTIONS PVT LTD'
   institutionSubtitle: string; // default 'Campus Management & HR Division'
   logoUrl?: string; // base64 or URL

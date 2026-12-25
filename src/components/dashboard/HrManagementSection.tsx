@@ -139,7 +139,7 @@ export const HrManagementSection: React.FC<HrManagementSectionProps> = ({
           {onNavigateToTaskAllocation && (
             <button
               onClick={onNavigateToTaskAllocation}
-              className="px-3 py-1.5 rounded-xl bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold transition-all cursor-pointer shadow-2xs"
+              className="px-3 py-1.5 rounded-xl bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold transition-all cursor-pointer shadow-2xs"
             >
               Task Allocation
             </button>
@@ -152,7 +152,7 @@ export const HrManagementSection: React.FC<HrManagementSectionProps> = ({
           </button>
           <button
             onClick={onNavigateToStaffDirectory}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#EAF7EF] hover:bg-[#D9E5DD] text-[#0B5D2A] text-xs font-bold transition-all cursor-pointer shadow-2xs"
+            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#E6F4F0] hover:bg-[#D5E2DE] text-[#0E4D40] text-xs font-bold transition-all cursor-pointer shadow-2xs"
           >
             <span>Staff Directory</span>
             <ChevronRight className="w-4 h-4" />
@@ -331,7 +331,7 @@ export const HrManagementSection: React.FC<HrManagementSectionProps> = ({
             <span className="text-slate-500 font-medium">Shift timing: 08:30 AM – 04:30 PM</span>
             <button
               onClick={onNavigateToAttendance}
-              className="font-bold text-[#0B5D2A] hover:text-[#168A45] flex items-center space-x-1 cursor-pointer"
+              className="font-bold text-[#0E4D40] hover:text-[#19866E] flex items-center space-x-1 cursor-pointer"
             >
               <span>Manage Shift Check-ins</span>
               <ArrowRight className="w-3 h-3" />
@@ -410,7 +410,7 @@ export const HrManagementSection: React.FC<HrManagementSectionProps> = ({
                       <div className="flex items-center justify-end space-x-1.5">
                         <button
                           onClick={() => onApproveLeave(req.id)}
-                          className="px-2.5 py-1 rounded-lg bg-[#168A45] hover:bg-[#0B5D2A] text-white text-[11px] font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
+                          className="px-2.5 py-1 rounded-lg bg-[#19866E] hover:bg-[#0E4D40] text-white text-[11px] font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
                           title="Approve Leave"
                         >
                           <CheckCircle2 className="w-3 h-3" />

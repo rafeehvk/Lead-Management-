@@ -153,7 +153,7 @@ export const ReceiptManagementView: React.FC<ReceiptManagementViewProps> = ({
             <button
               type="button"
               onClick={() => setIsNewReceiptModalOpen(true)}
-              className="inline-flex items-center space-x-2 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Record Receipt / Advance</span>
@@ -453,7 +453,7 @@ export const ReceiptManagementView: React.FC<ReceiptManagementViewProps> = ({
                 onClick={() => {
                   setReceiptToPrint(selectedReceiptDetails);
                 }}
-                className="px-4 py-2 bg-[#0B5D2A] hover:bg-[#168A45] text-white text-xs font-bold rounded-xl flex items-center space-x-1.5 transition-colors cursor-pointer shadow-xs"
+                className="px-4 py-2 bg-[#0E4D40] hover:bg-[#19866E] text-white text-xs font-bold rounded-xl flex items-center space-x-1.5 transition-colors cursor-pointer shadow-xs"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print Voucher</span>
@@ -956,7 +956,7 @@ const RecordReceiptModal: React.FC<RecordReceiptModalProps> = ({
             <button
               type="submit"
               disabled={parsedAmount <= 0}
-              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#168A45] hover:bg-[#0B5D2A] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#19866E] hover:bg-[#0E4D40] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer"
             >
               <span>Record & Post Collection ({formatINR(parsedAmount)})</span>
               <ArrowRight className="w-4 h-4" />

@@ -135,7 +135,7 @@ export const DocumentDetailsModal: React.FC<DocumentDetailsModalProps> = ({
             </button>
             <button
               onClick={() => onOpenRenew(document)}
-              className="px-4 py-1.5 rounded-xl bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold text-xs shadow-xs hover:shadow-md transition-all flex items-center space-x-1.5 cursor-pointer"
+              className="px-4 py-1.5 rounded-xl bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold text-xs shadow-xs hover:shadow-md transition-all flex items-center space-x-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Renew This Document</span>
@@ -427,7 +427,7 @@ export const DocumentDetailsModal: React.FC<DocumentDetailsModalProps> = ({
                 onClose();
                 onOpenRenew(document);
               }}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#168A45] hover:bg-[#0B5D2A] shadow-xs hover:shadow-md transition-all flex items-center space-x-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#19866E] hover:bg-[#0E4D40] shadow-xs hover:shadow-md transition-all flex items-center space-x-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Renew Document</span>

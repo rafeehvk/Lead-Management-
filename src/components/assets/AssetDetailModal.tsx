@@ -102,7 +102,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
         return 'bg-emerald-50 text-emerald-800 border-emerald-200';
       case 'Deployed':
       case 'Allocated':
-        return 'bg-[#EAF7EF] text-[#0B5D2A] border-[#168A45]';
+        return 'bg-[#E6F4F0] text-[#0E4D40] border-[#19866E]';
       case 'Checked Out':
         return 'bg-indigo-50 text-indigo-800 border-indigo-200';
       case 'In Maintenance':
@@ -234,7 +234,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto p-6 bg-[#F7FAF8]">
+        <div className="flex-1 overflow-y-auto p-6 bg-[#F4F6F5]">
           {/* TAB 1: OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-6">
@@ -489,7 +489,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onAllocate(asset)}
-                      className="px-4 py-2 text-xs font-bold bg-[#168A45] text-white hover:bg-[#0B5D2A] rounded-lg shadow-sm cursor-pointer inline-flex items-center space-x-1.5"
+                      className="px-4 py-2 text-xs font-bold bg-[#19866E] text-white hover:bg-[#0E4D40] rounded-lg shadow-sm cursor-pointer inline-flex items-center space-x-1.5"
                     >
                       <UserCheck className="w-4 h-4" />
                       <span>Allocate to Staff Member</span>
@@ -847,7 +847,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
               <button
                 type="button"
                 onClick={() => onAllocate(asset)}
-                className="px-3.5 py-1.5 text-xs font-bold bg-[#168A45] text-white hover:bg-[#0B5D2A] rounded-lg shadow-2xs cursor-pointer inline-flex items-center space-x-1"
+                className="px-3.5 py-1.5 text-xs font-bold bg-[#19866E] text-white hover:bg-[#0E4D40] rounded-lg shadow-2xs cursor-pointer inline-flex items-center space-x-1"
               >
                 <span>Allocate to Staff</span>
               </button>

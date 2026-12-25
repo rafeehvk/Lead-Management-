@@ -164,7 +164,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
   const isEditing = !!editLead;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#F7FAF8] flex flex-col w-full h-full overflow-hidden animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 bg-[#F4F6F5] flex flex-col w-full h-full overflow-hidden animate-in fade-in duration-150">
       {/* Full-Screen Top Navigation & Action Bar */}
       <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -180,7 +180,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
           <div className="h-6 w-px bg-slate-200 hidden sm:block shrink-0" />
 
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#168A45] text-white hidden sm:flex items-center justify-center font-bold text-sm shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#19866E] text-white hidden sm:flex items-center justify-center font-bold text-sm shrink-0">
               <Building2 className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -211,7 +211,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                   onCreateProposal(editLead);
                 }
               }}
-              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#168A45] text-[#168A45] hover:bg-[#EAF7EF] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#19866E] text-[#19866E] hover:bg-[#E6F4F0] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Create Proposal</span>
@@ -229,7 +229,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
           <button
             type="button"
             onClick={handleSubmit}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs sm:text-sm font-bold rounded-lg transition-all shadow-xs active:scale-98 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs sm:text-sm font-bold rounded-lg transition-all shadow-xs active:scale-98 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>{isEditing ? 'Save Changes' : 'Save Lead'}</span>
@@ -245,7 +245,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
             onClick={() => setActiveMobileTab('details')}
             className={`flex-1 py-2.5 text-xs font-bold border-b-2 flex items-center justify-center gap-1.5 whitespace-nowrap ${
               activeMobileTab === 'details'
-                ? 'border-[#168A45] text-[#0B5D2A]'
+                ? 'border-[#19866E] text-[#0E4D40]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -257,7 +257,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
             onClick={() => setActiveMobileTab('timeline')}
             className={`flex-1 py-2.5 text-xs font-bold border-b-2 flex items-center justify-center gap-1.5 whitespace-nowrap ${
               activeMobileTab === 'timeline'
-                ? 'border-[#168A45] text-[#0B5D2A]'
+                ? 'border-[#19866E] text-[#0E4D40]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -308,7 +308,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                     placeholder="e.g. Greenwood International Public School"
                     value={formData.instituteName || ''}
                     onChange={(e) => setFormData({ ...formData, instituteName: e.target.value })}
-                    className={`w-full bg-[#F7FAF8] border rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all ${
+                    className={`w-full bg-[#F4F6F5] border rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all ${
                       errors.instituteName ? 'border-red-400' : 'border-slate-200'
                     }`}
                   />
@@ -328,7 +328,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                       placeholder="e.g. Dr. Ramesh Narayan (Principal)"
                       value={formData.contactPerson || ''}
                       onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
-                      className={`w-full bg-[#F7FAF8] border rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all ${
+                      className={`w-full bg-[#F4F6F5] border rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all ${
                         errors.contactPerson ? 'border-red-400' : 'border-slate-200'
                       }`}
                     />
@@ -346,7 +346,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                       placeholder="e.g. +91 98450 88776"
                       value={formData.mobile || ''}
                       onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                      className={`w-full bg-[#F7FAF8] border rounded-lg px-3.5 py-2.5 text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all ${
+                      className={`w-full bg-[#F4F6F5] border rounded-lg px-3.5 py-2.5 text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all ${
                         errors.mobile ? 'border-red-400' : 'border-slate-200'
                       }`}
                     />
@@ -367,7 +367,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                       placeholder="e.g. principal@greenwoodschool.edu.in"
                       value={formData.email || ''}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-[#F7FAF8] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all"
+                      className="w-full bg-[#F4F6F5] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all"
                     />
                   </div>
 
@@ -381,7 +381,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                       placeholder="e.g. 500"
                       value={formData.studentCount || ''}
                       onChange={(e) => setFormData({ ...formData, studentCount: Number(e.target.value) })}
-                      className={`w-full bg-[#F7FAF8] border rounded-lg px-3.5 py-2.5 text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all ${
+                      className={`w-full bg-[#F4F6F5] border rounded-lg px-3.5 py-2.5 text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all ${
                         errors.studentCount ? 'border-red-400' : 'border-slate-200'
                       }`}
                     />
@@ -401,7 +401,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                     placeholder="e.g. Sarjapur Main Road, Bangalore, Karnataka - 560035"
                     value={formData.address || ''}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all"
+                    className="w-full bg-[#F4F6F5] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all"
                   />
                 </div>
               </section>
@@ -426,7 +426,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                     <select
                       value={formData.leadSource || 'Referral'}
                       onChange={(e) => setFormData({ ...formData, leadSource: e.target.value })}
-                      className="w-full bg-[#F7FAF8] border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all"
+                      className="w-full bg-[#F4F6F5] border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all"
                     >
                       {leadSources.map((s) => (
                         <option key={s} value={s}>
@@ -443,7 +443,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                     <select
                       value={formData.assignedTo || currentUser?.name || users[0]?.name || ''}
                       onChange={(e) => setFormData({ ...formData, assignedTo: e.target.value })}
-                      className="w-full bg-[#F7FAF8] border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all"
+                      className="w-full bg-[#F4F6F5] border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all"
                     >
                       {users.map((u) => (
                         <option key={u.id} value={u.name}>
@@ -464,7 +464,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                     <select
                       value={formData.priority || 'Medium'}
                       onChange={(e) => setFormData({ ...formData, priority: e.target.value as LeadPriority })}
-                      className="w-full bg-[#F7FAF8] border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all"
+                      className="w-full bg-[#F4F6F5] border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all"
                     >
                       <option value="High">High Priority</option>
                       <option value="Medium">Medium Priority</option>
@@ -482,7 +482,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                     <select
                       value={formData.status || 'New'}
                       onChange={(e) => setFormData({ ...formData, status: e.target.value as LeadStatus })}
-                      className="w-full bg-[#F7FAF8] border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all"
+                      className="w-full bg-[#F4F6F5] border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all"
                     >
                       <option value="New">New</option>
                       <option value="Contacted">Contacted</option>
@@ -507,7 +507,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                       type="date"
                       value={formData.followUpDate || today}
                       onChange={(e) => setFormData({ ...formData, followUpDate: e.target.value })}
-                      className="w-full bg-[#F7FAF8] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all"
+                      className="w-full bg-[#F4F6F5] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all"
                     />
                   </div>
                 </div>
@@ -540,12 +540,12 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                           onClick={() => handleToggleModulePreset(mod)}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                             isAdded
-                              ? 'bg-[#EAF7EF] border-[#168A45] text-[#0B5D2A]'
+                              ? 'bg-[#E6F4F0] border-[#19866E] text-[#0E4D40]'
                               : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                           }`}
                         >
                           {isAdded ? (
-                            <Check className="w-3.5 h-3.5 text-[#168A45]" />
+                            <Check className="w-3.5 h-3.5 text-[#19866E]" />
                           ) : (
                             <Plus className="w-3.5 h-3.5 text-slate-400" />
                           )}
@@ -563,7 +563,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                     placeholder="Enter institutional requirements, specific modules requested (e.g. Biometrics, ID Cards, Parent App), or meeting feedback..."
                     value={formData.remarks || ''}
                     onChange={(e) => setFormData({ ...formData, remarks: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] transition-all"
+                    className="w-full bg-[#F4F6F5] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] transition-all"
                   />
                 </div>
 
@@ -578,7 +578,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-sm font-bold rounded-lg transition-all shadow-xs active:scale-98 inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                    className="px-6 py-2.5 bg-[#19866E] hover:bg-[#0E4D40] text-white text-sm font-bold rounded-lg transition-all shadow-xs active:scale-98 inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
                   >
                     <Save className="w-4 h-4" />
                     <span>{isEditing ? 'Save Lead Changes' : 'Save Lead'}</span>
@@ -661,7 +661,7 @@ export const NewLeadModal: React.FC<NewLeadModalProps> = ({
 
                     <div className="flex items-center justify-between gap-3 py-1">
                       <span className="text-slate-500">Next Follow-up</span>
-                      <span className="font-mono tabular-nums font-semibold text-[#0B5D2A]">
+                      <span className="font-mono tabular-nums font-semibold text-[#0E4D40]">
                         {formData.followUpDate || today}
                       </span>
                     </div>

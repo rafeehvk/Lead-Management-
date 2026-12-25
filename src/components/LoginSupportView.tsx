@@ -162,7 +162,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
             className={`px-3.5 py-1.5 rounded-md border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               isActive
                 ? 'bg-[#0E4D40] dark:bg-[#95D4AC] text-white dark:text-[#003920] border-[#0E4D40] dark:border-[#95D4AC]'
-                : 'bg-white dark:bg-[#181D1B] text-[#181D1B] dark:text-[#DFE4E0] border-[#C0C9C0] dark:border-[#404942] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29]'
+                : 'bg-white dark:bg-[#17211F] text-[#17211F] dark:text-[#DFE4E0] border-[#D5E2DE] dark:border-[#4D5C58] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29]'
             }`}
           >
             {opt}
@@ -219,16 +219,16 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white dark:text-[#DFE4E0]">
               {opts.title}
             </h1>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-white/85 dark:text-[#C0C9C0]">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-white/85 dark:text-[#D5E2DE]">
               {opts.description}
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#181D1B] border border-[#C0C9C0] dark:border-[#404942] rounded-xl p-5 flex flex-col gap-3.5">
-            <h2 className="text-sm font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+          <div className="bg-white dark:bg-[#17211F] border border-[#D5E2DE] dark:border-[#4D5C58] rounded-xl p-5 flex flex-col gap-3.5">
+            <h2 className="text-sm font-semibold text-[#17211F] dark:text-[#DFE4E0]">
               {opts.checklistTitle}
             </h2>
-            <ul className="flex flex-col gap-2.5 text-sm text-[#404942] dark:text-[#C0C9C0]">
+            <ul className="flex flex-col gap-2.5 text-sm text-[#4D5C58] dark:text-[#D5E2DE]">
               {opts.checklist.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#0E4D40] dark:text-[#95D4AC] shrink-0 mt-0.5" />
@@ -247,19 +247,19 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
           </div>
         </section>
 
-        <section className="lg:col-span-7 bg-white dark:bg-[#181D1B] border border-[#C0C9C0] dark:border-[#404942] rounded-xl p-6 sm:p-7">
+        <section className="lg:col-span-7 bg-white dark:bg-[#17211F] border border-[#D5E2DE] dark:border-[#4D5C58] rounded-xl p-6 sm:p-7">
           <form onSubmit={opts.onSubmit} className="flex flex-col gap-5">
-            <h2 className="text-lg font-semibold text-[#181D1B] dark:text-[#DFE4E0] border-b border-[#C0C9C0] dark:border-[#404942] pb-3.5">
+            <h2 className="text-lg font-semibold text-[#17211F] dark:text-[#DFE4E0] border-b border-[#D5E2DE] dark:border-[#4D5C58] pb-3.5">
               {opts.formTitle}
             </h2>
 
             {opts.children}
 
-            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-4 border-t border-[#C0C9C0] dark:border-[#404942]">
+            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-4 border-t border-[#D5E2DE] dark:border-[#4D5C58]">
               <button
                 type="button"
                 onClick={() => onNavigate('hub')}
-                className="px-4 py-2 rounded-lg border border-[#C0C9C0] dark:border-[#404942] text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-4 py-2 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Cancel
               </button>
@@ -278,13 +278,13 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
   );
 
   const inputCls =
-    'w-full rounded-lg border border-[#C0C9C0] dark:border-[#404942] bg-white dark:bg-[#1C211F] px-3.5 py-2.5 text-sm text-[#181D1B] dark:text-[#DFE4E0] placeholder:text-[#707971] dark:placeholder:text-[#8A938B] focus:outline-none focus:border-[#0E4D40] dark:focus:border-[#95D4AC] focus:ring-1 focus:ring-[#0E4D40] dark:focus:ring-[#95D4AC] transition-colors';
+    'w-full rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] bg-white dark:bg-[#1C211F] px-3.5 py-2.5 text-sm text-[#17211F] dark:text-[#DFE4E0] placeholder:text-[#707971] dark:placeholder:text-[#8A938B] focus:outline-none focus:border-[#0E4D40] dark:focus:border-[#95D4AC] focus:ring-1 focus:ring-[#0E4D40] dark:focus:ring-[#95D4AC] transition-colors';
 
   return (
     <div className={isDark ? 'dark' : ''}>
-      <div className="min-h-screen flex flex-col bg-[#0E4D40] dark:bg-[#0F1412] text-[#181D1B] dark:text-[#DFE4E0]">
+      <div className="min-h-screen flex flex-col bg-[#0E4D40] dark:bg-[#0F1412] text-[#17211F] dark:text-[#DFE4E0]">
         {/* Top Header */}
-        <header className="sticky top-0 z-20 bg-white dark:bg-[#181D1B] border-b border-[#C0C9C0] dark:border-[#404942] px-5 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-20 bg-white dark:bg-[#17211F] border-b border-[#D5E2DE] dark:border-[#4D5C58] px-5 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {activeLogo ? (
               <div className="h-9 max-w-[140px] flex items-center shrink-0">
@@ -300,10 +300,10 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
               </div>
             )}
             <div className="min-w-0">
-              <div className="text-sm font-bold text-[#181D1B] dark:text-[#DFE4E0] truncate">
+              <div className="text-sm font-bold text-[#17211F] dark:text-[#DFE4E0] truncate">
                 {brandTitle}
               </div>
-              <div className="text-xs text-[#404942] dark:text-[#C0C9C0] truncate">
+              <div className="text-xs text-[#4D5C58] dark:text-[#D5E2DE] truncate">
                 IT Support &amp; Self-Service
               </div>
             </div>
@@ -313,7 +313,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
             <button
               type="button"
               onClick={() => (activeScreen === 'hub' ? onBackToLogin() : onNavigate('hub'))}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C0C9C0] dark:border-[#404942] text-[#181D1B] dark:text-[#DFE4E0] text-xs font-semibold hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] text-[#17211F] dark:text-[#DFE4E0] text-xs font-semibold hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#0E4D40] dark:text-[#95D4AC]" />
               <span>{activeScreen === 'hub' ? 'Back to sign in' : 'Back to IT Support'}</span>
@@ -322,7 +322,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
               type="button"
               onClick={onToggleTheme}
               aria-label="Toggle light or dark theme"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#C0C9C0] dark:border-[#404942] bg-white dark:bg-[#181D1B] text-[#404942] dark:text-[#C0C9C0] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] bg-white dark:bg-[#17211F] text-[#4D5C58] dark:text-[#D5E2DE] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors shrink-0 cursor-pointer"
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -339,16 +339,16 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                     <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white dark:text-[#DFE4E0]">
                       IT Support
                     </h1>
-                    <p className="text-sm sm:text-[15px] leading-relaxed text-white/85 dark:text-[#C0C9C0]">
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-white/85 dark:text-[#D5E2DE]">
                       Something not working? Pick the closest issue on the right, or raise a ticket and we&apos;ll take it from there.
                     </p>
                   </div>
 
-                  <div className="bg-white dark:bg-[#181D1B] border border-[#C0C9C0] dark:border-[#404942] rounded-xl p-6 flex flex-col gap-4">
-                    <h2 className="text-lg font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                  <div className="bg-white dark:bg-[#17211F] border border-[#D5E2DE] dark:border-[#4D5C58] rounded-xl p-6 flex flex-col gap-4">
+                    <h2 className="text-lg font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Raise a ticket
                     </h2>
-                    <p className="text-sm text-[#404942] dark:text-[#C0C9C0] leading-relaxed">
+                    <p className="text-sm text-[#4D5C58] dark:text-[#D5E2DE] leading-relaxed">
                       Before you raise one, note the error message, when it started and which device you&apos;re on.
                     </p>
                     <div>
@@ -401,7 +401,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                         key={card.key}
                         type="button"
                         onClick={() => onNavigate(card.key)}
-                        className="text-left bg-white dark:bg-[#181D1B] border border-[#C0C9C0] dark:border-[#404942] hover:border-[#0E4D40] dark:hover:border-[#95D4AC] rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors cursor-pointer group"
+                        className="text-left bg-white dark:bg-[#17211F] border border-[#D5E2DE] dark:border-[#4D5C58] hover:border-[#0E4D40] dark:hover:border-[#95D4AC] rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors cursor-pointer group"
                       >
                         <div className="flex flex-col gap-2">
                           <div className="flex items-center justify-between gap-2">
@@ -410,10 +410,10 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                             </span>
                             <Icon className="w-4 h-4 text-[#0E4D40] dark:text-[#95D4AC]" />
                           </div>
-                          <h2 className="text-base font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                          <h2 className="text-base font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                             {card.title}
                           </h2>
-                          <p className="text-sm text-[#404942] dark:text-[#C0C9C0] leading-relaxed">
+                          <p className="text-sm text-[#4D5C58] dark:text-[#D5E2DE] leading-relaxed">
                             {card.desc}
                           </p>
                         </div>
@@ -428,49 +428,49 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
               </section>
 
               <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-[#F0F5F1] dark:bg-[#1C211F] border border-[#C0C9C0] dark:border-[#404942] rounded-xl p-5 flex flex-col gap-1.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                <div className="bg-[#E6F4F0] dark:bg-[#1C211F] border border-[#D5E2DE] dark:border-[#4D5C58] rounded-xl p-5 flex flex-col gap-1.5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                     <ClipboardCheck className="w-4 h-4 text-[#0E4D40] dark:text-[#95D4AC]" />
                     <span>Track your tickets</span>
                   </div>
-                  <p className="text-xs text-[#404942] dark:text-[#C0C9C0]">
+                  <p className="text-xs text-[#4D5C58] dark:text-[#D5E2DE]">
                     {savedRequests.length > 0
                       ? `${savedRequests.length} request${savedRequests.length === 1 ? '' : 's'} logged on this browser.`
                       : 'Every request you submit is saved with a reference number.'}
                   </p>
                 </div>
 
-                <div className="bg-[#F0F5F1] dark:bg-[#1C211F] border border-[#C0C9C0] dark:border-[#404942] rounded-xl p-5 flex flex-col gap-1.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                <div className="bg-[#E6F4F0] dark:bg-[#1C211F] border border-[#D5E2DE] dark:border-[#4D5C58] rounded-xl p-5 flex flex-col gap-1.5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                     <AlertTriangle className="w-4 h-4 text-[#B45309] dark:text-[#FBBF24]" />
                     <span>Urgent outage?</span>
                   </div>
-                  <p className="text-xs text-[#404942] dark:text-[#C0C9C0]">
+                  <p className="text-xs text-[#4D5C58] dark:text-[#D5E2DE]">
                     Tell your team lead before raising a ticket.
                   </p>
                 </div>
 
-                <div className="bg-[#F0F5F1] dark:bg-[#1C211F] border border-[#C0C9C0] dark:border-[#404942] rounded-xl p-5 flex flex-col gap-1.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                <div className="bg-[#E6F4F0] dark:bg-[#1C211F] border border-[#D5E2DE] dark:border-[#4D5C58] rounded-xl p-5 flex flex-col gap-1.5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                     <ShieldCheck className="w-4 h-4 text-[#0E4D40] dark:text-[#95D4AC]" />
                     <span>Keep it private</span>
                   </div>
-                  <p className="text-xs text-[#404942] dark:text-[#C0C9C0]">
+                  <p className="text-xs text-[#4D5C58] dark:text-[#D5E2DE]">
                     Never share your password, not even with IT.
                   </p>
                 </div>
               </section>
 
               {savedRequests.length > 0 && (
-                <section className="bg-white dark:bg-[#181D1B] border border-[#C0C9C0] dark:border-[#404942] rounded-xl p-5 sm:p-6 flex flex-col gap-4">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#C0C9C0] dark:border-[#404942] pb-3">
+                <section className="bg-white dark:bg-[#17211F] border border-[#D5E2DE] dark:border-[#4D5C58] rounded-xl p-5 sm:p-6 flex flex-col gap-4">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#D5E2DE] dark:border-[#4D5C58] pb-3">
                     <div className="flex items-center gap-2">
                       <FileText className="w-4 h-4 text-[#0E4D40] dark:text-[#95D4AC]" />
-                      <h2 className="text-sm font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                      <h2 className="text-sm font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                         Recent submitted requests
                       </h2>
                     </div>
-                    <span className="text-xs text-[#404942] dark:text-[#C0C9C0] tabular-nums">
+                    <span className="text-xs text-[#4D5C58] dark:text-[#D5E2DE] tabular-nums">
                       {savedRequests.length} total
                     </span>
                   </div>
@@ -485,15 +485,15 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                             <span className="font-mono text-xs font-semibold text-[#0E4D40] dark:text-[#95D4AC] tabular-nums">
                               {req.ref}
                             </span>
-                            <span className="text-xs text-[#404942] dark:text-[#C0C9C0]">
+                            <span className="text-xs text-[#4D5C58] dark:text-[#D5E2DE]">
                               {req.category}
                             </span>
                           </div>
-                          <span className="text-sm font-medium text-[#181D1B] dark:text-[#DFE4E0] truncate">
+                          <span className="text-sm font-medium text-[#17211F] dark:text-[#DFE4E0] truncate">
                             {req.summary}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1.5 text-xs text-[#404942] dark:text-[#C0C9C0] shrink-0">
+                        <div className="flex items-center gap-1.5 text-xs text-[#4D5C58] dark:text-[#D5E2DE] shrink-0">
                           <Clock className="w-3.5 h-3.5" />
                           <span>
                             {new Date(req.createdAt).toLocaleDateString(undefined, {
@@ -545,7 +545,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
               children: (
                 <>
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Issue type
                     </span>
                     <select
@@ -564,7 +564,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Subject
                     </span>
                     <input
@@ -578,7 +578,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Description
                     </span>
                     <textarea
@@ -592,21 +592,21 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Urgency
                     </span>
                     {renderSegmentedOption(['Low', 'Normal', 'Urgent'], ticketUrgency, setTicketUrgency)}
                   </div>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Attach a screenshot (optional)
                     </span>
                     <input
                       type="file"
                       accept="image/*"
                       onChange={(e) => setTicketFileName(e.target.files?.[0]?.name || '')}
-                      className="rounded-lg border border-[#C0C9C0] dark:border-[#404942] bg-white dark:bg-[#1C211F] px-3 py-2 text-xs text-[#404942] dark:text-[#C0C9C0] file:mr-3 file:rounded-md file:border-0 file:bg-[#EAEFEB] dark:file:bg-[#262B29] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#181D1B] dark:file:text-[#DFE4E0]"
+                      className="rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] bg-white dark:bg-[#1C211F] px-3 py-2 text-xs text-[#4D5C58] dark:text-[#D5E2DE] file:mr-3 file:rounded-md file:border-0 file:bg-[#EAEFEB] dark:file:bg-[#262B29] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#17211F] dark:file:text-[#DFE4E0]"
                     />
                   </label>
                 </>
@@ -650,7 +650,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
               children: (
                 <>
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Employee ID
                     </span>
                     <input
@@ -664,7 +664,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Account
                     </span>
                     <input
@@ -678,7 +678,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Reason
                     </span>
                     {renderSegmentedOption(
@@ -731,14 +731,14 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
               children: (
                 <>
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Device type
                     </span>
                     {renderSegmentedOption(['Laptop', 'Phone', 'Tablet'], hwDevice, setHwDevice)}
                   </div>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Make and model
                     </span>
                     <input
@@ -752,7 +752,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Asset tag
                     </span>
                     <input
@@ -766,7 +766,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       What&apos;s happening
                     </span>
                     <textarea
@@ -822,7 +822,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
               children: (
                 <>
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       App or tool
                     </span>
                     <input
@@ -836,14 +836,14 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Access level
                     </span>
                     {renderSegmentedOption(['View', 'Edit', 'Admin'], swAccess, setSwAccess)}
                   </div>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Manager
                     </span>
                     <input
@@ -857,7 +857,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Business reason
                     </span>
                     <textarea
@@ -913,7 +913,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
               children: (
                 <>
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Location
                     </span>
                     <input
@@ -927,14 +927,14 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Connection
                     </span>
                     {renderSegmentedOption(['Wi-Fi', 'Cable', 'VPN'], netConn, setNetConn)}
                   </div>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Affected services
                     </span>
                     <input
@@ -948,7 +948,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
                   </label>
 
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Who else is affected
                     </span>
                     {renderSegmentedOption(
@@ -963,7 +963,7 @@ export const LoginSupportView: React.FC<LoginSupportViewProps> = ({
         </main>
 
         {/* Footer */}
-        <footer className="border-t border-white/20 dark:border-[#404942] px-5 sm:px-6 py-4 text-center text-xs text-white/80 dark:text-[#C0C9C0]">
+        <footer className="border-t border-white/20 dark:border-[#4D5C58] px-5 sm:px-6 py-4 text-center text-xs text-white/80 dark:text-[#D5E2DE]">
           {brandTitle} &bull; {companyName} &bull; Never share your password, not even with IT.
         </footer>
       </div>

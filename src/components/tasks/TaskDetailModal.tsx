@@ -202,7 +202,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             <span
               className={`px-2.5 py-0.5 rounded-full font-bold text-[11px] ${
                 task.status === 'Completed'
-                  ? 'bg-emerald-100 text-[#0B5D2A] border border-emerald-300'
+                  ? 'bg-emerald-100 text-[#0E4D40] border border-emerald-300'
                   : task.status === 'Under Review'
                   ? 'bg-purple-100 text-purple-700 border border-purple-200'
                   : task.status === 'In Progress'
@@ -242,7 +242,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             onClick={() => setActiveTab('overview')}
             className={`py-3 border-b-2 transition-colors cursor-pointer ${
               activeTab === 'overview'
-                ? 'border-[#168A45] text-[#0B5D2A]'
+                ? 'border-[#19866E] text-[#0E4D40]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -253,7 +253,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             onClick={() => setActiveTab('checklist')}
             className={`py-3 border-b-2 transition-colors cursor-pointer flex items-center space-x-1.5 ${
               activeTab === 'checklist'
-                ? 'border-[#168A45] text-[#0B5D2A]'
+                ? 'border-[#19866E] text-[#0E4D40]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -267,7 +267,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             onClick={() => setActiveTab('review')}
             className={`py-3 border-b-2 transition-colors cursor-pointer flex items-center space-x-1.5 ${
               activeTab === 'review'
-                ? 'border-[#168A45] text-[#0B5D2A]'
+                ? 'border-[#19866E] text-[#0E4D40]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -281,7 +281,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             onClick={() => setActiveTab('activity')}
             className={`py-3 border-b-2 transition-colors cursor-pointer flex items-center space-x-1.5 ${
               activeTab === 'activity'
-                ? 'border-[#168A45] text-[#0B5D2A]'
+                ? 'border-[#19866E] text-[#0E4D40]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -302,10 +302,10 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-1">
-                      <Shield className="w-3.5 h-3.5 text-[#168A45]" />
+                      <Shield className="w-3.5 h-3.5 text-[#19866E]" />
                       <span>Allocated By ({task.allocatorType})</span>
                     </span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-[#0B5D2A]">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-[#0E4D40]">
                       {task.allocatorType === 'Director' ? 'Director Level' : 'Manager Level'}
                     </span>
                   </div>
@@ -320,7 +320,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                 <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider flex items-center space-x-1">
-                      <UserCheck className="w-3.5 h-3.5 text-[#168A45]" />
+                      <UserCheck className="w-3.5 h-3.5 text-[#19866E]" />
                       <span>Primary Assignee</span>
                     </span>
                     <span className="font-mono text-[10px] font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">
@@ -345,14 +345,14 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center space-x-2">
-                      <TrendingUp className="w-4 h-4 text-[#168A45]" />
+                      <TrendingUp className="w-4 h-4 text-[#19866E]" />
                       <span>Task Progress & Velocity</span>
                     </h4>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       Adjust completion slider or select milestone increments
                     </p>
                   </div>
-                  <div className="text-xl font-black text-[#0B5D2A] font-mono">
+                  <div className="text-xl font-black text-[#0E4D40] font-mono">
                     {progressVal}%
                   </div>
                 </div>
@@ -364,7 +364,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                       progressVal === 100
                         ? 'bg-emerald-600'
                         : progressVal > 50
-                        ? 'bg-[#168A45]'
+                        ? 'bg-[#19866E]'
                         : 'bg-amber-500'
                     }`}
                     style={{ width: `${progressVal}%` }}
@@ -380,7 +380,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                     step="5"
                     value={progressVal}
                     onChange={(e) => setProgressVal(Number(e.target.value))}
-                    className="w-full accent-[#168A45] cursor-pointer"
+                    className="w-full accent-[#19866E] cursor-pointer"
                   />
                   <div className="flex items-center justify-between">
                     <div className="flex space-x-1.5">
@@ -391,7 +391,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                           onClick={() => setProgressVal(pct)}
                           className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-all cursor-pointer ${
                             progressVal === pct
-                              ? 'bg-emerald-100 text-[#0B5D2A] border-emerald-300 shadow-2xs font-bold'
+                              ? 'bg-emerald-100 text-[#0E4D40] border-emerald-300 shadow-2xs font-bold'
                               : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                           }`}
                         >
@@ -414,7 +414,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                       <button
                         type="button"
                         onClick={handleUpdateProgress}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold transition-colors cursor-pointer shadow-2xs"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold transition-colors cursor-pointer shadow-2xs"
                       >
                         Save Progress
                       </button>
@@ -428,7 +428,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                   placeholder="Optional log note for this update (e.g. Completed initial mockups, resolved staging blocker)..."
                   value={progressNotes}
                   onChange={(e) => setProgressNotes(e.target.value)}
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
                 />
               </div>
 
@@ -451,7 +451,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                       href={task.deliverableLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-[#168A45] hover:underline flex items-center space-x-1"
+                      className="text-xs text-[#19866E] hover:underline flex items-center space-x-1"
                     >
                       <span>Open Link</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -465,7 +465,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                     placeholder="Deliverable URL (e.g. https://docs.mysar.internal/report or Google Drive link)..."
                     value={deliverableLinkInput}
                     onChange={(e) => setDeliverableLinkInput(e.target.value)}
-                    className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                    className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
                   />
 
                   <textarea
@@ -473,7 +473,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                     placeholder="Deliverable remarks / completion notes submitted by employee..."
                     value={deliverableNotesInput}
                     onChange={(e) => setDeliverableNotesInput(e.target.value)}
-                    className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                    className="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
                   />
                 </div>
 
@@ -511,7 +511,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             <div className="space-y-4">
               <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-bold text-[#0B5D2A]">
+                  <h4 className="text-xs font-bold text-[#0E4D40]">
                     Interactive Milestone Verification
                   </h4>
                   <p className="text-[11px] text-emerald-800 mt-0.5">
@@ -519,7 +519,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="text-base font-bold text-[#0B5D2A]">
+                  <span className="text-base font-bold text-[#0E4D40]">
                     {completedChecklistCount} / {task.checklists.length}
                   </span>
                   <span className="text-[10px] text-emerald-700 block">Completed</span>
@@ -541,7 +541,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                       type="checkbox"
                       checked={chk.completed}
                       onChange={() => {}} // Handled by parent div
-                      className="mt-0.5 w-4 h-4 accent-[#168A45] rounded cursor-pointer shrink-0"
+                      className="mt-0.5 w-4 h-4 accent-[#19866E] rounded cursor-pointer shrink-0"
                     />
                     <div className="flex-1 min-w-0">
                       <div
@@ -580,7 +580,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               {task.reviewedByName && (
                 <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#0B5D2A] flex items-center space-x-1.5">
+                    <span className="text-xs font-bold text-[#0E4D40] flex items-center space-x-1.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                       <span>Reviewed by {task.reviewedByName}</span>
                     </span>
@@ -661,7 +661,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                       value={reviewRemarks}
                       onChange={(e) => setReviewRemarks(e.target.value)}
                       placeholder="Detail your appraisal of the deliverable, praise exceptional execution, or specify required amendments..."
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#168A45]"
+                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#19866E]"
                     />
                   </div>
 
@@ -677,7 +677,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleDirectorDecision('Approve')}
-                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#0B5D2A] to-[#168A45] hover:from-[#094d23] hover:to-[#127239] text-white text-xs font-bold shadow-md shadow-emerald-900/10 transition-all cursor-pointer flex items-center space-x-1.5"
+                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#0E4D40] to-[#19866E] hover:from-[#094d23] hover:to-[#127239] text-white text-xs font-bold shadow-md shadow-emerald-900/10 transition-all cursor-pointer flex items-center space-x-1.5"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Approve & Sign Off (Complete Task)</span>
@@ -716,7 +716,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                         </div>
                         <span className="text-[10px] text-slate-400 font-mono">{log.timestamp}</span>
                       </div>
-                      <div className="font-semibold text-[#168A45]">{log.action}</div>
+                      <div className="font-semibold text-[#19866E]">{log.action}</div>
                       {log.notes && (
                         <p className="text-slate-600 text-[11px] leading-relaxed">{log.notes}</p>
                       )}

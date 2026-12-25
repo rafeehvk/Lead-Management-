@@ -126,27 +126,17 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
   const overallRealizationRate =
     totalAgreedValue > 0 ? Math.round((totalRealizedValue / totalAgreedValue) * 100) : 0;
 
-  const stage1Totals = proposals.reduce(
+  const registrationTotals = proposals.reduce(
     (acc, p) => {
       const s = getProposalPaymentTracking(p).stages[0];
       return { target: acc.target + (s?.targetAmount || 0), paid: acc.paid + (s?.paidAmount || 0) };
     },
     { target: 0, paid: 0 }
   );
-  const stage2Totals = proposals.reduce(
-    (acc, p) => {
-      const s = getProposalPaymentTracking(p).stages[1];
-      return { target: acc.target + (s?.targetAmount || 0), paid: acc.paid + (s?.paidAmount || 0) };
-    },
-    { target: 0, paid: 0 }
-  );
-  const stage3Totals = proposals.reduce(
-    (acc, p) => {
-      const s = getProposalPaymentTracking(p).stages[2];
-      return { target: acc.target + (s?.targetAmount || 0), paid: acc.paid + (s?.paidAmount || 0) };
-    },
-    { target: 0, paid: 0 }
-  );
+  const registrationRate =
+    registrationTotals.target > 0
+      ? Math.round((registrationTotals.paid / registrationTotals.target) * 100)
+      : 0;
 
   const filtered = proposals.filter((p) => {
     const matchesSearch =
@@ -166,7 +156,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
   const getStatusBadge = (status: ProposalStatus) => {
     switch (status) {
       case 'Approved':
-        return 'bg-[#EAF7EF] text-[#0B5D2A] border-[#168A45] font-bold';
+        return 'bg-[#E6F4F0] text-[#0E4D40] border-[#19866E] font-bold';
       case 'Sent':
         return 'bg-[#DCFCE7] text-[#15803D] border-[#86EFAC] font-medium';
       case 'Negotiating':
@@ -183,11 +173,11 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">
+          <h2 className="text-xl font-bold text-[#17211F] dark:text-[#E6F4F0]">
             Generated Commercial Proposals
           </h2>
-          <p className="text-xs text-slate-500">
-            Dynamic MYSAR institutional proposals, automated price calculations, and 3-stage milestone payment tracking
+          <p className="text-xs text-[#4D5C58] dark:text-[#9FB5AE]">
+            Dynamic MYSAR institutional proposals, automated pricing, and registration fee tracking
           </p>
         </div>
 
@@ -195,33 +185,33 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
           {onNavigateToTemplates && canEditOption && (
             <button
               onClick={onNavigateToTemplates}
-              className="bg-white hover:bg-emerald-50 text-slate-700 hover:text-[#0B5D2A] border border-gray-200 px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs cursor-pointer"
+              className="bg-white dark:bg-[#1B2421] hover:bg-[#E6F4F0] dark:hover:bg-[#1F352F] text-[#17211F] dark:text-[#E6F4F0] hover:text-[#0E4D40] border border-[#D5E2DE] dark:border-[#2A3B37] px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs cursor-pointer"
               title="Configure and manage reusable proposal templates in Settings"
             >
-              <FileSignature className="w-3.5 h-3.5 text-[#168A45]" />
+              <FileSignature className="w-3.5 h-3.5 text-[#19866E]" />
               <span>Proposal Templates</span>
             </button>
           )}
 
           <button
             onClick={onExportCsv}
-            className="bg-white hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs cursor-pointer"
+            className="bg-white dark:bg-[#1B2421] hover:bg-[#E6F4F0] dark:hover:bg-[#1F352F] text-[#0E4D40] dark:text-[#6EE7C8] border border-[#D5E2DE] dark:border-[#2A3B37] px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#168A45]" />
+            <Download className="w-3.5 h-3.5 text-[#19866E]" />
             <span>Export CSV</span>
           </button>
 
           {canEntryOption ? (
             <button
               onClick={onOpenNewProposalPrompt}
-              className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center space-x-1.5 transition-all shadow-xs active:scale-98 cursor-pointer"
+              className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center space-x-1.5 transition-all shadow-xs active:scale-98 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add New Proposal</span>
             </button>
           ) : (
             <span
-              className="px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-500 border border-slate-200"
+              className="px-3 py-2 rounded-lg text-xs font-bold bg-[#F4F6F5] dark:bg-[#1B2421] text-[#4D5C58] dark:text-[#9FB5AE] border border-[#D5E2DE] dark:border-[#2A3B37]"
               title="Entry Only checkbox is not ticked for this menu"
             >
               Add New Disabled
@@ -230,84 +220,71 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
         </div>
       </div>
 
-      {/* Aggregate Financial & 3-Stage Milestone Payment Dashboard Banner */}
+      {/* Aggregate Financial & Registration Fee Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="bg-white border border-gray-200 rounded-xl p-3.5 shadow-2xs">
-          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 flex items-center justify-between">
+        <div className="bg-white dark:bg-[#141A18] border border-[#D5E2DE] dark:border-[#2A3B37] rounded-xl p-3.5 shadow-2xs">
+          <div className="text-[11px] font-bold text-[#4D5C58] dark:text-[#9FB5AE] uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Total Proposals Value</span>
-            <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">
+            <span className="text-[10px] bg-[#F4F6F5] dark:bg-[#1B2421] text-[#4D5C58] dark:text-[#9FB5AE] px-1.5 py-0.5 rounded font-bold tabular-nums">
               {proposals.length} Contracts
             </span>
           </div>
-          <div className="text-xl font-black text-slate-900">
+          <div className="text-xl font-black text-[#17211F] dark:text-[#E6F4F0] tabular-nums">
             {formatINR(totalAgreedValue)}
           </div>
-          <div className="text-[10px] text-slate-400 mt-0.5">
+          <div className="text-[10px] text-[#8A9491] mt-0.5">
             Total commercial proposal pipeline
           </div>
         </div>
 
-        <div className="bg-white border border-emerald-200 rounded-xl p-3.5 shadow-2xs">
-          <div className="text-[11px] font-bold text-[#168A45] uppercase tracking-wider mb-1 flex items-center justify-between">
+        <div className="bg-white dark:bg-[#141A18] border border-[#19866E]/35 dark:border-[#19866E]/40 rounded-xl p-3.5 shadow-2xs">
+          <div className="text-[11px] font-bold text-[#19866E] uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Collected Revenue</span>
-            <span className="text-[10px] bg-emerald-50 text-[#0B5D2A] px-1.5 py-0.5 rounded font-black border border-emerald-200">
+            <span className="text-[10px] bg-[#E6F4F0] dark:bg-[#17302A] text-[#0E4D40] dark:text-[#6EE7C8] px-1.5 py-0.5 rounded font-black border border-[#D5E2DE] dark:border-[#2A3B37] tabular-nums">
               {overallRealizationRate}% Realized
             </span>
           </div>
-          <div className="text-xl font-black text-[#0B5D2A]">
+          <div className="text-xl font-black text-[#0E4D40] dark:text-[#6EE7C8] tabular-nums">
             {formatINR(totalRealizedValue)}
           </div>
-          <div className="text-[10px] text-slate-400 mt-0.5">
-            Confirmed milestone receipts
+          <div className="text-[10px] text-[#8A9491] mt-0.5">
+            Confirmed payment receipts
           </div>
         </div>
 
-        <div className="bg-white border border-amber-200 rounded-xl p-3.5 shadow-2xs">
-          <div className="text-[11px] font-bold text-amber-700 uppercase tracking-wider mb-1 flex items-center justify-between">
+        <div className="bg-white dark:bg-[#141A18] border border-[#F2A93B]/60 dark:border-[#F2A93B]/40 rounded-xl p-3.5 shadow-2xs">
+          <div className="text-[11px] font-bold text-amber-700 dark:text-[#F2A93B] uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Pending Balance</span>
-            <span className="text-[10px] bg-amber-50 text-amber-800 px-1.5 py-0.5 rounded font-black border border-amber-200">
+            <span className="text-[10px] bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-[#F2A93B] px-1.5 py-0.5 rounded font-black border border-[#F2A93B]/40 tabular-nums">
               {100 - overallRealizationRate}% Pending
             </span>
           </div>
-          <div className="text-xl font-black text-amber-900">
+          <div className="text-xl font-black text-[#17211F] dark:text-[#E6F4F0] tabular-nums">
             {formatINR(totalPendingBalance)}
           </div>
-          <div className="text-[10px] text-slate-400 mt-0.5">
-            Across active future milestones
+          <div className="text-[10px] text-[#8A9491] mt-0.5">
+            Remaining balance across proposals
           </div>
         </div>
 
-        {/* 3-Stage Milestone Overview Card */}
-        <div className="bg-white border border-gray-200 rounded-xl p-3.5 shadow-2xs">
-          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 flex items-center justify-between">
-            <span>3-Stage Schedule</span>
-            <CreditCard className="w-3.5 h-3.5 text-[#168A45]" />
+        {/* Registration Fee Summary Card */}
+        <div className="bg-white dark:bg-[#141A18] border border-[#D5E2DE] dark:border-[#2A3B37] rounded-xl p-3.5 shadow-2xs">
+          <div className="text-[11px] font-bold text-[#4D5C58] dark:text-[#9FB5AE] uppercase tracking-wider mb-1 flex items-center justify-between">
+            <span>Registration Fee</span>
+            <CreditCard className="w-3.5 h-3.5 text-[#19866E]" />
           </div>
-          <div className="space-y-1 text-[10.5px]">
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">1. Reg Fee:</span>
-              <span className="font-bold text-[#0B5D2A]">
-                {formatINR(stage1Totals.paid)} <span className="text-slate-400 font-normal">/ {formatINR(stage1Totals.target)}</span>
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">2. Onboard 60%:</span>
-              <span className="font-bold text-[#0B5D2A]">
-                {formatINR(stage2Totals.paid)} <span className="text-slate-400 font-normal">/ {formatINR(stage2Totals.target)}</span>
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">3. 2-Mo 40%:</span>
-              <span className="font-bold text-[#0B5D2A]">
-                {formatINR(stage3Totals.paid)} <span className="text-slate-400 font-normal">/ {formatINR(stage3Totals.target)}</span>
-              </span>
-            </div>
+          <div className="text-xl font-black text-[#0E4D40] dark:text-[#6EE7C8] tabular-nums">
+            {formatINR(registrationTotals.paid)}
+          </div>
+          <div className="text-[10px] text-[#4D5C58] dark:text-[#9FB5AE] mt-0.5 tabular-nums flex items-center justify-between">
+            <span>Target: {formatINR(registrationTotals.target)}</span>
+            <span className="font-bold text-[#19866E]">{registrationRate}%</span>
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar with View Mode Switcher */}
-      <div className="bg-white border border-gray-200 rounded-xl p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#141A18] border border-[#D5E2DE] dark:border-[#2A3B37] rounded-xl p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -315,7 +292,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
             placeholder="Search proposal #, institute, contact..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-[#F7FAF8] border border-gray-200 text-xs rounded-lg pl-9 pr-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45]"
+            className="w-full bg-[#F4F6F5] border border-gray-200 text-xs rounded-lg pl-9 pr-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E]"
           />
         </div>
 
@@ -324,7 +301,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#F7FAF8] border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#168A45]"
+            className="bg-[#F4F6F5] border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#19866E]"
           >
             <option value="All">All Proposal Statuses ({proposals.length})</option>
             {statuses.map((s) => (
@@ -338,7 +315,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
           <select
             value={paymentFilter}
             onChange={(e) => setPaymentFilter(e.target.value)}
-            className="bg-[#F7FAF8] border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#168A45]"
+            className="bg-[#F4F6F5] border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#19866E]"
           >
             {paymentStatuses.map((s) => (
               <option key={s} value={s}>
@@ -368,7 +345,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
               title="Payment Status Dashboard View"
               className={`p-1.5 text-xs rounded-md transition-colors cursor-pointer flex items-center gap-1 ${
                 viewMode === 'paymentDashboard'
-                  ? 'bg-[#168A45] text-white font-bold shadow-2xs'
+                  ? 'bg-[#19866E] text-white font-bold shadow-2xs'
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >
@@ -411,12 +388,12 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                     return (
                       <tr
                         key={p.id}
-                        className="hover:bg-[#F7FAF8] transition-colors group cursor-pointer"
+                        className="hover:bg-[#F4F6F5] transition-colors group cursor-pointer"
                         onClick={() => onOpenPreview(p)}
                       >
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <div className="flex items-center space-x-2">
-                            <span className="font-bold text-sm text-[#0B5D2A]">{p.proposalNumber}</span>
+                            <span className="font-bold text-sm text-[#0E4D40]">{p.proposalNumber}</span>
                             <button
                               type="button"
                               onClick={(e) => {
@@ -424,9 +401,9 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                                 setSelectedVersionProposal(p);
                               }}
                               title={`Version v${p.version || 1} • Click to view version history timeline`}
-                              className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-[#0B5D2A] border border-emerald-300 hover:bg-emerald-100 hover:border-[#168A45] transition-colors cursor-pointer shadow-2xs"
+                              className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-[#0E4D40] border border-emerald-300 hover:bg-emerald-100 hover:border-[#19866E] transition-colors cursor-pointer shadow-2xs"
                             >
-                              <History className="w-3 h-3 text-[#168A45]" />
+                              <History className="w-3 h-3 text-[#19866E]" />
                               <span>v{p.version || 1}</span>
                             </button>
                           </div>
@@ -454,7 +431,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                               {p.studentCount} students
                             </span>
                             <span>•</span>
-                            <span className="font-semibold text-[#0B5D2A]">
+                            <span className="font-semibold text-[#0E4D40]">
                               {formatINR(p.totalAmount)}
                             </span>
                           </div>
@@ -503,45 +480,19 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                               </span>
                             </div>
 
-                            {/* 3-Milestone Micro Step Tracker */}
+                            {/* Registration Fee Micro Step Tracker */}
                             <div className="flex items-center gap-1 text-[10px] text-slate-500">
                               <span
-                                title={`Stage 1: Registration (${formatINR(tracking.stages[0]?.paidAmount || 0)} / ${formatINR(tracking.stages[0]?.targetAmount || 0)})`}
+                                title={`Registration Fee (${formatINR(tracking.stages[0]?.paidAmount || 0)} / ${formatINR(tracking.stages[0]?.targetAmount || 0)})`}
                                 className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold ${
                                   tracking.stages[0]?.status === 'Paid'
-                                    ? 'bg-emerald-100 text-[#0B5D2A]'
+                                    ? 'bg-emerald-100 text-[#0E4D40]'
                                     : tracking.stages[0]?.status === 'Partially Paid'
                                     ? 'bg-amber-100 text-amber-800'
                                     : 'bg-slate-100 text-slate-500'
                                 }`}
                               >
-                                1. Reg {tracking.stages[0]?.status === 'Paid' ? '✓' : ''}
-                              </span>
-                              <span>•</span>
-                              <span
-                                title={`Stage 2: Onboarding 60% (${formatINR(tracking.stages[1]?.paidAmount || 0)} / ${formatINR(tracking.stages[1]?.targetAmount || 0)})`}
-                                className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold ${
-                                  tracking.stages[1]?.status === 'Paid'
-                                    ? 'bg-emerald-100 text-[#0B5D2A]'
-                                    : tracking.stages[1]?.status === 'Partially Paid'
-                                    ? 'bg-amber-100 text-amber-800'
-                                    : 'bg-slate-100 text-slate-500'
-                                }`}
-                              >
-                                2. Onboard {tracking.stages[1]?.status === 'Paid' ? '✓' : ''}
-                              </span>
-                              <span>•</span>
-                              <span
-                                title={`Stage 3: 2-Month Mark 40% (${formatINR(tracking.stages[2]?.paidAmount || 0)} / ${formatINR(tracking.stages[2]?.targetAmount || 0)})`}
-                                className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold ${
-                                  tracking.stages[2]?.status === 'Paid'
-                                    ? 'bg-emerald-100 text-[#0B5D2A]'
-                                    : tracking.stages[2]?.status === 'Partially Paid'
-                                    ? 'bg-amber-100 text-amber-800'
-                                    : 'bg-slate-100 text-slate-500'
-                                }`}
-                              >
-                                3. 2-Mo {tracking.stages[2]?.status === 'Paid' ? '✓' : ''}
+                                Reg Fee {tracking.stages[0]?.status === 'Paid' ? '✓' : ''}
                               </span>
                             </div>
                           </div>
@@ -555,10 +506,10 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                             {/* Payment Status Tracker Action */}
                             <button
                               onClick={() => setSelectedPaymentProposal(p)}
-                              title="Open Payment Status Dashboard (Registration, Onboarding, 2-Month Mark)"
-                              className="bg-white hover:bg-emerald-50 text-[#0B5D2A] border border-emerald-300 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs transition-colors cursor-pointer"
+                              title="Open Payment Status Dashboard (Registration Fee)"
+                              className="bg-white hover:bg-emerald-50 text-[#0E4D40] border border-emerald-300 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs transition-colors cursor-pointer"
                             >
-                              <CreditCard className="w-3.5 h-3.5 text-[#168A45]" />
+                              <CreditCard className="w-3.5 h-3.5 text-[#19866E]" />
                               <span className="hidden xl:inline">Payment</span>
                             </button>
 
@@ -566,9 +517,9 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                               <button
                                 onClick={() => onEmailProposal(p)}
                                 title="Email Proposal via Gmail"
-                                className="bg-white hover:bg-[#EAF7EF] text-[#0B5D2A] border border-emerald-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs transition-colors cursor-pointer"
+                                className="bg-white hover:bg-[#E6F4F0] text-[#0E4D40] border border-emerald-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs transition-colors cursor-pointer"
                               >
-                                <Mail className="w-3.5 h-3.5 text-[#168A45]" />
+                                <Mail className="w-3.5 h-3.5 text-[#19866E]" />
                                 <span className="hidden sm:inline">Email</span>
                               </button>
                             )}
@@ -587,9 +538,9 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                             <button
                               onClick={() => setSelectedVersionProposal(p)}
                               title="View Version History Tracker"
-                              className="bg-white hover:bg-emerald-50 text-[#0B5D2A] border border-emerald-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs transition-colors cursor-pointer"
+                              className="bg-white hover:bg-emerald-50 text-[#0E4D40] border border-emerald-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs transition-colors cursor-pointer"
                             >
-                              <History className="w-3.5 h-3.5 text-[#168A45]" />
+                              <History className="w-3.5 h-3.5 text-[#19866E]" />
                               <span className="hidden md:inline">History</span>
                             </button>
 
@@ -609,7 +560,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                               disabled={downloadingId === p.id}
                               title="Download Proposal PDF"
                               aria-label="Download Proposal PDF"
-                              className="p-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg shadow-2xs transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center cursor-pointer"
+                              className="p-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg shadow-2xs transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center cursor-pointer"
                             >
                               {downloadingId === p.id ? (
                                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -666,7 +617,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                   <div>
                     {/* Card Header */}
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-mono font-bold text-[#0B5D2A] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="text-xs font-mono font-bold text-[#0E4D40] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                         {p.proposalNumber}
                       </span>
                       <span
@@ -686,7 +637,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                     </p>
 
                     {/* Progress Bar & Amounts */}
-                    <div className="bg-[#F7FAF8] rounded-lg p-3 border border-gray-200/80 mb-3">
+                    <div className="bg-[#F4F6F5] rounded-lg p-3 border border-gray-200/80 mb-3">
                       <div className="flex justify-between items-center text-xs mb-1.5">
                         <span className="text-slate-500 font-medium">Realized / Agreed:</span>
                         <span className="font-bold text-slate-900">
@@ -695,7 +646,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                       </div>
                       <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#168A45] rounded-full transition-all duration-300"
+                          className="h-full bg-[#19866E] rounded-full transition-all duration-300"
                           style={{ width: `${Math.min(100, pct)}%` }}
                         />
                       </div>
@@ -705,14 +656,14 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                       </div>
                     </div>
 
-                    {/* 3-Stage Milestone Breakdown */}
+                    {/* Registration Fee Payment Breakdown */}
                     <div className="space-y-1.5 text-xs mb-4">
                       {tracking.stages.map((st, i) => (
                         <div
                           key={st.stageKey}
                           className={`flex items-center justify-between p-2 rounded-lg border text-[11px] ${
                             st.status === 'Paid'
-                              ? 'bg-[#EAF7EF] border-emerald-200 text-[#0B5D2A]'
+                              ? 'bg-[#E6F4F0] border-emerald-200 text-[#0E4D40]'
                               : st.status === 'Partially Paid'
                               ? 'bg-amber-50 border-amber-200 text-amber-800'
                               : 'bg-slate-50 border-gray-200 text-slate-600'
@@ -742,7 +693,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setSelectedPaymentProposal(p)}
-                      className="flex-1 py-1.5 px-3 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+                      className="flex-1 py-1.5 px-3 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
                     >
                       <CreditCard className="w-3.5 h-3.5" />
                       <span>Record Payment</span>
@@ -764,15 +715,15 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
       )}
 
       {/* Summary Footer */}
-      <div className="bg-[#F7FAF8] border border-gray-200 rounded-xl px-4 py-2.5 text-xs text-slate-500 flex items-center justify-between shadow-2xs">
+      <div className="bg-[#F4F6F5] dark:bg-[#141A18] border border-[#D5E2DE] dark:border-[#2A3B37] rounded-xl px-4 py-2.5 text-xs text-[#4D5C58] dark:text-[#9FB5AE] flex items-center justify-between shadow-2xs">
         <span>Showing {filtered.length} of {proposals.length} proposals</span>
-        <span className="text-[11px] text-slate-400">3-Stage Milestone Payment Engine Active</span>
+        <span className="text-[11px] text-[#8A9491]">Registration Fee Payment Tracking</span>
       </div>
 
       {/* Download Status Toast Notification */}
       {downloadToast && (
         <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-xs font-semibold animate-in fade-in slide-in-from-bottom-2 border border-slate-700">
-          <Loader2 className="w-4 h-4 text-[#168A45] animate-spin" />
+          <Loader2 className="w-4 h-4 text-[#19866E] animate-spin" />
           <span>{downloadToast}</span>
         </div>
       )}
@@ -805,17 +756,17 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-150">
           <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-4 flex flex-col max-h-[90vh]">
             {/* Modal Header */}
-            <div className="bg-[#F7FAF8] border-b border-gray-200 px-6 py-4 flex items-center justify-between shrink-0">
+            <div className="bg-[#F4F6F5] border-b border-gray-200 px-6 py-4 flex items-center justify-between shrink-0">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-[#EAF7EF] text-[#0B5D2A] border border-emerald-200 flex items-center justify-center font-bold">
-                  <History className="w-5 h-5 text-[#168A45]" />
+                <div className="w-10 h-10 rounded-xl bg-[#E6F4F0] text-[#0E4D40] border border-emerald-200 flex items-center justify-center font-bold">
+                  <History className="w-5 h-5 text-[#19866E]" />
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
                     <h3 className="text-base font-bold text-slate-800">
                       Proposal Version History
                     </h3>
-                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-50 text-[#0B5D2A] border border-emerald-200">
+                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-50 text-[#0E4D40] border border-emerald-200">
                       {selectedVersionProposal.proposalNumber}
                     </span>
                   </div>
@@ -839,7 +790,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
                   <div className="text-[11px] text-slate-500 font-medium">Active Version</div>
-                  <div className="text-base font-bold text-[#0B5D2A] mt-0.5">
+                  <div className="text-base font-bold text-[#0E4D40] mt-0.5">
                     v{selectedVersionProposal.version || 1}
                   </div>
                 </div>
@@ -862,7 +813,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
 
                 <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
                   <div className="text-[11px] text-slate-500 font-medium">Current Value</div>
-                  <div className="text-base font-bold text-[#0B5D2A] mt-0.5">
+                  <div className="text-base font-bold text-[#0E4D40] mt-0.5">
                     {formatINR(selectedVersionProposal.totalAmount)}
                   </div>
                 </div>
@@ -915,7 +866,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                               <span
                                 className={`text-xs font-bold px-2.5 py-0.5 rounded-md ${
                                   isLatest
-                                    ? 'bg-[#168A45] text-white shadow-2xs'
+                                    ? 'bg-[#19866E] text-white shadow-2xs'
                                     : 'bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                               >
@@ -923,7 +874,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                               </span>
 
                               {isLatest && (
-                                <span className="text-[10px] font-bold text-[#0B5D2A] bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-300">
+                                <span className="text-[10px] font-bold text-[#0E4D40] bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-300">
                                   Current Active
                                 </span>
                               )}
@@ -975,7 +926,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                             </div>
                             <div>
                               <span className="text-slate-400 block text-[10px]">Total Amount</span>
-                              <strong className="text-[#0B5D2A]">
+                              <strong className="text-[#0E4D40]">
                                 {formatINR(entry.totalAmount ?? selectedVersionProposal.totalAmount)}
                               </strong>
                             </div>
@@ -989,7 +940,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="bg-[#F7FAF8] border-t border-gray-200 px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+            <div className="bg-[#F4F6F5] border-t border-gray-200 px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setSelectedVersionProposal(null)}
@@ -1020,7 +971,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
                       setSelectedVersionProposal(null);
                       onEditProposal(target);
                     }}
-                    className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-lg shadow-xs flex items-center space-x-1.5 transition-all active:scale-98"
+                    className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-lg shadow-xs flex items-center space-x-1.5 transition-all active:scale-98"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>
@@ -1033,7 +984,7 @@ export const ProposalsView: React.FC<ProposalsViewProps> = ({
           </div>
         </div>
       )}
-      {/* 3-Stage Payment Status Dashboard Modal */}
+      {/* Payment Status Dashboard Modal */}
       {selectedPaymentProposal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
           <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-5xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-150">

@@ -193,7 +193,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
       )}
 
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-[#0B5D2A] to-[#124222] rounded-2xl p-6 text-white shadow-md relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#0E4D40] to-[#124222] rounded-2xl p-6 text-white shadow-md relative overflow-hidden">
         <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white via-emerald-100 to-transparent pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -210,7 +210,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={() => setIsAddModalOpen(true)}
-              className="px-3.5 py-2 bg-white text-[#0B5D2A] hover:bg-emerald-50 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 bg-white text-[#0E4D40] hover:bg-emerald-50 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add Department Policy
@@ -277,7 +277,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
                   placeholder="Search department, approver..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[#0B5D2A]"
+                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[#0E4D40]"
                 />
               </div>
 
@@ -346,7 +346,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
                           type="checkbox"
                           checked={pol.isActive}
                           onChange={(e) => handleToggleActive(pol.department, e.target.checked)}
-                          className="rounded text-[#0B5D2A] focus:ring-[#0B5D2A]"
+                          className="rounded text-[#0E4D40] focus:ring-[#0E4D40]"
                         />
                         <span>{pol.isActive ? 'Active' : 'Disabled'}</span>
                       </label>
@@ -428,7 +428,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
                             type="text"
                             value={pol.designatedApprover}
                             onChange={(e) => handleUpdateApprover(pol.department, e.target.value)}
-                            className="px-2 py-1 border border-slate-300 rounded text-xs w-36 font-medium text-slate-800 focus:outline-hidden focus:ring-1 focus:ring-[#0B5D2A]"
+                            className="px-2 py-1 border border-slate-300 rounded text-xs w-36 font-medium text-slate-800 focus:outline-hidden focus:ring-1 focus:ring-[#0E4D40]"
                           />
                         </div>
 
@@ -466,7 +466,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
         <div className="space-y-4">
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs sticky top-4">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
-              <div className="w-7 h-7 rounded-lg bg-emerald-100 text-[#0B5D2A] flex items-center justify-center font-bold text-xs">
+              <div className="w-7 h-7 rounded-lg bg-emerald-100 text-[#0E4D40] flex items-center justify-center font-bold text-xs">
                 <PlayCircle className="w-4 h-4" />
               </div>
               <div>
@@ -499,7 +499,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
                     onClick={() => setSimModule('PurchaseOrder')}
                     className={`py-1.5 px-3 text-xs font-bold rounded-lg border transition-all cursor-pointer text-center ${
                       simModule === 'PurchaseOrder'
-                        ? 'bg-[#0B5D2A] text-white border-[#0B5D2A]'
+                        ? 'bg-[#0E4D40] text-white border-[#0E4D40]'
                         : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                     }`}
                   >
@@ -510,7 +510,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
                     onClick={() => setSimModule('DirectExpense')}
                     className={`py-1.5 px-3 text-xs font-bold rounded-lg border transition-all cursor-pointer text-center ${
                       simModule === 'DirectExpense'
-                        ? 'bg-[#0B5D2A] text-white border-[#0B5D2A]'
+                        ? 'bg-[#0E4D40] text-white border-[#0E4D40]'
                         : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                     }`}
                   >
@@ -531,14 +531,14 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
                   step={25000}
                   value={simAmount}
                   onChange={(e) => setSimAmount(Number(e.target.value))}
-                  className="w-full accent-[#0B5D2A]"
+                  className="w-full accent-[#0E4D40]"
                 />
                 <div className="flex items-center gap-1.5 mt-1.5">
                   <input
                     type="number"
                     value={simAmount}
                     onChange={(e) => setSimAmount(Math.max(0, Number(e.target.value)))}
-                    className="w-full text-xs font-mono font-bold rounded-lg border border-slate-300 p-2 focus:ring-1 focus:ring-[#0B5D2A]"
+                    className="w-full text-xs font-mono font-bold rounded-lg border border-slate-300 p-2 focus:ring-1 focus:ring-[#0E4D40]"
                   />
                 </div>
               </div>
@@ -731,7 +731,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
                   placeholder="e.g. Quality Assurance, Legal & Compliance"
                   value={newDeptName}
                   onChange={(e) => setNewDeptName(e.target.value)}
-                  className="w-full text-xs rounded-lg border border-slate-300 p-2.5 focus:ring-2 focus:ring-[#0B5D2A]"
+                  className="w-full text-xs rounded-lg border border-slate-300 p-2.5 focus:ring-2 focus:ring-[#0E4D40]"
                 />
               </div>
 
@@ -793,7 +793,7 @@ export const DepartmentBudgetControlPanel: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#0B5D2A] hover:bg-[#084820] text-white text-xs font-bold rounded-lg transition-all shadow-sm cursor-pointer"
+                  className="px-4 py-2 bg-[#0E4D40] hover:bg-[#084820] text-white text-xs font-bold rounded-lg transition-all shadow-sm cursor-pointer"
                 >
                   Save Policy
                 </button>

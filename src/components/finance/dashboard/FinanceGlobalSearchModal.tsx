@@ -331,7 +331,7 @@ export const FinanceGlobalSearchModal: React.FC<FinanceGlobalSearchModalProps> =
               <div key={moduleName} className="pt-2 first:pt-0">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                    <Tag className="w-3 h-3 text-[#168A45]" />
+                    <Tag className="w-3 h-3 text-[#19866E]" />
                     {moduleName} ({items.length})
                   </span>
                 </div>

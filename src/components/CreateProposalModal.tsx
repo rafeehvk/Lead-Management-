@@ -27,6 +27,7 @@ import {
   Star,
   Save,
   Check,
+  Pencil,
 } from 'lucide-react';
 import {
   Lead,
@@ -95,7 +96,6 @@ const DEFAULT_PRESET_TIERS = [
 // Standard payment schedule and terms matching Casbiro MYSAR official proposal document
 const DEFAULT_PAYMENT_SCHEDULE = [
   'Registration fee at the time of registration',
-  'Balance 60% after students onboarding, after two months balance 40% will pay.',
 ];
 
 const DEFAULT_PAYMENT_TERMS = [
@@ -166,13 +166,15 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
   const [specialPriceLabel, setSpecialPriceLabel] = useState<string>('Institute Subscription (Special Price)');
   const [paymentSchedule, setPaymentSchedule] = useState<string[]>([...DEFAULT_PAYMENT_SCHEDULE]);
   const [newCustomScheduleItem, setNewCustomScheduleItem] = useState<string>('');
+  const [editingScheduleIdx, setEditingScheduleIdx] = useState<number | null>(null);
+  const [editingScheduleText, setEditingScheduleText] = useState<string>('');
   const [showScheduleList, setShowScheduleList] = useState<boolean>(true);
   const [paymentTerms, setPaymentTerms] = useState<string[]>([...DEFAULT_PAYMENT_TERMS]);
   const [newCustomTerm, setNewCustomTerm] = useState<string>('');
   const [clientAuthorizedPerson, setClientAuthorizedPerson] = useState<string>('');
   const [clientDesignation, setClientDesignation] = useState<string>('Principal / Authorized Signatory');
   const [companyAuthorizedPerson, setCompanyAuthorizedPerson] = useState<string>('Sakeer Ali V');
-  const [companyDesignation, setCompanyDesignation] = useState<string>('Director & Authorized Signatory');
+  const [companyDesignation, setCompanyDesignation] = useState<string>('Sales & Marketing Manager');
   const [acceptanceClause, setAcceptanceClause] = useState<string>('');
   const [showTermsList, setShowTermsList] = useState<boolean>(false);
 
@@ -233,10 +235,12 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
       setSpecialPrice(ag.specialPrice ?? 65);
       setSpecialPriceLabel(ag.specialPriceLabel || 'Institute Subscription (Special Price)');
       setPaymentSchedule(
-        ag.paymentSchedule && ag.paymentSchedule.length > 0
+        Array.isArray(ag.paymentSchedule)
           ? [...ag.paymentSchedule]
           : [...DEFAULT_PAYMENT_SCHEDULE]
       );
+      setEditingScheduleIdx(null);
+      setEditingScheduleText('');
       setPaymentTerms(
         ag.paymentTerms && ag.paymentTerms.length > 0
           ? [...ag.paymentTerms]
@@ -245,7 +249,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
       setAcceptanceClause(ag.acceptanceClause || '');
       setClientDesignation(ag.clientDesignation || 'Principal / Authorized Signatory');
       setCompanyAuthorizedPerson(ag.companyAuthorizedPerson || currentUser.name || 'Sakeer Ali V');
-      setCompanyDesignation(ag.companyDesignation || 'Director & Authorized Signatory');
+      setCompanyDesignation(ag.companyDesignation || 'Sales & Marketing Manager');
     }
 
     setTemplateNotification(`Applied template: "${template.name}" with pricing configuration & agreement clauses!`);
@@ -355,12 +359,16 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
         setHasSpecialPrice(ag.hasSpecialPrice ?? true);
         setSpecialPrice(ag.specialPrice ?? 65);
         setSpecialPriceLabel(ag.specialPriceLabel || 'Institute Subscription (Special Price)');
-        setPaymentSchedule(ag.paymentSchedule && ag.paymentSchedule.length > 0 ? ag.paymentSchedule : [...DEFAULT_PAYMENT_SCHEDULE]);
+        setPaymentSchedule(
+          Array.isArray(ag.paymentSchedule) ? [...ag.paymentSchedule] : [...DEFAULT_PAYMENT_SCHEDULE]
+        );
+        setEditingScheduleIdx(null);
+        setEditingScheduleText('');
         setPaymentTerms(ag.paymentTerms && ag.paymentTerms.length > 0 ? ag.paymentTerms : [...DEFAULT_PAYMENT_TERMS]);
         setClientAuthorizedPerson(ag.clientAuthorizedPerson || editingProposal.contactPerson || '');
         setClientDesignation(ag.clientDesignation || 'Principal / Authorized Signatory');
         setCompanyAuthorizedPerson(ag.companyAuthorizedPerson || currentUser.name || 'Sakeer Ali V');
-        setCompanyDesignation(ag.companyDesignation || 'Director & Authorized Signatory');
+        setCompanyDesignation(ag.companyDesignation || 'Sales & Marketing Manager');
         setAcceptanceClause(ag.acceptanceClause || '');
       } else {
         setAgreementPeriod('5 Years');
@@ -376,7 +384,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
         setClientAuthorizedPerson(editingProposal.contactPerson || '');
         setClientDesignation('Principal / Authorized Signatory');
         setCompanyAuthorizedPerson(currentUser.name || 'Sakeer Ali V');
-        setCompanyDesignation('Director & Authorized Signatory');
+        setCompanyDesignation('Sales & Marketing Manager');
         setAcceptanceClause('');
       }
       return;
@@ -431,7 +439,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
       setPaymentTerms([...DEFAULT_PAYMENT_TERMS]);
       setClientDesignation('Principal / Authorized Signatory');
       setCompanyAuthorizedPerson(currentUser.name || 'Sakeer Ali V');
-      setCompanyDesignation('Director & Authorized Signatory');
+      setCompanyDesignation('Sales & Marketing Manager');
     }
   }, [isOpen, initialLead, leads, editingProposal, initialTemplateId]);
 
@@ -633,7 +641,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
       clientAuthorizedPerson: clientAuthorizedPerson.trim() || customContactPerson.trim() || 'Authorized Person',
       clientDesignation: clientDesignation.trim() || 'Principal / Authorized Signatory',
       companyAuthorizedPerson: companyAuthorizedPerson.trim() || currentUser.name || 'Sakeer Ali V',
-      companyDesignation: companyDesignation.trim() || 'Director & Authorized Signatory',
+      companyDesignation: companyDesignation.trim() || 'Sales & Marketing Manager',
     };
 
     onGenerateProposal({
@@ -665,9 +673,9 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-150">
       <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden my-4 flex flex-col max-h-[92vh]">
         {/* Modal Header */}
-        <div className="bg-[#F7FAF8] border-b border-gray-200 px-6 py-4 flex items-center justify-between shrink-0">
+        <div className="bg-[#F4F6F5] border-b border-gray-200 px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#168A45] text-white flex items-center justify-center font-bold shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#19866E] text-white flex items-center justify-center font-bold shadow-xs">
               <FileText className="w-5 h-5" />
             </div>
             <div>
@@ -702,7 +710,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
           <div className="flex flex-wrap items-center justify-between text-xs p-3 bg-slate-50 rounded-xl border border-gray-200 gap-2">
             <div className="flex items-center space-x-2">
               <span className="text-slate-500 font-medium">Proposal Reference:</span>
-              <strong className="text-[#0B5D2A] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono">
+              <strong className="text-[#0E4D40] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono">
                 {editingProposal ? editingProposal.proposalNumber : autoProposalNumber}
               </strong>
               {editingProposal && (
@@ -734,7 +742,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                 placeholder="e.g. Rate revised to ₹65/student after management review; updated student count to 850"
                 value={revisionNotes}
                 onChange={(e) => setRevisionNotes(e.target.value)}
-                className="w-full bg-white border border-amber-200 rounded-lg px-3 py-2 text-xs text-slate-800 placeholder-amber-400/80 focus:outline-none focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45]"
+                className="w-full bg-white border border-amber-200 rounded-lg px-3 py-2 text-xs text-slate-800 placeholder-amber-400/80 focus:outline-none focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E]"
               />
             </div>
           )}
@@ -769,10 +777,10 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                 <button
                   type="button"
                   onClick={handleOpenSaveAsTemplateModal}
-                  className="px-3 py-1.5 bg-white hover:bg-emerald-50 text-[#0B5D2A] border border-emerald-300 rounded-xl text-xs font-bold transition-all shadow-2xs hover:shadow-xs flex items-center space-x-1.5 cursor-pointer"
+                  className="px-3 py-1.5 bg-white hover:bg-emerald-50 text-[#0E4D40] border border-emerald-300 rounded-xl text-xs font-bold transition-all shadow-2xs hover:shadow-xs flex items-center space-x-1.5 cursor-pointer"
                   title="Save current pricing tiers and agreement clauses as a new reusable template"
                 >
-                  <Save className="w-3.5 h-3.5 text-[#168A45]" />
+                  <Save className="w-3.5 h-3.5 text-[#19866E]" />
                   <span>Save as Template</span>
                 </button>
 
@@ -803,7 +811,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                       applyProposalTemplate(tmpl);
                     }
                   }}
-                  className="w-full bg-white border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 shadow-2xs focus:outline-none focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45] cursor-pointer"
+                  className="w-full bg-white border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 shadow-2xs focus:outline-none focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E] cursor-pointer"
                 >
                   {availableTemplates.map((tmpl) => (
                     <option key={tmpl.id} value={tmpl.id}>
@@ -818,7 +826,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                 <span className="truncate">
                   {pricingItems.length} tiers &bull; {agreementPeriod} contract
                 </span>
-                <span className="font-mono font-bold text-[#0B5D2A] ml-1 shrink-0">
+                <span className="font-mono font-bold text-[#0E4D40] ml-1 shrink-0">
                   Reg: {formatINR(registrationFee)}
                 </span>
               </div>
@@ -834,10 +842,10 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
           </div>
 
           {/* Institution & Target Lead Selector */}
-          <div className="bg-[#F7FAF8] border border-gray-200 rounded-xl p-4 space-y-3.5">
+          <div className="bg-[#F4F6F5] border border-gray-200 rounded-xl p-4 space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-gray-200">
               <div className="flex items-center space-x-2">
-                <Building2 className="w-4 h-4 text-[#168A45]" />
+                <Building2 className="w-4 h-4 text-[#19866E]" />
                 <span className="text-xs font-bold text-slate-800 uppercase tracking-wide">
                   Target Institution Details
                 </span>
@@ -849,7 +857,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   <select
                     value={selectedLeadId}
                     onChange={(e) => handleLeadSelectChange(e.target.value)}
-                    className="bg-white border border-gray-300 rounded-lg px-2.5 py-1 text-xs text-slate-800 font-semibold focus:outline-none focus:border-[#168A45]"
+                    className="bg-white border border-gray-300 rounded-lg px-2.5 py-1 text-xs text-slate-800 font-semibold focus:outline-none focus:border-[#19866E]"
                   >
                     {leads.map((l) => (
                       <option key={l.id} value={l.id}>
@@ -873,7 +881,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   placeholder="e.g. Greenwood International Public School"
                   value={customInstituteName}
                   onChange={(e) => setCustomInstituteName(e.target.value)}
-                  className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#19866E]"
                 />
               </div>
 
@@ -886,7 +894,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   placeholder="e.g. Dr. Ramesh Narayan (Principal)"
                   value={customContactPerson}
                   onChange={(e) => setCustomContactPerson(e.target.value)}
-                  className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                 />
               </div>
 
@@ -901,7 +909,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                     required
                     value={studentCount || ''}
                     onChange={(e) => handleStudentCountChange(Number(e.target.value))}
-                    className="w-full bg-white border border-gray-200 rounded-lg pl-3 pr-16 py-2 text-xs font-extrabold text-[#0B5D2A] focus:outline-none focus:border-[#168A45]"
+                    className="w-full bg-white border border-gray-200 rounded-lg pl-3 pr-16 py-2 text-xs font-extrabold text-[#0E4D40] focus:outline-none focus:border-[#19866E]"
                     placeholder="500"
                   />
                   <span className="absolute right-3 text-[11px] font-bold text-slate-400 select-none pointer-events-none">
@@ -919,7 +927,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   placeholder="principal@school.edu.in"
                   value={customEmail}
                   onChange={(e) => setCustomEmail(e.target.value)}
-                  className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                 />
               </div>
 
@@ -932,7 +940,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   placeholder="+91 98450 88776"
                   value={customMobile}
                   onChange={(e) => setCustomMobile(e.target.value)}
-                  className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                 />
               </div>
             </div>
@@ -957,24 +965,24 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   className="bg-white hover:bg-slate-50 text-slate-700 border border-gray-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs"
                   title="Configure Master Pricing Plans, default rates, and deliverables"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#168A45]" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#19866E]" />
                   <span>Manage Master</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleLoadTierPreset}
-                  className="bg-[#EAF7EF] hover:bg-[#D9E5DD] text-[#0B5D2A] border border-[#D9E5DD] px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1 transition-colors shadow-2xs"
+                  className="bg-[#E6F4F0] hover:bg-[#D5E2DE] text-[#0E4D40] border border-[#D5E2DE] px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1 transition-colors shadow-2xs"
                   title="Reset to the 3 standard default plans"
                 >
-                  <Sparkles className="w-3 h-3 text-[#168A45]" />
+                  <Sparkles className="w-3 h-3 text-[#19866E]" />
                   <span>Reset Default 3 Plans</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleAddRow}
-                  className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs active:scale-98"
+                  className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs active:scale-98"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Plan Row</span>
@@ -999,7 +1007,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                     {pricingItems.map((item, idx) => (
                       <tr
                         key={item.id || idx}
-                        className={`transition-colors ${item.isPrimary ? 'bg-emerald-50/40' : 'hover:bg-[#F7FAF8]'}`}
+                        className={`transition-colors ${item.isPrimary ? 'bg-emerald-50/40' : 'hover:bg-[#F4F6F5]'}`}
                       >
                         {/* Primary Radio */}
                         <td className="py-3 px-3 text-center">
@@ -1012,7 +1020,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                             <span
                               className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
                                 item.isPrimary
-                                  ? 'bg-[#168A45] text-white ring-2 ring-emerald-200'
+                                  ? 'bg-[#19866E] text-white ring-2 ring-emerald-200'
                                   : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
                               }`}
                             >
@@ -1026,7 +1034,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                           <select
                             value={item.pricingType}
                             onChange={(e) => handlePlanTypeChange(idx, e.target.value)}
-                            className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45]"
+                            className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E]"
                           >
                             {activePlans.map((opt) => (
                               <option key={opt.id} value={opt.name}>
@@ -1046,7 +1054,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                         {/* Price Per Student Input */}
                         <td className="py-3 px-4">
                           <div className="relative flex items-center">
-                            <span className="absolute left-3 text-xs font-bold text-[#168A45] pointer-events-none select-none">
+                            <span className="absolute left-3 text-xs font-bold text-[#19866E] pointer-events-none select-none">
                               ₹
                             </span>
                             <input
@@ -1056,7 +1064,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                               required
                               value={item.pricePerStudent || ''}
                               onChange={(e) => handlePriceChange(idx, Number(e.target.value))}
-                              className="w-full pl-7 pr-2 py-2 bg-white border border-gray-200 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45]"
+                              className="w-full pl-7 pr-2 py-2 bg-white border border-gray-200 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E]"
                               placeholder="150"
                             />
                           </div>
@@ -1064,7 +1072,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
 
                         {/* Calculated Total */}
                         <td className="py-3 px-4 text-right">
-                          <div className="font-extrabold text-sm text-[#0B5D2A]">
+                          <div className="font-extrabold text-sm text-[#0E4D40]">
                             {formatINR(item.totalAmount || (item.pricePerStudent * studentCount))}
                           </div>
                           <div className="text-[10px] text-slate-400">
@@ -1097,7 +1105,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
               {/* Table Footer Info */}
               <div className="bg-slate-50/70 border-t border-gray-200 px-4 py-2.5 flex items-center justify-between text-xs text-slate-500">
                 <div className="flex items-center space-x-1.5">
-                  <Info className="w-3.5 h-3.5 text-[#168A45]" />
+                  <Info className="w-3.5 h-3.5 text-[#19866E]" />
                   <span>
                     <strong>{pricingItems.length}</strong> commercial {pricingItems.length === 1 ? 'option' : 'options'} configured. Primary offer will be highlighted on Page 1 & 12 of the official proposal document.
                   </span>
@@ -1106,7 +1114,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                 <button
                   type="button"
                   onClick={handleAddRow}
-                  className="text-xs font-bold text-[#168A45] hover:text-[#0B5D2A] flex items-center space-x-1"
+                  className="text-xs font-bold text-[#19866E] hover:text-[#0E4D40] flex items-center space-x-1"
                 >
                   <Plus className="w-3 h-3" />
                   <span>Add Another Option</span>
@@ -1119,7 +1127,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
           <div className="bg-white border border-emerald-200/90 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
             <div className="flex items-start justify-between gap-3 pb-3 border-b border-gray-100">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#EAF7EF] text-[#168A45] flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-[#E6F4F0] text-[#19866E] flex items-center justify-center font-bold">
                   <FileSignature className="w-4 h-4" />
                 </div>
                 <div>
@@ -1127,7 +1135,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                     <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
                       Official Agreement & Acceptance Details
                     </h4>
-                    <span className="px-2 py-0.5 bg-emerald-50 text-[#0B5D2A] text-[10px] font-bold rounded-full border border-emerald-200">
+                    <span className="px-2 py-0.5 bg-emerald-50 text-[#0E4D40] text-[10px] font-bold rounded-full border border-emerald-200">
                       Pages 15 & 16
                     </span>
                   </div>
@@ -1152,9 +1160,9 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   setPaymentTerms([...DEFAULT_PAYMENT_TERMS]);
                   setClientDesignation('Principal / Authorized Signatory');
                   setCompanyAuthorizedPerson(currentUser?.name || 'Sakeer Ali V');
-                  setCompanyDesignation('Director & Authorized Signatory');
+                  setCompanyDesignation('Sales & Marketing Manager');
                 }}
-                className="text-[11px] font-semibold text-slate-500 hover:text-[#168A45] flex items-center gap-1 transition"
+                className="text-[11px] font-semibold text-slate-500 hover:text-[#19866E] flex items-center gap-1 transition"
                 title="Reset to Casbiro Standard Agreement Terms"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -1178,7 +1186,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                         onClick={() => setAgreementPeriod(p)}
                         className={`px-2 py-1 text-[10.5px] font-bold rounded border transition ${
                           agreementPeriod === p
-                            ? 'bg-[#168A45] text-white border-[#168A45]'
+                            ? 'bg-[#19866E] text-white border-[#19866E]'
                             : 'bg-slate-50 text-slate-600 border-gray-200 hover:bg-slate-100'
                         }`}
                       >
@@ -1192,7 +1200,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                     value={agreementPeriod}
                     onChange={(e) => setAgreementPeriod(e.target.value)}
                     placeholder="e.g. 5 Years"
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
               </div>
@@ -1207,14 +1215,14 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   value={planChosen}
                   onChange={(e) => setPlanChosen(e.target.value)}
                   placeholder="e.g. Institute Payment"
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
                 <div className="flex gap-1 mt-1 text-[10px] text-slate-400">
                   <span>Quick:</span>
                   <button
                     type="button"
                     onClick={() => setPlanChosen('Institute Payment')}
-                    className="text-[#168A45] hover:underline"
+                    className="text-[#19866E] hover:underline"
                   >
                     Institute Payment
                   </button>
@@ -1226,7 +1234,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                         pricingItems.find((p) => p.isPrimary)?.pricingType || 'School Premium'
                       )
                     }
-                    className="text-[#168A45] hover:underline truncate max-w-[120px]"
+                    className="text-[#19866E] hover:underline truncate max-w-[120px]"
                   >
                     {pricingItems.find((p) => p.isPrimary)?.pricingType || 'Primary Plan'}
                   </button>
@@ -1243,7 +1251,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   value={trialAcademicYear}
                   onChange={(e) => setTrialAcademicYear(e.target.value)}
                   placeholder="e.g. 2026–2027 Academic Year"
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                 />
                 <p className="text-[10px] text-slate-400 mt-1">Appears in Payment Terms bullet #2</p>
               </div>
@@ -1261,7 +1269,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                     step="1000"
                     value={registrationFee}
                     onChange={(e) => setRegistrationFee(Number(e.target.value))}
-                    className="w-full pl-7 pr-3 py-1.5 bg-[#F7FAF8] border border-gray-200 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full pl-7 pr-3 py-1.5 bg-[#F4F6F5] border border-gray-200 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                     placeholder="30000"
                   />
                 </div>
@@ -1281,7 +1289,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                     step="5"
                     value={trialPrice}
                     onChange={(e) => setTrialPrice(Number(e.target.value))}
-                    className="w-full pl-7 pr-3 py-1.5 bg-[#F7FAF8] border border-gray-200 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full pl-7 pr-3 py-1.5 bg-[#F4F6F5] border border-gray-200 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                     placeholder="30"
                   />
                 </div>
@@ -1289,19 +1297,19 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
               </div>
 
               {/* Special Price Toggle Box */}
-              <div className="bg-[#F7FAF8] border border-gray-200 rounded-lg p-2.5 flex flex-col justify-between">
+              <div className="bg-[#F4F6F5] border border-gray-200 rounded-lg p-2.5 flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-semibold text-slate-800 flex items-center gap-1.5 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={hasSpecialPrice}
                       onChange={(e) => setHasSpecialPrice(e.target.checked)}
-                      className="rounded text-[#168A45] focus:ring-[#168A45] w-3.5 h-3.5"
+                      className="rounded text-[#19866E] focus:ring-[#19866E] w-3.5 h-3.5"
                     />
                     <span>Special Price Offer</span>
                   </label>
                   {hasSpecialPrice && (
-                    <span className="text-[10px] font-bold text-[#0B5D2A] bg-emerald-100/70 px-1.5 py-0.5 rounded">
+                    <span className="text-[10px] font-bold text-[#0E4D40] bg-emerald-100/70 px-1.5 py-0.5 rounded">
                       Active
                     </span>
                   )}
@@ -1317,7 +1325,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                           type="number"
                           value={specialPrice}
                           onChange={(e) => setSpecialPrice(Number(e.target.value))}
-                          className="w-full pl-5 pr-2 py-1 bg-white border border-gray-200 rounded text-xs font-bold text-[#0B5D2A] focus:outline-none focus:border-[#168A45]"
+                          className="w-full pl-5 pr-2 py-1 bg-white border border-gray-200 rounded text-xs font-bold text-[#0E4D40] focus:outline-none focus:border-[#19866E]"
                           placeholder="65"
                         />
                       </div>
@@ -1328,7 +1336,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                         type="text"
                         value={specialPriceLabel}
                         onChange={(e) => setSpecialPriceLabel(e.target.value)}
-                        className="w-full mt-0.5 px-2 py-1 bg-white border border-gray-200 rounded text-[11px] text-slate-800 focus:outline-none focus:border-[#168A45]"
+                        className="w-full mt-0.5 px-2 py-1 bg-white border border-gray-200 rounded text-[11px] text-slate-800 focus:outline-none focus:border-[#19866E]"
                         placeholder="Special Price"
                       />
                     </div>
@@ -1364,14 +1372,14 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                     </tr>
                     <tr>
                       <td className="py-1.5 px-3">{planChosen || 'Institute Subscription'}</td>
-                      <td className="py-1.5 px-3 text-right font-bold text-[#168A45]">
+                      <td className="py-1.5 px-3 text-right font-bold text-[#19866E]">
                         ₹ {pricingItems.find((p) => p.isPrimary)?.pricePerStudent || 100} / Student
                       </td>
                     </tr>
                     {hasSpecialPrice && (
                       <tr className="bg-emerald-50/50">
-                        <td className="py-1.5 px-3 font-semibold text-[#0B5D2A]">{specialPriceLabel}</td>
-                        <td className="py-1.5 px-3 text-right font-black text-[#0B5D2A]">
+                        <td className="py-1.5 px-3 font-semibold text-[#0E4D40]">{specialPriceLabel}</td>
+                        <td className="py-1.5 px-3 text-right font-black text-[#0E4D40]">
                           ₹ {specialPrice} / Student
                         </td>
                       </tr>
@@ -1388,7 +1396,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
               </h5>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {/* Client Signatory */}
-                <div className="bg-[#F7FAF8] border border-gray-200 rounded-lg p-3 space-y-2">
+                <div className="bg-[#F4F6F5] border border-gray-200 rounded-lg p-3 space-y-2">
                   <div className="text-[10.5px] font-bold text-slate-700 uppercase tracking-wider">
                     Client Signatory (For {customInstituteName || 'Institution'})
                   </div>
@@ -1401,7 +1409,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                       value={clientAuthorizedPerson}
                       onChange={(e) => setClientAuthorizedPerson(e.target.value)}
                       placeholder={customContactPerson || 'Dr. Principal / Chairman'}
-                      className="w-full bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                      className="w-full bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                     />
                   </div>
                   <div>
@@ -1413,14 +1421,14 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                       value={clientDesignation}
                       onChange={(e) => setClientDesignation(e.target.value)}
                       placeholder="Principal / Authorized Signatory"
-                      className="w-full bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                      className="w-full bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                     />
                   </div>
                 </div>
 
                 {/* Casbiro Signatory */}
-                <div className="bg-[#F7FAF8] border border-emerald-200 rounded-lg p-3 space-y-2">
-                  <div className="text-[10.5px] font-bold text-[#0B5D2A] uppercase tracking-wider">
+                <div className="bg-[#F4F6F5] border border-emerald-200 rounded-lg p-3 space-y-2">
+                  <div className="text-[10.5px] font-bold text-[#0E4D40] uppercase tracking-wider">
                     For Casbiro Solutions Private Limited (MYSAR)
                   </div>
                   <div>
@@ -1432,7 +1440,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                       value={companyAuthorizedPerson}
                       onChange={(e) => setCompanyAuthorizedPerson(e.target.value)}
                       placeholder="Sakeer Ali V"
-                      className="w-full bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 font-semibold focus:outline-none focus:border-[#168A45]"
+                      className="w-full bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 font-semibold focus:outline-none focus:border-[#19866E]"
                     />
                   </div>
                   <div>
@@ -1443,8 +1451,8 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                       type="text"
                       value={companyDesignation}
                       onChange={(e) => setCompanyDesignation(e.target.value)}
-                      placeholder="Director & Authorized Signatory"
-                      className="w-full bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                      placeholder="Sales & Marketing Manager"
+                      className="w-full bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                     />
                   </div>
                 </div>
@@ -1460,7 +1468,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
               >
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-slate-800">5. Payment Schedule (Milestones)</span>
-                  <span className="px-2 py-0.5 bg-[#EAF7EF] text-[#168A45] text-[10px] font-bold rounded-full border border-[#168A45]/30">
+                  <span className="px-2 py-0.5 bg-[#E6F4F0] text-[#19866E] text-[10px] font-bold rounded-full border border-[#19866E]/30">
                     {paymentSchedule.length} milestones active
                   </span>
                 </div>
@@ -1473,52 +1481,123 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
 
               {showScheduleList && (
                 <div className="mt-2.5 space-y-2.5 animate-in fade-in duration-100">
-                  <div className="bg-[#F7FAF8] border border-gray-200 rounded-md p-2.5 text-[11px] text-slate-600">
-                    <div className="text-[10px] font-bold text-[#168A45] uppercase tracking-wider mb-1">
-                      Standard Default Milestones
+                  {paymentSchedule.length === 0 ? (
+                    <div className="bg-[#F4F6F5] border border-dashed border-gray-300 rounded-md p-3 text-center text-[11px] text-slate-500">
+                      No payment schedule milestones added. Add a milestone below or click <strong>Reset</strong> to restore the default Registration Fee milestone.
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-700 text-[11px]">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-4 h-4 rounded-full bg-[#168A45] text-white text-[9px] font-bold flex items-center justify-center shrink-0">1</span>
-                        <span>Registration fee at registration</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-4 h-4 rounded-full bg-[#168A45] text-white text-[9px] font-bold flex items-center justify-center shrink-0">2</span>
-                        <span>Balance 60% after onboarding, balance 40% after 2 months</span>
-                      </div>
-                    </div>
-                  </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {paymentSchedule.map((item, idx) => {
+                        const isEditing = editingScheduleIdx === idx;
+                        const isDefaultItem = DEFAULT_PAYMENT_SCHEDULE.includes(item);
 
-                  <div className="space-y-2">
-                    {paymentSchedule.map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-[#168A45]/15 text-[#0B5D2A] text-[10px] font-black flex items-center justify-center shrink-0">
-                          {idx + 1}
-                        </span>
-                        <input
-                          type="text"
-                          value={item}
-                          onChange={(e) => {
-                            const updated = [...paymentSchedule];
-                            updated[idx] = e.target.value;
-                            setPaymentSchedule(updated);
-                          }}
-                          className="flex-1 bg-white border border-gray-200 rounded px-2.5 py-1 text-[11px] text-slate-800 focus:outline-none focus:border-[#168A45]"
-                        />
-                        <button
-                          type="button"
-                          disabled={paymentSchedule.length <= 1}
-                          onClick={() => {
-                            setPaymentSchedule(paymentSchedule.filter((_, i) => i !== idx));
-                          }}
-                          className="p-1 text-slate-400 hover:text-red-500 disabled:opacity-20"
-                          title="Remove milestone"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
+                        return (
+                          <div
+                            key={idx}
+                            className="flex items-center gap-2 bg-[#F4F6F5] border border-gray-200 rounded-md px-2.5 py-1.5"
+                          >
+                            <span className="w-5 h-5 rounded-full bg-[#19866E]/15 text-[#0E4D40] text-[10px] font-black flex items-center justify-center shrink-0">
+                              {idx + 1}
+                            </span>
+
+                            {isEditing ? (
+                              <>
+                                <input
+                                  type="text"
+                                  autoFocus
+                                  value={editingScheduleText}
+                                  onChange={(e) => setEditingScheduleText(e.target.value)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      e.preventDefault();
+                                      if (editingScheduleText.trim()) {
+                                        const updated = [...paymentSchedule];
+                                        updated[idx] = editingScheduleText.trim();
+                                        setPaymentSchedule(updated);
+                                        setEditingScheduleIdx(null);
+                                        setEditingScheduleText('');
+                                      }
+                                    } else if (e.key === 'Escape') {
+                                      setEditingScheduleIdx(null);
+                                      setEditingScheduleText('');
+                                    }
+                                  }}
+                                  className="flex-1 bg-white border border-[#19866E] rounded px-2 py-1 text-[11px] text-slate-800 focus:outline-none"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (editingScheduleText.trim()) {
+                                      const updated = [...paymentSchedule];
+                                      updated[idx] = editingScheduleText.trim();
+                                      setPaymentSchedule(updated);
+                                      setEditingScheduleIdx(null);
+                                      setEditingScheduleText('');
+                                    }
+                                  }}
+                                  className="p-1 text-[#19866E] hover:bg-[#E6F4F0] rounded transition cursor-pointer"
+                                  title="Save milestone"
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setEditingScheduleIdx(null);
+                                    setEditingScheduleText('');
+                                  }}
+                                  className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 rounded transition cursor-pointer"
+                                  title="Cancel edit"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              </>
+                            ) : (
+                              <>
+                                <div className="flex-1 min-w-0 flex items-center gap-2">
+                                  <span className="text-[11px] text-slate-800 truncate" title={item}>
+                                    {item}
+                                  </span>
+                                  {isDefaultItem && (
+                                    <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide rounded bg-[#E6F4F0] text-[#0E4D40] border border-[#19866E]/25 shrink-0">
+                                      Default
+                                    </span>
+                                  )}
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setEditingScheduleIdx(idx);
+                                    setEditingScheduleText(item);
+                                  }}
+                                  className="p-1 text-slate-400 hover:text-[#19866E] hover:bg-[#E6F4F0] rounded transition cursor-pointer"
+                                  title="Edit milestone"
+                                >
+                                  <Pencil className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setPaymentSchedule(paymentSchedule.filter((_, i) => i !== idx));
+                                    if (editingScheduleIdx === idx) {
+                                      setEditingScheduleIdx(null);
+                                      setEditingScheduleText('');
+                                    } else if (editingScheduleIdx !== null && editingScheduleIdx > idx) {
+                                      setEditingScheduleIdx(editingScheduleIdx - 1);
+                                    }
+                                  }}
+                                  className="p-1 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded transition cursor-pointer"
+                                  title="Delete milestone"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {/* Add custom schedule milestone */}
                   <div className="flex items-center gap-2 pt-1">
@@ -1536,7 +1615,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                           }
                         }
                       }}
-                      className="flex-1 bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                      className="flex-1 bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                     />
                     <button
                       type="button"
@@ -1546,15 +1625,19 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                           setNewCustomScheduleItem('');
                         }
                       }}
-                      className="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded flex items-center gap-1 transition"
+                      className="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded flex items-center gap-1 transition cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       <span>Add Milestone</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => setPaymentSchedule([...DEFAULT_PAYMENT_SCHEDULE])}
-                      className="px-2.5 py-1 text-[11px] font-semibold text-slate-500 hover:text-[#168A45] flex items-center gap-1 transition"
+                      onClick={() => {
+                        setPaymentSchedule([...DEFAULT_PAYMENT_SCHEDULE]);
+                        setEditingScheduleIdx(null);
+                        setEditingScheduleText('');
+                      }}
+                      className="px-2.5 py-1 text-[11px] font-semibold text-slate-500 hover:text-[#19866E] flex items-center gap-1 transition cursor-pointer"
                       title="Reset Payment Schedule to Default"
                     >
                       <RotateCcw className="w-3 h-3" />
@@ -1601,7 +1684,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                             updated[idx] = e.target.value;
                             setPaymentTerms(updated);
                           }}
-                          className="flex-1 bg-[#F7FAF8] border border-gray-200 rounded px-2.5 py-1 text-[11px] text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                          className="flex-1 bg-[#F4F6F5] border border-gray-200 rounded px-2.5 py-1 text-[11px] text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                         />
                         <button
                           type="button"
@@ -1634,7 +1717,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                           }
                         }
                       }}
-                      className="flex-1 bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                      className="flex-1 bg-white border border-gray-200 rounded px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                     />
                     <button
                       type="button"
@@ -1665,14 +1748,14 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
               placeholder="e.g. Includes free RFID cards for 1st batch, payment in 2 installments"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+              className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
             />
           </div>
 
           {/* Action Buttons */}
           <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
             <div className="text-xs text-slate-500">
-              Primary Plan: <strong className="text-slate-800">{pricingItems.find((p) => p.isPrimary)?.pricingType || 'School Premium'}</strong> • Total Value: <strong className="text-[#0B5D2A]">{formatINR(pricingItems.find((p) => p.isPrimary)?.totalAmount || (studentCount * 150))}</strong>
+              Primary Plan: <strong className="text-slate-800">{pricingItems.find((p) => p.isPrimary)?.pricingType || 'School Premium'}</strong> • Total Value: <strong className="text-[#0E4D40]">{formatINR(pricingItems.find((p) => p.isPrimary)?.totalAmount || (studentCount * 150))}</strong>
             </div>
 
             <div className="flex items-center space-x-3">
@@ -1685,7 +1768,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-6 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-lg shadow-xs flex items-center space-x-1.5 transition-all active:scale-98"
+                className="px-6 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-lg shadow-xs flex items-center space-x-1.5 transition-all active:scale-98"
               >
                 <span>
                   {editingProposal
@@ -1724,7 +1807,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
           <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl p-6 border border-gray-200 space-y-4 my-6">
             <div className="flex items-center justify-between pb-3 border-b border-gray-200">
               <div className="flex items-center space-x-2">
-                <div className="w-9 h-9 rounded-xl bg-[#168A45] text-white flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-[#19866E] text-white flex items-center justify-center shadow-xs">
                   <FileSignature className="w-5 h-5" />
                 </div>
                 <div>
@@ -1756,7 +1839,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   placeholder="e.g. CBSE 3-Year Special Institutional ERP Package"
                   value={newTemplateName}
                   onChange={(e) => setNewTemplateName(e.target.value)}
-                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-[#19866E]"
                 />
               </div>
 
@@ -1770,7 +1853,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                     placeholder="e.g. TMPL-CBSE-3Y"
                     value={newTemplateCode}
                     onChange={(e) => setNewTemplateCode(e.target.value)}
-                    className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 focus:bg-white focus:outline-none focus:border-[#168A45]"
+                    className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 focus:bg-white focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
                 <div>
@@ -1800,7 +1883,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   placeholder="Describe the target institutions and agreement terms covered..."
                   value={newTemplateDescription}
                   onChange={(e) => setNewTemplateDescription(e.target.value)}
-                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-[#19866E]"
                 />
               </div>
 
@@ -1823,7 +1906,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                   type="checkbox"
                   checked={newTemplateIsDefault}
                   onChange={(e) => setNewTemplateIsDefault(e.target.checked)}
-                  className="rounded text-[#168A45] focus:ring-[#168A45]"
+                  className="rounded text-[#19866E] focus:ring-[#19866E]"
                 />
                 <span className="text-xs font-medium text-slate-700">
                   Set this as system default template for future proposals
@@ -1840,7 +1923,7 @@ export const CreateProposalModal: React.FC<CreateProposalModalProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-xs flex items-center space-x-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-xs flex items-center space-x-1.5 cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Save to Template Library</span>

@@ -399,7 +399,7 @@ export const TransactionTraceabilityModal: React.FC<TransactionTraceabilityModal
                   <div
                     className={`absolute -left-[19px] top-1.5 w-4 h-4 rounded-full border-2 bg-white flex items-center justify-center ${
                       isCurrent
-                        ? 'border-[#168A45] ring-4 ring-[#168A45]/20'
+                        ? 'border-[#19866E] ring-4 ring-[#19866E]/20'
                         : isAccounting
                         ? 'border-slate-800'
                         : 'border-blue-500'
@@ -407,7 +407,7 @@ export const TransactionTraceabilityModal: React.FC<TransactionTraceabilityModal
                   >
                     <div
                       className={`w-1.5 h-1.5 rounded-full ${
-                        isCurrent ? 'bg-[#168A45]' : isAccounting ? 'bg-slate-800' : 'bg-blue-500'
+                        isCurrent ? 'bg-[#19866E]' : isAccounting ? 'bg-slate-800' : 'bg-blue-500'
                       }`}
                     />
                   </div>

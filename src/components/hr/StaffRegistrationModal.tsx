@@ -1207,7 +1207,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-[#168A45] shadow-xs shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-[#19866E] shadow-xs shrink-0">
               <User className="w-5 h-5" />
             </div>
             <div>
@@ -1238,7 +1238,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
               onClick={handleDownloadOnboardingPdf}
               disabled={isGeneratingPdf}
               title="Download 10-section staff onboarding application form as PDF"
-              className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-xl shadow-xs cursor-pointer transition-all disabled:opacity-60 text-xs"
+              className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-xl shadow-xs cursor-pointer transition-all disabled:opacity-60 text-xs"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{isGeneratingPdf ? (pdfProgress || 'Exporting...') : 'Download Form (PDF)'}</span>
@@ -1288,7 +1288,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                   onClick={() => setActiveTab(tab.key)}
                   className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all cursor-pointer text-[11px] ${
                     isActive
-                      ? 'bg-[#168A45] text-white shadow-xs'
+                      ? 'bg-[#19866E] text-white shadow-xs'
                       : isPast
                       ? 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                       : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70'
@@ -1634,7 +1634,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                           setCommunicationAddress({ ...permanentAddress });
                         }
                       }}
-                      className="rounded text-[#168A45] focus:ring-emerald-500 w-4 h-4"
+                      className="rounded text-[#19866E] focus:ring-emerald-500 w-4 h-4"
                     />
                     <span>Same as Permanent Address?</span>
                   </label>
@@ -1930,7 +1930,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                             setNewBranchCityInput('');
                             setIsQuickAddBranchOpen(false);
                           }}
-                          className="px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-lg text-xs cursor-pointer shrink-0"
+                          className="px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-lg text-xs cursor-pointer shrink-0"
                         >
                           Save Branch
                         </button>
@@ -2442,7 +2442,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                           type="checkbox"
                           checked={fam.isEmergencyContact}
                           onChange={(e) => handleUpdateFamilyMember(idx, 'isEmergencyContact', e.target.checked)}
-                          className="rounded text-[#168A45] focus:ring-emerald-500 w-4 h-4"
+                          className="rounded text-[#19866E] focus:ring-emerald-500 w-4 h-4"
                         />
                         <span>Designate as Emergency Contact?</span>
                       </label>
@@ -2452,7 +2452,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                           type="checkbox"
                           checked={fam.isDependent}
                           onChange={(e) => handleUpdateFamilyMember(idx, 'isDependent', e.target.checked)}
-                          className="rounded text-[#168A45] focus:ring-emerald-500 w-4 h-4"
+                          className="rounded text-[#19866E] focus:ring-emerald-500 w-4 h-4"
                         />
                         <span>Company Dependent (ESI / Medical Benefit)?</span>
                       </label>
@@ -2963,7 +2963,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsAddingDocModal(!isAddingDocModal)}
-                    className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold cursor-pointer transition-all text-xs shadow-xs"
+                    className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold cursor-pointer transition-all text-xs shadow-xs"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>{isAddingDocModal ? 'Close Form' : 'Attach Document'}</span>
@@ -3092,7 +3092,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                         type="button"
                         onClick={handleAddDocReference}
                         disabled={!newDocName.trim()}
-                        className="flex items-center space-x-1.5 px-4 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold cursor-pointer transition-all text-xs disabled:opacity-50"
+                        className="flex items-center space-x-1.5 px-4 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold cursor-pointer transition-all text-xs disabled:opacity-50"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>Add Document Attachment</span>
@@ -3121,7 +3121,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                           className="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-3 shadow-2xs hover:border-emerald-300 transition-all"
                         >
                           <div className="flex items-start space-x-3 min-w-0 flex-1">
-                            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 text-[#168A45] flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 text-[#19866E] flex items-center justify-center shrink-0 mt-0.5">
                               <FileText className="w-4 h-4" />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -3218,7 +3218,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                     onChange={(e) => setEnableLogin(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#168A45]"></div>
+                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#19866E]"></div>
                 </label>
               </div>
 
@@ -3424,7 +3424,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
               {/* Dedicated Attendance Marking & Leave Request Access */}
               <div className="bg-emerald-50/70 border border-emerald-300 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
                 <div className="flex items-start space-x-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#168A45] text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#19866E] text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
@@ -3459,7 +3459,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer shadow-xs ${
                     assignedModules.includes('Attendance & Leave')
                       ? 'bg-white hover:bg-rose-50 text-rose-700 border border-rose-300'
-                      : 'bg-[#168A45] hover:bg-[#0B5D2A] text-white active:scale-98'
+                      : 'bg-[#19866E] hover:bg-[#0E4D40] text-white active:scale-98'
                   }`}
                 >
                   {assignedModules.includes('Attendance & Leave')
@@ -3610,7 +3610,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
               {/* PDF Export Banner in Verification Tab */}
               <div className="p-4 bg-gradient-to-r from-emerald-50 to-white rounded-2xl border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#168A45] text-white flex items-center justify-center font-bold shrink-0 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-[#19866E] text-white flex items-center justify-center font-bold shrink-0 shadow-xs">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div>
@@ -3624,7 +3624,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                   type="button"
                   onClick={handleDownloadOnboardingPdf}
                   disabled={isGeneratingPdf}
-                  className="flex items-center space-x-2 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-xl shadow-xs cursor-pointer transition-all shrink-0 text-xs disabled:opacity-60"
+                  className="flex items-center space-x-2 px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-xl shadow-xs cursor-pointer transition-all shrink-0 text-xs disabled:opacity-60"
                 >
                   <Download className="w-4 h-4" />
                   <span>{isGeneratingPdf ? (pdfProgress || 'Generating...') : 'Download Form (PDF)'}</span>
@@ -3687,7 +3687,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
               onClick={handleDownloadOnboardingPdf}
               disabled={isGeneratingPdf}
               title="Download entire application form as PDF"
-              className="flex items-center space-x-1.5 px-3.5 py-2 border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#0B5D2A] rounded-xl font-semibold cursor-pointer text-xs disabled:opacity-60 transition-all"
+              className="flex items-center space-x-1.5 px-3.5 py-2 border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#0E4D40] rounded-xl font-semibold cursor-pointer text-xs disabled:opacity-60 transition-all"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{isGeneratingPdf ? (pdfProgress || 'Exporting...') : 'Download PDF Form'}</span>
@@ -3713,7 +3713,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
             <button
               type="button"
               onClick={handleSubmit}
-              className="flex items-center space-x-2 px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold cursor-pointer shadow-sm transition-all text-xs"
+              className="flex items-center space-x-2 px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold cursor-pointer shadow-sm transition-all text-xs"
             >
               <Check className="w-4 h-4" />
               <span>{isEditMode ? 'Update Staff Member' : 'Save & Onboard Staff'}</span>
@@ -3804,7 +3804,7 @@ export const StaffRegistrationModal: React.FC<StaffRegistrationModalProps> = ({
                     setCreatedCredentialsModal(null);
                     onClose();
                   }}
-                  className="flex-1 py-2.5 px-4 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1 shadow-sm transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 px-4 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1 shadow-sm transition-colors cursor-pointer"
                 >
                   <span>Done &amp; Close</span>
                 </button>

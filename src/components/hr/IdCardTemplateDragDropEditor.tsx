@@ -103,7 +103,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
         customValue: 'STAFF IDENTITY CARD',
         fontSize: 10,
         fontWeight: 'bold',
-        color: '#168A45',
+        color: '#19866E',
         textAlign: 'center',
         textTransform: 'uppercase',
         letterSpacing: '0.05em',
@@ -123,8 +123,8 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
         customValue: 'PERMANENT STAFF',
         fontSize: 9,
         fontWeight: 'bold',
-        color: '#0B5D2A',
-        backgroundColor: '#EAF7EF',
+        color: '#0E4D40',
+        backgroundColor: '#E6F4F0',
         borderRadius: 9999,
         textAlign: 'center',
         textTransform: 'uppercase',
@@ -218,7 +218,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
         customPrefix: 'ID: ',
         fontSize: 11,
         fontWeight: 'semibold',
-        color: '#168A45',
+        color: '#19866E',
         textAlign: 'center',
       },
     },
@@ -473,7 +473,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
         width: 84,
         height: 84,
         borderWidth: 3,
-        borderColor: '#168A45',
+        borderColor: '#19866E',
       },
     },
     {
@@ -492,7 +492,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
         width: 84,
         height: 100,
         borderWidth: 3,
-        borderColor: '#168A45',
+        borderColor: '#19866E',
       },
     },
     {
@@ -511,7 +511,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
         width: 84,
         height: 84,
         borderWidth: 3,
-        borderColor: '#168A45',
+        borderColor: '#19866E',
       },
     },
     {
@@ -530,7 +530,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
         width: 60,
         height: 60,
         borderWidth: 2,
-        borderColor: '#0B5D2A',
+        borderColor: '#0E4D40',
       },
     },
   ];
@@ -853,7 +853,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
           {onSave && (
             <button
               onClick={onSave}
-              className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold cursor-pointer transition-all shadow-xs"
+              className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold cursor-pointer transition-all shadow-xs"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Save Template</span>
@@ -1389,7 +1389,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
                           <div className="flex items-center space-x-1">
                             <input
                               type="color"
-                              value={selectedField.borderColor || template.photoBorderColor || '#168A45'}
+                              value={selectedField.borderColor || template.photoBorderColor || '#19866E'}
                               onChange={(e) => {
                                 updateField(selectedField.id, { borderColor: e.target.value });
                                 if (selectedField.id === 'photo') {
@@ -1399,7 +1399,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
                               className="w-7 h-7 rounded-md border border-slate-300 cursor-pointer p-0.5"
                             />
                             <span className="font-mono text-[10px] uppercase font-bold text-slate-700">
-                              {selectedField.borderColor || template.photoBorderColor || '#168A45'}
+                              {selectedField.borderColor || template.photoBorderColor || '#19866E'}
                             </span>
                           </div>
                         </div>
@@ -1508,7 +1508,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
                             />
                             {/* Preset swatches */}
                             <div className="flex items-center space-x-1">
-                              {['#0F172A', '#168A45', '#0B5D2A', '#1E3A8A', '#B91C1C', '#FFFFFF'].map(
+                              {['#0F172A', '#19866E', '#0E4D40', '#1E3A8A', '#B91C1C', '#FFFFFF'].map(
                                 (c) => (
                                   <button
                                     key={c}
@@ -1559,7 +1559,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
                               checked={Boolean(selectedField.backgroundColor)}
                               onChange={(e) =>
                                 updateField(selectedField.id, {
-                                  backgroundColor: e.target.checked ? '#EAF7EF' : undefined,
+                                  backgroundColor: e.target.checked ? '#E6F4F0' : undefined,
                                   borderRadius: e.target.checked ? 9999 : undefined,
                                 })
                               }
@@ -1574,7 +1574,7 @@ export const IdCardTemplateDragDropEditor: React.FC<IdCardTemplateDragDropEditor
                             <div className="flex items-center space-x-2">
                               <input
                                 type="color"
-                                value={selectedField.backgroundColor || '#EAF7EF'}
+                                value={selectedField.backgroundColor || '#E6F4F0'}
                                 onChange={(e) =>
                                   updateField(selectedField.id, { backgroundColor: e.target.value })
                                 }

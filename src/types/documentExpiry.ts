@@ -227,8 +227,8 @@ export function getUrgencyBadge(urgency: UrgencyLevel, days: number): {
     case 'renewed':
       return {
         label: 'Renewed',
-        badgeClass: 'bg-emerald-50 text-[#0B5D2A] border-emerald-200',
-        dotColor: 'bg-[#168A45]',
+        badgeClass: 'bg-emerald-50 text-[#0E4D40] border-emerald-200',
+        dotColor: 'bg-[#19866E]',
         iconName: 'CheckCircle2',
       };
     case 'active':

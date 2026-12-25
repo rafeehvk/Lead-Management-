@@ -72,7 +72,7 @@ export const AssetOverviewView: React.FC<AssetOverviewViewProps> = ({
       {/* 1. Quick Action Bar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center space-x-2">
-          <div className="w-9 h-9 rounded-xl bg-[#EAF7EF] text-[#0B5D2A] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[#E6F4F0] text-[#0E4D40] flex items-center justify-center">
             <Package className="w-5 h-5" />
           </div>
           <div>
@@ -85,7 +85,7 @@ export const AssetOverviewView: React.FC<AssetOverviewViewProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={onOpenCreateAsset}
-            className="px-3 py-1.5 text-xs font-bold text-white bg-[#168A45] hover:bg-[#0B5D2A] rounded-lg shadow-2xs flex items-center space-x-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold text-white bg-[#19866E] hover:bg-[#0E4D40] rounded-lg shadow-2xs flex items-center space-x-1.5 transition-colors cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Asset</span>
@@ -144,7 +144,7 @@ export const AssetOverviewView: React.FC<AssetOverviewViewProps> = ({
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 uppercase">Total Inventory</span>
-            <div className="w-7 h-7 rounded-lg bg-[#EAF7EF] text-[#0B5D2A] flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-[#E6F4F0] text-[#0E4D40] flex items-center justify-center">
               <Package className="w-3.5 h-3.5" />
             </div>
           </div>
@@ -467,7 +467,7 @@ export const AssetOverviewView: React.FC<AssetOverviewViewProps> = ({
                     <tr
                       key={cat.id}
                       onClick={() => onNavigateToTab('register', { category: cat.name })}
-                      className="hover:bg-[#F7FAF8] cursor-pointer group"
+                      className="hover:bg-[#F4F6F5] cursor-pointer group"
                     >
                       <td className="py-2.5 font-bold text-slate-800 group-hover:text-emerald-800">
                         {cat.name}

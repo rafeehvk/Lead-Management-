@@ -29,13 +29,13 @@ export const getStatusColorStyles = (status: LeadStatus): { badgeStyles: string;
   switch (status) {
     case 'New':
       return {
-        badgeStyles: 'bg-[#EAF7EF] text-[#0B5D2A] border-[#D9E5DD] hover:border-[#168A45]',
-        dotColor: 'bg-[#168A45]',
+        badgeStyles: 'bg-[#E6F4F0] text-[#0E4D40] border-[#D5E2DE] hover:border-[#19866E]',
+        dotColor: 'bg-[#19866E]',
       };
     case 'Contacted':
       return {
-        badgeStyles: 'bg-emerald-50 text-[#0B5D2A] border-emerald-200 hover:border-emerald-400',
-        dotColor: 'bg-[#168A45]',
+        badgeStyles: 'bg-emerald-50 text-[#0E4D40] border-emerald-200 hover:border-emerald-400',
+        dotColor: 'bg-[#19866E]',
       };
     case 'Follow-up':
       return {
@@ -44,8 +44,8 @@ export const getStatusColorStyles = (status: LeadStatus): { badgeStyles: string;
       };
     case 'Qualified':
       return {
-        badgeStyles: 'bg-[#EAF7EF] text-[#0B5D2A] border-[#D9E5DD] hover:border-[#168A45]',
-        dotColor: 'bg-[#168A45]',
+        badgeStyles: 'bg-[#E6F4F0] text-[#0E4D40] border-[#D5E2DE] hover:border-[#19866E]',
+        dotColor: 'bg-[#19866E]',
       };
     case 'Demo Scheduled':
       return {
@@ -54,18 +54,18 @@ export const getStatusColorStyles = (status: LeadStatus): { badgeStyles: string;
       };
     case 'Demo Completed':
       return {
-        badgeStyles: 'bg-[#EAF7EF] text-[#0B5D2A] border-emerald-300 hover:border-[#0B5D2A]',
-        dotColor: 'bg-[#0B5D2A]',
+        badgeStyles: 'bg-[#E6F4F0] text-[#0E4D40] border-emerald-300 hover:border-[#0E4D40]',
+        dotColor: 'bg-[#0E4D40]',
       };
     case 'Send Proposal':
       return {
-        badgeStyles: 'bg-[#168A45] text-white border-transparent hover:bg-[#0B5D2A]',
+        badgeStyles: 'bg-[#19866E] text-white border-transparent hover:bg-[#0E4D40]',
         dotColor: 'bg-white',
       };
     case 'Proposal Sent':
       return {
-        badgeStyles: 'bg-[#EAF7EF] text-[#0B5D2A] border-[#168A45] hover:border-[#0B5D2A]',
-        dotColor: 'bg-[#168A45]',
+        badgeStyles: 'bg-[#E6F4F0] text-[#0E4D40] border-[#19866E] hover:border-[#0E4D40]',
+        dotColor: 'bg-[#19866E]',
       };
     case 'Negotiation':
       return {
@@ -74,7 +74,7 @@ export const getStatusColorStyles = (status: LeadStatus): { badgeStyles: string;
       };
     case 'Won':
       return {
-        badgeStyles: 'bg-[#0B5D2A] text-white border-transparent hover:bg-emerald-900',
+        badgeStyles: 'bg-[#0E4D40] text-white border-transparent hover:bg-emerald-900',
         dotColor: 'bg-white',
       };
     case 'Lost':
@@ -134,7 +134,7 @@ export const StatusDropdown: React.FC<StatusDropdownProps> = ({
           e.stopPropagation();
           onChange(e.target.value as LeadStatus);
         }}
-        className={`appearance-none cursor-pointer border rounded-full font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#168A45]/40 active:scale-98 shadow-2xs pr-6 ${
+        className={`appearance-none cursor-pointer border rounded-full font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#19866E]/40 active:scale-98 shadow-2xs pr-6 ${
           isSmall ? 'text-xs pl-5.5 py-1' : 'text-sm pl-6 py-1.5'
         } ${badgeStyles}`}
         title="Click to change lead pipeline status"

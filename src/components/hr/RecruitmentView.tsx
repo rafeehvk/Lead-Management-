@@ -1054,13 +1054,47 @@ ${
     setOfferForm({ ...offerForm, deductionItems: newItems, deductions: total });
   };
 
+  // Helper: today's date in YYYY-MM-DD (local)
+  const getTodayIsoDate = () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  // Helper: auto-generate next non-colliding Position Code (e.g. POS-2026-001)
+  const generateNextPositionCode = (existing: Position[]) => {
+    const currentYear = new Date().getFullYear();
+    const prefix = `POS-${currentYear}-`;
+    const regex = new RegExp(`^POS-${currentYear}-(\\d+)$`);
+    let maxSeq = 0;
+
+    existing.forEach((p) => {
+      [p.code, p.id].forEach((val) => {
+        if (!val) return;
+        const match = val.trim().match(regex);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (!isNaN(num) && num > maxSeq) {
+            maxSeq = num;
+          }
+        }
+      });
+    });
+
+    return `${prefix}${String(maxSeq + 1).padStart(3, '0')}`;
+  };
+
   // Position Handlers
   const handleOpenCreatePosition = () => {
+    const autoCode = generateNextPositionCode(positions);
+    const today = getTodayIsoDate();
     setEditingPosId(null);
     setNewReqBullet('');
     setPosForm({
       name: '',
-      code: `POS-2026-${String(positions.length + 1).padStart(3, '0')}`,
+      code: autoCode,
       division: 'Operations Division',
       department: 'Operations',
       vacancies: 1,
@@ -1082,6 +1116,7 @@ ${
       skills: ['Operations Management', 'Team Coordination'],
       salaryRange: { min: 30000, max: 45000, currency: 'INR' },
       jobLocation: 'Kochi Corporate HQ',
+      createdDate: today,
       closingDate: new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0],
       status: 'Open',
     });
@@ -1093,6 +1128,7 @@ ${
     setNewReqBullet('');
     setPosForm({
       ...pos,
+      createdDate: pos.createdDate || getTodayIsoDate(),
       requirements:
         pos.requirements && pos.requirements.length > 0
           ? [...pos.requirements]
@@ -1255,7 +1291,7 @@ ${
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B5D2A] bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0E4D40] bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
               HR Module
             </span>
             <span className="text-slate-300">•</span>
@@ -1277,11 +1313,11 @@ ${
             onClick={() => handleSelectSubTab('positions')}
             className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeSubTab === 'positions'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <Briefcase className="w-4 h-4 text-[#168A45]" />
+            <Briefcase className="w-4 h-4 text-[#19866E]" />
             <span>Positions ({positions.length})</span>
           </button>
 
@@ -1289,11 +1325,11 @@ ${
             onClick={() => handleSelectSubTab('applicants')}
             className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeSubTab === 'applicants'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <Users className="w-4 h-4 text-[#168A45]" />
+            <Users className="w-4 h-4 text-[#19866E]" />
             <span>Applicants ({applicants.length})</span>
           </button>
 
@@ -1301,11 +1337,11 @@ ${
             onClick={() => handleSelectSubTab('interview')}
             className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeSubTab === 'interview'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <CalendarCheck className="w-4 h-4 text-[#168A45]" />
+            <CalendarCheck className="w-4 h-4 text-[#19866E]" />
             <span>Interview Management ({interviews.length})</span>
           </button>
 
@@ -1313,11 +1349,11 @@ ${
             onClick={() => handleSelectSubTab('offers')}
             className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeSubTab === 'offers'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <FileText className="w-4 h-4 text-[#168A45]" />
+            <FileText className="w-4 h-4 text-[#19866E]" />
             <span>Offer Letters ({offerLetters.length})</span>
           </button>
 
@@ -1325,11 +1361,11 @@ ${
             onClick={() => handleSelectSubTab('appointments')}
             className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeSubTab === 'appointments'
-                ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] shadow-2xs'
+                ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <FileCheck2 className="w-4 h-4 text-[#168A45]" />
+            <FileCheck2 className="w-4 h-4 text-[#19866E]" />
             <span>Appointment Letters ({appointmentLetters.length})</span>
           </button>
         </div>
@@ -1348,7 +1384,7 @@ ${
               </button>
               <button
                 onClick={handleOpenCreatePosition}
-                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Create Position</span>
@@ -1360,7 +1396,7 @@ ${
             <div className="flex items-center space-x-2">
               <button
                 onClick={() => handleOpenAddApplicantForPosition(positionFilter !== 'All' ? positions.find(p => p.id === positionFilter) : undefined)}
-                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>+ Add Applicant</span>
@@ -1403,7 +1439,7 @@ ${
                 });
                 setIsScheduleIntOpen(true);
               }}
-              className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+              className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4" />
               <span>Schedule Interview</span>
@@ -1741,7 +1777,7 @@ ${
                         {stageApplicants.map((app) => (
                           <div
                             key={app.id}
-                            className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs hover:border-[#168A45] hover:shadow-xs transition-all text-xs"
+                            className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs hover:border-[#19866E] hover:shadow-xs transition-all text-xs"
                           >
                             <div className="flex items-start justify-between">
                               <div>
@@ -1878,7 +1914,7 @@ ${
                                       onConvertApplicantToStaff(app.id, matchingAppt?.id);
                                     }}
                                     title="Convert this applicant to official Staff directory"
-                                    className="text-[10px] bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold px-2 py-0.5 rounded-md transition-colors flex items-center space-x-1 cursor-pointer shadow-2xs"
+                                    className="text-[10px] bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold px-2 py-0.5 rounded-md transition-colors flex items-center space-x-1 cursor-pointer shadow-2xs"
                                   >
                                     <UserCheck className="w-2.5 h-2.5" />
                                     <span>Convert → Staff</span>
@@ -2105,7 +2141,7 @@ ${
                                   onConvertApplicantToStaff(app.id, matchingAppt?.id);
                                 }}
                                 title="Convert this applicant to official Staff directory"
-                                className="px-2.5 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-[10px] font-bold cursor-pointer transition-all shadow-xs flex items-center space-x-1"
+                                className="px-2.5 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-[10px] font-bold cursor-pointer transition-all shadow-xs flex items-center space-x-1"
                               >
                                 <UserCheck className="w-3 h-3" />
                                 <span>Convert to Staff</span>
@@ -2165,7 +2201,7 @@ ${
                                 positionFilter !== 'All' ? positions.find((p) => p.id === positionFilter) : undefined
                               )
                             }
-                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold cursor-pointer transition-all shadow-2xs"
+                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold cursor-pointer transition-all shadow-2xs"
                           >
                             <UserPlus className="w-3.5 h-3.5" />
                             <span>Add New Applicant</span>
@@ -2280,7 +2316,7 @@ ${
                   const target = applicants.find((a) => ['Selected', 'Offer Sent', 'Offer Accepted'].includes(a.stage)) || applicants[0];
                   handleOpenCreateOffer(target);
                 }}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>+ Generate Offer Letter</span>
@@ -2552,7 +2588,7 @@ ${
                           <button
                             onClick={() => onConvertApplicantToStaff(appt.applicantId, appt.id)}
                             title="Open Onboard New Staff Member with prefilled data from this Appointment Letter"
-                            className="px-2.5 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center space-x-1"
+                            className="px-2.5 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center space-x-1"
                           >
                             <UserCheck className="w-3 h-3" />
                             <span>Convert to Staff</span>
@@ -2728,7 +2764,7 @@ ${
                     setIsViewPosOpen(false);
                     handleOpenAddApplicantForPosition(selectedPositionForView);
                   }}
-                  className="px-4 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl font-bold cursor-pointer transition-all shadow-xs flex items-center space-x-1.5"
+                  className="px-4 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl font-bold cursor-pointer transition-all shadow-xs flex items-center space-x-1.5"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>+ Add Application</span>
@@ -2773,12 +2809,17 @@ ${
               </div>
 
               <div>
-                <label className="font-semibold text-slate-700">Position Code</label>
+                <div className="flex items-center justify-between">
+                  <label className="font-semibold text-slate-700">Position Code</label>
+                  <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
+                    Auto-generated
+                  </span>
+                </div>
                 <input
                   type="text"
-                  value={posForm.code}
-                  onChange={(e) => setPosForm({ ...posForm, code: e.target.value })}
-                  className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-emerald-600"
+                  value={posForm.code || ''}
+                  readOnly
+                  className="w-full mt-1 border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 font-mono font-semibold text-emerald-900 cursor-not-allowed focus:outline-none"
                 />
               </div>
 
@@ -2825,6 +2866,31 @@ ${
               </div>
 
               <div>
+                <label className="font-semibold text-slate-700">Job Location</label>
+                <input
+                  type="text"
+                  value={posForm.jobLocation || 'Kochi Corporate HQ'}
+                  onChange={(e) => setPosForm({ ...posForm, jobLocation: e.target.value })}
+                  className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="font-semibold text-slate-700">Created Date</label>
+                  {!editingPosId && (
+                    <span className="text-[10px] font-semibold text-slate-500">Today</span>
+                  )}
+                </div>
+                <input
+                  type="date"
+                  value={posForm.createdDate || getTodayIsoDate()}
+                  onChange={(e) => setPosForm({ ...posForm, createdDate: e.target.value })}
+                  className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white"
+                />
+              </div>
+
+              <div>
                 <label className="font-semibold text-slate-700">Closing Date</label>
                 <input
                   type="date"
@@ -2834,7 +2900,7 @@ ${
                 />
               </div>
 
-              <div>
+              <div className="md:col-span-2">
                 <label className="font-semibold text-slate-700">Salary Range (₹ Min – Max)</label>
                 <div className="flex items-center space-x-2 mt-1">
                   <input
@@ -2873,16 +2939,6 @@ ${
                     className="w-1/2 border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
-              </div>
-
-              <div>
-                <label className="font-semibold text-slate-700">Job Location</label>
-                <input
-                  type="text"
-                  value={posForm.jobLocation || 'Kochi Corporate HQ'}
-                  onChange={(e) => setPosForm({ ...posForm, jobLocation: e.target.value })}
-                  className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
-                />
               </div>
 
               <div className="md:col-span-2">
@@ -2982,11 +3038,13 @@ ${
                       alert('Please provide a position name');
                       return;
                     }
-                    const newPosId =
-                      editingPosId || posForm.id || `POS-2026-${String(positions.length + 1).padStart(3, '0')}`;
+                    const autoCode = generateNextPositionCode(positions);
+                    const newPosId = editingPosId || posForm.id || autoCode;
                     const fullPos: Partial<Position> = {
                       ...posForm,
                       id: newPosId,
+                      code: posForm.code || newPosId,
+                      createdDate: posForm.createdDate || getTodayIsoDate(),
                       filled: posForm.filled || 0,
                       remainingVacancies: Math.max(0, (posForm.vacancies || 1) - (posForm.filled || 0)),
                     };
@@ -3006,11 +3064,13 @@ ${
                       alert('Please provide a position name');
                       return;
                     }
-                    const newPosId =
-                      editingPosId || posForm.id || `POS-2026-${String(positions.length + 1).padStart(3, '0')}`;
+                    const autoCode = generateNextPositionCode(positions);
+                    const newPosId = editingPosId || posForm.id || autoCode;
                     const fullPos: Partial<Position> = {
                       ...posForm,
                       id: newPosId,
+                      code: posForm.code || newPosId,
+                      createdDate: posForm.createdDate || getTodayIsoDate(),
                       filled: posForm.filled || 0,
                       remainingVacancies: Math.max(0, (posForm.vacancies || 1) - (posForm.filled || 0)),
                     };
@@ -3023,7 +3083,7 @@ ${
                     );
                     setTimeout(() => setToastMessage(null), 6000);
                   }}
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold cursor-pointer"
                 >
                   {editingPosId ? 'Update Position' : 'Create Position'}
                 </button>
@@ -3362,7 +3422,7 @@ ${
               <button
                 type="button"
                 onClick={handleSaveApplicantSubmit}
-                className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold cursor-pointer transition-all shadow-xs flex items-center space-x-1.5"
+                className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold cursor-pointer transition-all shadow-xs flex items-center space-x-1.5"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>{editingApplicantId ? 'Update Application' : 'Save Application'}</span>
@@ -3486,7 +3546,7 @@ ${
                   onScheduleInterview(intForm);
                   setIsScheduleIntOpen(false);
                 }}
-                className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold cursor-pointer"
               >
                 Confirm Schedule
               </button>
@@ -3604,7 +3664,7 @@ ${
                   onSaveInterviewEvaluation(selectedInterviewForEval.id, evalForm);
                   setIsEvaluateIntOpen(false);
                 }}
-                className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold cursor-pointer"
               >
                 Save Evaluation & Decision
               </button>
@@ -3695,7 +3755,7 @@ ${
               <div className="bg-emerald-50/60 border-2 border-emerald-500/40 rounded-2xl p-4 space-y-3 shadow-2xs">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-emerald-200/70">
                   <div className="flex items-center space-x-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#168A45]"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#19866E]"></span>
                     <span className="font-extrabold text-slate-900 text-xs sm:text-sm uppercase tracking-wide">
                       1. Monthly Salary &amp; Compensation Structure
                     </span>
@@ -3709,7 +3769,7 @@ ${
                         onClick={() => setOfferForm({ ...offerForm, basicSalary: amt })}
                         className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                           offerForm.basicSalary === amt
-                            ? 'bg-[#168A45] text-white border-[#0B5D2A]'
+                            ? 'bg-[#19866E] text-white border-[#0E4D40]'
                             : 'bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-100'
                         }`}
                       >
@@ -3739,7 +3799,7 @@ ${
                             basicSalary: e.target.value === '' ? 0 : parseInt(e.target.value, 10) || 0,
                           })
                         }
-                        className="w-full border-2 border-emerald-500/60 focus:border-[#168A45] rounded-xl pl-7 pr-3 py-2 text-slate-900 bg-white font-extrabold text-sm focus:outline-none shadow-2xs"
+                        className="w-full border-2 border-emerald-500/60 focus:border-[#19866E] rounded-xl pl-7 pr-3 py-2 text-slate-900 bg-white font-extrabold text-sm focus:outline-none shadow-2xs"
                       />
                     </div>
                   </div>
@@ -3779,7 +3839,7 @@ ${
                             setOfferForm({ ...offerForm, allowances: val });
                           }
                         }}
-                        className="w-full border border-slate-300 focus:border-[#168A45] rounded-xl pl-7 pr-3 py-2 text-slate-900 bg-white font-bold text-sm focus:outline-none"
+                        className="w-full border border-slate-300 focus:border-[#19866E] rounded-xl pl-7 pr-3 py-2 text-slate-900 bg-white font-bold text-sm focus:outline-none"
                       />
                     </div>
                   </div>
@@ -4180,7 +4240,7 @@ ${
                 <span>•</span>
                 <span>
                   Net Take-Home:{' '}
-                  <strong className="text-[#0B5D2A]">
+                  <strong className="text-[#0E4D40]">
                     ₹{Math.max(
                       0,
                       (offerForm.basicSalary || 0) +
@@ -4239,7 +4299,7 @@ ${
                     }
                     setIsGenerateOfferOpen(false);
                   }}
-                  className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold cursor-pointer transition-all shadow-xs"
+                  className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold cursor-pointer transition-all shadow-xs"
                 >
                   {editingOfferId ? 'Save Changes' : 'Generate & Dispatch Offer'}
                 </button>
@@ -4319,7 +4379,7 @@ ${
                 <div className="p-3 bg-emerald-50/90 border border-emerald-300 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="space-y-0.5">
                     <div className="font-bold text-emerald-950 flex items-center space-x-1.5">
-                      <CheckCircle className="w-4 h-4 text-[#168A45]" />
+                      <CheckCircle className="w-4 h-4 text-[#19866E]" />
                       <span>
                         Linked to Offer Letter <strong>{linkedOffer.offerNumber}</strong> ({linkedOffer.status})
                       </span>
@@ -4346,7 +4406,7 @@ ${
                         workplace: linkedOffer.workLocation || apptForm.workplace,
                       });
                     }}
-                    className="px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-[11px] font-bold transition-all shadow-2xs cursor-pointer shrink-0"
+                    className="px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-[11px] font-bold transition-all shadow-2xs cursor-pointer shrink-0"
                   >
                     Reset Salary as per Offer Letter
                   </button>
@@ -4748,7 +4808,7 @@ ${
                 </span>
                 <span>•</span>
                 <span>
-                  Net Pay: <strong className="text-[#0B5D2A]">₹{apptNetTotal.toLocaleString('en-IN')} / mo</strong>
+                  Net Pay: <strong className="text-[#0E4D40]">₹{apptNetTotal.toLocaleString('en-IN')} / mo</strong>
                 </span>
               </div>
               <div className="flex items-center space-x-2">
@@ -4838,7 +4898,7 @@ ${
                     setIsGenerateApptOpen(false);
                     onConvertApplicantToStaff(selectedApplicantForAppt.id, editingApptId || undefined);
                   }}
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold cursor-pointer transition-all shadow-xs flex items-center space-x-1.5"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold cursor-pointer transition-all shadow-xs flex items-center space-x-1.5"
                 >
                   <UserCheck className="w-4 h-4" />
                   <span>{editingApptId ? 'Save & Convert to Staff' : 'Generate & Convert to Staff'}</span>
@@ -4915,7 +4975,7 @@ ${
                   </button>
                   <button
                     onClick={handleDownloadOfferPdf}
-                    className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
+                    className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download PDF</span>
@@ -5019,7 +5079,7 @@ ${
                     </h2>
                     <p>Your expected date of joining will be:</p>
                     <p className="font-bold text-slate-900 pl-2">
-                      Joining Date: <span className="text-[#0B5D2A]">{joiningDateStr}</span>
+                      Joining Date: <span className="text-[#0E4D40]">{joiningDateStr}</span>
                     </p>
                     <p>
                       You are required to report to <strong className="font-bold text-slate-900">{reportingPerson}</strong> at <strong className="font-bold text-slate-900">{reportingTime}</strong> on your joining date.
@@ -5182,7 +5242,7 @@ ${
                       <div>
                         <span className="font-bold text-slate-800">Less: Total Deductions:</span> ₹{sal.totalDeductions.toLocaleString('en-IN')} / Month
                       </div>
-                      <div className="pt-1.5 border-t border-slate-200 text-sm font-bold text-[#0B5D2A]">
+                      <div className="pt-1.5 border-t border-slate-200 text-sm font-bold text-[#0E4D40]">
                         Estimated Net Salary: ₹{sal.netSalary.toLocaleString('en-IN')} / Month
                       </div>
                       <p className="text-[11px] text-slate-500 pt-1">
@@ -5558,7 +5618,7 @@ ${
                   </button>
                   <button
                     onClick={handleDownloadOfferPdf}
-                    className="flex items-center space-x-1.5 px-4 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
+                    className="flex items-center space-x-1.5 px-4 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download PDF</span>
@@ -5794,7 +5854,7 @@ ${
                       setPreviewAppt(null);
                       onConvertApplicantToStaff(targetAppt.applicantId, targetAppt.id);
                     }}
-                    className="flex items-center space-x-1.5 px-4 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold cursor-pointer shadow-xs"
+                    className="flex items-center space-x-1.5 px-4 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold cursor-pointer shadow-xs"
                   >
                     <UserCheck className="w-3.5 h-3.5" />
                     <span>Convert to Staff</span>

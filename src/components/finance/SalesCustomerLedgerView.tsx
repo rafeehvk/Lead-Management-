@@ -247,13 +247,13 @@ export const SalesCustomerLedgerView: React.FC<SalesCustomerLedgerViewProps> = (
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2.5">
-              <span className="p-2 bg-emerald-50 rounded-xl text-[#0B5D2A] border border-[#D9E5DD]">
+              <span className="p-2 bg-emerald-50 rounded-xl text-[#0E4D40] border border-[#D5E2DE]">
                 <TrendingUp className="w-5 h-5" />
               </span>
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Sales & Accounts Receivable Subledger
               </h1>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                 GST Compliant
               </span>
             </div>
@@ -272,7 +272,7 @@ export const SalesCustomerLedgerView: React.FC<SalesCustomerLedgerViewProps> = (
                 }
                 setIsNewInvoiceOpen(true);
               }}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Create Sales Invoice</span>
@@ -290,7 +290,7 @@ export const SalesCustomerLedgerView: React.FC<SalesCustomerLedgerViewProps> = (
           </div>
           <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100">
             <div className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Total Collections</div>
-            <div className="text-base font-bold font-mono text-[#0B5D2A] mt-0.5">
+            <div className="text-base font-bold font-mono text-[#0E4D40] mt-0.5">
               {formatINR(receivablesSummary.totalCollected)}
             </div>
           </div>
@@ -552,7 +552,7 @@ export const SalesCustomerLedgerView: React.FC<SalesCustomerLedgerViewProps> = (
                           </div>
                         ))}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono font-bold text-[#0B5D2A] text-sm">
+                      <td className="py-3 px-4 text-right font-mono font-bold text-[#0E4D40] text-sm">
                         {formatINR(rec.amount)}
                       </td>
                       <td className="py-3 px-4 text-center">
@@ -637,7 +637,7 @@ export const SalesCustomerLedgerView: React.FC<SalesCustomerLedgerViewProps> = (
                         <td className="py-3 px-4 text-right font-mono font-semibold text-slate-900">
                           {entry.debit > 0 ? formatINR(entry.debit) : '-'}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono font-semibold text-[#0B5D2A]">
+                        <td className="py-3 px-4 text-right font-mono font-semibold text-[#0E4D40]">
                           {entry.credit > 0 ? formatINR(entry.credit) : '-'}
                         </td>
                         <td className="py-3 px-4 text-right font-mono font-bold text-slate-900">
@@ -850,7 +850,7 @@ export const SalesCustomerLedgerView: React.FC<SalesCustomerLedgerViewProps> = (
                       ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
                       : invoiceCreditCheck && invoiceCreditCheck.action === 'Approval'
                       ? 'bg-amber-600 hover:bg-amber-700 text-white'
-                      : 'bg-[#168A45] hover:bg-[#0B5D2A] text-white'
+                      : 'bg-[#19866E] hover:bg-[#0E4D40] text-white'
                   }`}
                 >
                   {invoiceCreditCheck && invoiceCreditCheck.action === 'Approval'
@@ -869,7 +869,7 @@ export const SalesCustomerLedgerView: React.FC<SalesCustomerLedgerViewProps> = (
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div className="flex items-center space-x-2">
-                <span className="p-1.5 bg-emerald-50 rounded-lg text-[#0B5D2A]">
+                <span className="p-1.5 bg-emerald-50 rounded-lg text-[#0E4D40]">
                   <DollarSign className="w-4 h-4" />
                 </span>
                 <h3 className="font-bold text-slate-900 text-base">Record Customer Collection</h3>
@@ -976,7 +976,7 @@ export const SalesCustomerLedgerView: React.FC<SalesCustomerLedgerViewProps> = (
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs"
                 >
                   Confirm Receipt & Settle
                 </button>

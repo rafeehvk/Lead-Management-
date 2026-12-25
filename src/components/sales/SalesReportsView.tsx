@@ -274,7 +274,7 @@ export const SalesReportsView: React.FC<SalesReportsViewProps> = ({
             )}
             <button
               onClick={handleExportCsv}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#168A45] hover:bg-[#0B5D2A] text-white shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#19866E] hover:bg-[#0E4D40] text-white shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>

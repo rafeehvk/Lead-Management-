@@ -213,7 +213,7 @@ export const PrintableVoucherModal: React.FC<PrintableVoucherModalProps> = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className="px-3.5 py-1.5 bg-[#0B5D2A] hover:bg-[#168A45] text-white text-xs font-bold rounded-xl flex items-center space-x-1.5 transition-colors cursor-pointer shadow-xs"
+              className="px-3.5 py-1.5 bg-[#0E4D40] hover:bg-[#19866E] text-white text-xs font-bold rounded-xl flex items-center space-x-1.5 transition-colors cursor-pointer shadow-xs"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print Voucher</span>

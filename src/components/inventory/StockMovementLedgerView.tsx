@@ -179,7 +179,7 @@ export const StockMovementLedgerView: React.FC = () => {
                 if (items.length > 0) setSelectedItemId(items[0].id);
                 setIsAdjustmentModalOpen(true);
               }}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Record Stock Adjustment</span>
@@ -205,9 +205,9 @@ export const StockMovementLedgerView: React.FC = () => {
               <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">
                 Inward Transactions
               </span>
-              <ArrowDownLeft className="w-4 h-4 text-[#168A45]" />
+              <ArrowDownLeft className="w-4 h-4 text-[#19866E]" />
             </div>
-            <div className="text-xl font-extrabold font-mono text-[#0B5D2A] mt-1.5">
+            <div className="text-xl font-extrabold font-mono text-[#0E4D40] mt-1.5">
               {movementStats.inwardCount}
             </div>
             <p className="text-[11px] text-emerald-700/80 mt-1">Procurements & Returns</p>
@@ -338,7 +338,7 @@ export const StockMovementLedgerView: React.FC = () => {
                           }`}
                         >
                           {isInward ? (
-                            <ArrowDownLeft className="w-3 h-3 text-[#168A45]" />
+                            <ArrowDownLeft className="w-3 h-3 text-[#19866E]" />
                           ) : (
                             <ArrowUpRight className="w-3 h-3 text-blue-600" />
                           )}
@@ -348,7 +348,7 @@ export const StockMovementLedgerView: React.FC = () => {
                       <td className="py-3 px-4 text-right font-mono whitespace-nowrap">
                         <span
                           className={`font-bold ${
-                            isInward ? 'text-[#0B5D2A]' : 'text-slate-800'
+                            isInward ? 'text-[#0E4D40]' : 'text-slate-800'
                           }`}
                         >
                           {isInward ? '+' : '-'}
@@ -439,7 +439,7 @@ export const StockMovementLedgerView: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-slate-500">Unit Cost:</span>{' '}
-                    <span className="font-bold text-[#0B5D2A]">{formatINR(activeSelectedItem.purchasePrice)}</span>
+                    <span className="font-bold text-[#0E4D40]">{formatINR(activeSelectedItem.purchasePrice)}</span>
                   </div>
                 </div>
               )}
@@ -507,7 +507,7 @@ export const StockMovementLedgerView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
                 >
                   Confirm Adjustment
                 </button>

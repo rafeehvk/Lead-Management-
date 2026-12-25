@@ -465,7 +465,7 @@ export const UserMonthlyAttendanceHeatmap: React.FC<UserMonthlyAttendanceHeatmap
               <button
                 type="button"
                 onClick={() => onApplyLeave(staffMember?.id)}
-                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 <CalendarCheck className="w-3.5 h-3.5" />
                 <span>Apply Leave</span>
@@ -607,7 +607,7 @@ export const UserMonthlyAttendanceHeatmap: React.FC<UserMonthlyAttendanceHeatmap
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
-            <CalendarIcon className="w-4 h-4 text-[#168A45]" />
+            <CalendarIcon className="w-4 h-4 text-[#19866E]" />
             <h4 className="text-sm font-bold text-slate-800">
               {monthLabel} Attendance Heatmap
             </h4>

@@ -91,7 +91,7 @@ export const RenewalsHistoryTab: React.FC<RenewalsHistoryTabProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-2xs">
           <span className="text-slate-400 text-xs font-medium block">Total Renewal Audits Logged</span>
-          <div className="text-2xl font-black text-[#0B5D2A] tracking-tight mt-0.5">
+          <div className="text-2xl font-black text-[#0E4D40] tracking-tight mt-0.5">
             {allRenewalRecords.length} Transactions
           </div>
           <span className="text-[11px] text-slate-500">
@@ -226,7 +226,7 @@ export const RenewalsHistoryTab: React.FC<RenewalsHistoryTabProps> = ({
                       <td className="px-4 py-3.5 font-mono text-[11px] text-emerald-900 bg-emerald-50/30 whitespace-nowrap">
                         <span className="font-bold">{record.newStartDate}</span>
                         <span className="text-emerald-600 mx-1">→</span>
-                        <span className="font-black text-[#0B5D2A]">{record.newExpiryDate}</span>
+                        <span className="font-black text-[#0E4D40]">{record.newExpiryDate}</span>
                       </td>
 
                       <td className="px-4 py-3.5 font-mono text-xs whitespace-nowrap">

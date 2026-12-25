@@ -403,7 +403,7 @@ export const AdvanceAdjustmentModal: React.FC<AdvanceAdjustmentModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting || totalAllocated <= 0 || totalAllocated > unadjustedAmount}
-              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#168A45] hover:bg-[#0B5D2A] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#19866E] hover:bg-[#0E4D40] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer"
             >
               <span>Confirm & Post Adjustment ({formatINR(totalAllocated)})</span>
               <ArrowRight className="w-4 h-4" />

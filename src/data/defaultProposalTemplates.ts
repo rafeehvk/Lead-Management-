@@ -51,7 +51,6 @@ export const DEFAULT_PROPOSAL_TEMPLATES: ProposalTemplate[] = [
       specialPriceLabel: 'Institute Subscription (Special Price)',
       paymentSchedule: [
         'Registration fee at the time of registration',
-        'Balance 60% after students onboarding, after two months balance 40% will pay.',
       ],
       paymentTerms: [
         'Registration Fee will be included in the Trial Price and will be deducted from it.',
@@ -66,7 +65,7 @@ export const DEFAULT_PROPOSAL_TEMPLATES: ProposalTemplate[] = [
         'We hereby acknowledge that we have received and reviewed the proposal issued by Casbiro Solutions Private Limited (MYSAR) and understand the scope of work, deliverables, pricing, payment terms, and conditions mentioned herein.\n\nBy signing below, we confirm our acceptance of the proposal and authorize Casbiro Solutions Private Limited (MYSAR) to proceed with the proposed services, subject to the terms and conditions stated in this proposal.',
       clientDesignation: 'Principal / Authorized Signatory',
       companyAuthorizedPerson: 'Sakeer Ali V',
-      companyDesignation: 'Director & Authorized Signatory',
+      companyDesignation: 'Sales & Marketing Manager',
     },
   },
   {
@@ -121,7 +120,7 @@ export const DEFAULT_PROPOSAL_TEMPLATES: ProposalTemplate[] = [
         'The school administration confirms designation of MYSAR as its authorized digital campus platform and agrees to facilitate parent onboarding without financial liability on the institution.',
       clientDesignation: 'Principal / School Administrator',
       companyAuthorizedPerson: 'Sakeer Ali V',
-      companyDesignation: 'Director & Authorized Signatory',
+      companyDesignation: 'Sales & Marketing Manager',
     },
   },
   {
@@ -178,7 +177,7 @@ export const DEFAULT_PROPOSAL_TEMPLATES: ProposalTemplate[] = [
         'The institution authorizes delivery of gate hardware, card fabrication, and campus infrastructure setup as outlined in the smart campus specification document.',
       clientDesignation: 'Chairman / Managing Trustee',
       companyAuthorizedPerson: 'Sakeer Ali V',
-      companyDesignation: 'Director & Authorized Signatory',
+      companyDesignation: 'Sales & Marketing Manager',
     },
   },
   {
@@ -225,7 +224,7 @@ export const DEFAULT_PROPOSAL_TEMPLATES: ProposalTemplate[] = [
         'The academic governing council acknowledges receipt of technical specifications and approves procurement under the institutional digital modernization allocation.',
       clientDesignation: 'Principal / Registrar / Dean',
       companyAuthorizedPerson: 'Sakeer Ali V',
-      companyDesignation: 'Director & Authorized Signatory',
+      companyDesignation: 'Sales & Marketing Manager',
     },
   },
 ];

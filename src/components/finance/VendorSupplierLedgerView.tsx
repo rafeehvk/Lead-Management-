@@ -465,7 +465,7 @@ export const VendorSupplierLedgerView: React.FC<VendorSupplierLedgerViewProps> =
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Vendor & Supplier Subledger (AP)
               </h1>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                 Real-Time GL Integrated
               </span>
             </div>
@@ -481,7 +481,7 @@ export const VendorSupplierLedgerView: React.FC<VendorSupplierLedgerViewProps> =
               type="button"
               id="btn-settle-payable"
               onClick={() => setIsRecordPaymentOpen(true)}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
             >
               <DollarSign className="w-4 h-4" />
               <span>Settle Payable / Disburse</span>
@@ -638,17 +638,17 @@ export const VendorSupplierLedgerView: React.FC<VendorSupplierLedgerViewProps> =
             {/* Historical Disbursements YTD Card */}
             <div className="p-4 rounded-xl bg-emerald-50/40 border border-emerald-100">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#0B5D2A]">Disbursed Settlements YTD</span>
-                <span className="p-1.5 rounded-lg bg-emerald-100 text-[#168A45]">
+                <span className="text-xs font-semibold text-[#0E4D40]">Disbursed Settlements YTD</span>
+                <span className="p-1.5 rounded-lg bg-emerald-100 text-[#19866E]">
                   <CheckCircle2 className="w-4 h-4" />
                 </span>
               </div>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-2xl font-bold text-[#0B5D2A]">
+                <span className="text-2xl font-bold text-[#0E4D40]">
                   {formatINR(vendorPayments.reduce((s, p) => s + p.amount, 0))}
                 </span>
               </div>
-              <div className="mt-2 text-[11px] text-[#0B5D2A] flex items-center justify-between">
+              <div className="mt-2 text-[11px] text-[#0E4D40] flex items-center justify-between">
                 <span>Vouchers: {vendorPayments.length}</span>
                 <span>TDS Withheld: {formatINR(vendorPayments.reduce((s, p) => s + (p.tdsAmount || 0), 0))}</span>
               </div>
@@ -1242,7 +1242,7 @@ export const VendorSupplierLedgerView: React.FC<VendorSupplierLedgerViewProps> =
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
                 >
                   Post Bill & Journal Entry
                 </button>
@@ -1258,7 +1258,7 @@ export const VendorSupplierLedgerView: React.FC<VendorSupplierLedgerViewProps> =
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-200">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div className="flex items-center space-x-2">
-                <span className="p-1.5 bg-emerald-50 rounded-lg text-[#168A45]">
+                <span className="p-1.5 bg-emerald-50 rounded-lg text-[#19866E]">
                   <DollarSign className="w-4 h-4" />
                 </span>
                 <h3 className="font-bold text-slate-900 text-base">Settle Payable / Disburse Payment</h3>
@@ -1325,7 +1325,7 @@ export const VendorSupplierLedgerView: React.FC<VendorSupplierLedgerViewProps> =
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#0B5D2A] font-semibold">Net Disbursed to Vendor: </span>
+                    <span className="text-[#0E4D40] font-semibold">Net Disbursed to Vendor: </span>
                     <span className="font-mono font-bold text-emerald-800">
                       {formatINR(
                         parseFloat(paymentForm.amount) -
@@ -1447,7 +1447,7 @@ export const VendorSupplierLedgerView: React.FC<VendorSupplierLedgerViewProps> =
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
                 >
                   Disburse & Write Journal Entry
                 </button>

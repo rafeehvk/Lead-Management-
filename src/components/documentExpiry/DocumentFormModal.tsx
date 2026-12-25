@@ -369,8 +369,8 @@ export const DocumentFormModal: React.FC<DocumentFormModalProps> = ({
           {/* Section 2: Validity Period & Quick Add */}
           <div className="p-4 bg-emerald-50/40 border border-emerald-200/70 rounded-xl space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-[#0B5D2A] text-xs flex items-center space-x-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#168A45]" />
+              <span className="font-bold text-[#0E4D40] text-xs flex items-center space-x-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#19866E]" />
                 <span>2. Validity Period</span>
               </span>
 
@@ -380,28 +380,28 @@ export const DocumentFormModal: React.FC<DocumentFormModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleQuickDuration(6, 'months')}
-                  className="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#0B5D2A] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
+                  className="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#0E4D40] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
                 >
                   +6 Mos
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickDuration(1, 'years')}
-                  className="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#0B5D2A] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
+                  className="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#0E4D40] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
                 >
                   +1 Year
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickDuration(2, 'years')}
-                  className="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#0B5D2A] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
+                  className="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#0E4D40] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
                 >
                   +2 Yrs
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickDuration(3, 'years')}
-                  className="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#0B5D2A] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
+                  className="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#0E4D40] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
                 >
                   +3 Yrs
                 </button>
@@ -650,7 +650,7 @@ export const DocumentFormModal: React.FC<DocumentFormModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 text-xs font-bold text-white bg-[#168A45] hover:bg-[#0B5D2A] rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer"
+              className="px-5 py-2 text-xs font-bold text-white bg-[#19866E] hover:bg-[#0E4D40] rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer"
             >
               {editDocument ? 'Update Document' : 'Save Document & Arm Reminders'}
             </button>

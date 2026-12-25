@@ -406,7 +406,7 @@ export const DEFAULT_PROPOSAL_CONTENT: ProposalContentConfig = {
   clientSignatoryDesignation: 'Principal / Chairman / Authorized Trustee',
   companySignatoryLabel: 'Authorized Signatory',
   companySignatoryName: 'Sakeer Ali V',
-  companySignatoryDesignation: 'Director & Authorized Signatory',
+  companySignatoryDesignation: 'Sales & Marketing Manager',
 
   // Default Proposal Theme Custom Print/PDF Header & Footer
   proposalTheme: {
@@ -418,7 +418,7 @@ export const DEFAULT_PROPOSAL_CONTENT: ProposalContentConfig = {
     printFooterSubtext: 'Official Printed / PDF Copy • Valid for 30 Days • www.mysar.in',
     showHeaderOnCoverPage: false,
     showFooterOnCoverPage: true,
-    accentColor: '#168A45',
+    accentColor: '#19866E',
   },
 };
 

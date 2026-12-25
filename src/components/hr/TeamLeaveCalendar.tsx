@@ -588,7 +588,7 @@ export const TeamLeaveCalendar: React.FC<TeamLeaveCalendarProps> = ({
             </div>
 
             <h2 className="text-base font-bold text-slate-900 ml-1 flex items-center gap-2">
-              <CalendarIcon className="w-4 h-4 text-[#168A45]" />
+              <CalendarIcon className="w-4 h-4 text-[#19866E]" />
               <span>{monthName}</span>
             </h2>
           </div>
@@ -624,7 +624,7 @@ export const TeamLeaveCalendar: React.FC<TeamLeaveCalendarProps> = ({
               <button
                 type="button"
                 onClick={() => onApplyLeave()}
-                className="px-3 py-1.5 rounded-xl bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold text-xs flex items-center space-x-1.5 shadow-xs transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold text-xs flex items-center space-x-1.5 shadow-xs transition-all cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Apply Leave</span>
@@ -949,7 +949,7 @@ export const TeamLeaveCalendar: React.FC<TeamLeaveCalendarProps> = ({
       <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-[#168A45]" />
+            <Layers className="w-3.5 h-3.5 text-[#19866E]" />
             Leave Type Legend:
           </span>
           <div className="flex flex-wrap items-center gap-2">

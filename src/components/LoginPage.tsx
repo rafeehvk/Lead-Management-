@@ -270,7 +270,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   }
 
   const inputCls =
-    'w-full rounded-lg border border-[#C0C9C0] dark:border-[#404942] bg-white dark:bg-[#1C211F] text-sm text-[#181D1B] dark:text-[#DFE4E0] placeholder:text-[#707971] dark:placeholder:text-[#8A938B] focus:outline-none focus:border-[#0E4D40] dark:focus:border-[#95D4AC] focus:ring-1 focus:ring-[#0E4D40] dark:focus:ring-[#95D4AC] transition-colors';
+    'w-full rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] bg-white dark:bg-[#1C211F] text-sm text-[#17211F] dark:text-[#DFE4E0] placeholder:text-[#707971] dark:placeholder:text-[#8A938B] focus:outline-none focus:border-[#0E4D40] dark:focus:border-[#95D4AC] focus:ring-1 focus:ring-[#0E4D40] dark:focus:ring-[#95D4AC] transition-colors';
 
   const featureCards: {
     title: string;
@@ -306,9 +306,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
   return (
     <div className={isDark ? 'dark' : ''}>
-      <div className="min-h-screen flex flex-col bg-[#0E4D40] dark:bg-[#0F1412] text-[#181D1B] dark:text-[#DFE4E0] selection:bg-[#CCE6D2] selection:text-[#0E4D40]">
+      <div className="min-h-screen flex flex-col bg-[#0E4D40] dark:bg-[#0F1412] text-[#17211F] dark:text-[#DFE4E0] selection:bg-[#CCE6D2] selection:text-[#0E4D40]">
         {/* Top Header */}
-        <header className="sticky top-0 z-20 bg-white dark:bg-[#181D1B] border-b border-[#C0C9C0] dark:border-[#404942] px-5 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-20 bg-white dark:bg-[#17211F] border-b border-[#D5E2DE] dark:border-[#4D5C58] px-5 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {activeLogo ? (
               <div className="h-9 max-w-[140px] flex items-center shrink-0">
@@ -324,10 +324,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               </div>
             )}
             <div className="min-w-0">
-              <div className="text-sm font-bold text-[#181D1B] dark:text-[#DFE4E0] tracking-tight truncate">
+              <div className="text-sm font-bold text-[#17211F] dark:text-[#DFE4E0] tracking-tight truncate">
                 {brandTitle}
               </div>
-              <div className="text-xs text-[#404942] dark:text-[#C0C9C0] truncate">
+              <div className="text-xs text-[#4D5C58] dark:text-[#D5E2DE] truncate">
                 {companyName}
               </div>
             </div>
@@ -337,7 +337,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <button
               type="button"
               onClick={() => setSupportView('hub')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C0C9C0] dark:border-[#404942] text-[#181D1B] dark:text-[#DFE4E0] text-xs font-semibold hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] text-[#17211F] dark:text-[#DFE4E0] text-xs font-semibold hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Headset className="w-3.5 h-3.5 text-[#0E4D40] dark:text-[#95D4AC]" />
               <span>IT Support</span>
@@ -346,7 +346,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle light or dark theme"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#C0C9C0] dark:border-[#404942] bg-white dark:bg-[#181D1B] text-[#404942] dark:text-[#C0C9C0] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] bg-white dark:bg-[#17211F] text-[#4D5C58] dark:text-[#D5E2DE] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors shrink-0 cursor-pointer"
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -361,7 +361,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <h1 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-white dark:text-[#DFE4E0] text-balance">
                 One place for everything you need at work.
               </h1>
-              <p className="text-sm sm:text-[15px] leading-relaxed text-white/85 dark:text-[#C0C9C0] max-w-xl">
+              <p className="text-sm sm:text-[15px] leading-relaxed text-white/85 dark:text-[#D5E2DE] max-w-xl">
                 Sign in with your employee ID to report a problem, request a service, follow up on orders and find your things.
               </p>
             </div>
@@ -374,15 +374,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     key={card.title}
                     type="button"
                     onClick={() => setSupportView(card.target)}
-                    className="text-left bg-white dark:bg-[#181D1B] border border-[#C0C9C0] dark:border-[#404942] hover:border-[#95D4AC] dark:hover:border-[#95D4AC] rounded-xl p-4 sm:p-5 flex flex-col gap-1.5 transition-colors cursor-pointer group"
+                    className="text-left bg-white dark:bg-[#17211F] border border-[#D5E2DE] dark:border-[#4D5C58] hover:border-[#95D4AC] dark:hover:border-[#95D4AC] rounded-xl p-4 sm:p-5 flex flex-col gap-1.5 transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-2.5">
                       <Icon className="w-4 h-4 text-[#0E4D40] dark:text-[#95D4AC] shrink-0" />
-                      <h2 className="text-[15px] font-semibold text-[#181D1B] dark:text-[#DFE4E0] group-hover:text-[#0E4D40] dark:group-hover:text-[#95D4AC] transition-colors">
+                      <h2 className="text-[15px] font-semibold text-[#17211F] dark:text-[#DFE4E0] group-hover:text-[#0E4D40] dark:group-hover:text-[#95D4AC] transition-colors">
                         {card.title}
                       </h2>
                     </div>
-                    <p className="text-xs leading-relaxed text-[#404942] dark:text-[#C0C9C0]">
+                    <p className="text-xs leading-relaxed text-[#4D5C58] dark:text-[#D5E2DE]">
                       {card.description}
                     </p>
                   </button>
@@ -390,7 +390,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/20 dark:border-[#404942] pt-4 text-xs text-white/80 dark:text-[#C0C9C0]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/20 dark:border-[#4D5C58] pt-4 text-xs text-white/80 dark:text-[#D5E2DE]">
               <span>{companyName}</span>
               {gstNumber && (
                 <span className="font-mono tabular-nums">GSTIN: {gstNumber}</span>
@@ -400,12 +400,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
           {/* Right Sign-In Card */}
           <section className="lg:col-span-5 flex flex-col gap-4">
-            <div className="bg-white dark:bg-[#181D1B] border border-[#C0C9C0] dark:border-[#404942] rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+            <div className="bg-white dark:bg-[#17211F] border border-[#D5E2DE] dark:border-[#4D5C58] rounded-xl p-6 sm:p-8 flex flex-col gap-6">
               <div className="flex flex-col gap-1.5">
-                <h2 className="text-2xl font-bold tracking-tight text-[#181D1B] dark:text-[#DFE4E0]">
+                <h2 className="text-2xl font-bold tracking-tight text-[#17211F] dark:text-[#DFE4E0]">
                   {pendingUser ? 'Change your password' : 'Sign in'}
                 </h2>
-                <p className="text-sm text-[#404942] dark:text-[#C0C9C0] leading-relaxed">
+                <p className="text-sm text-[#4D5C58] dark:text-[#D5E2DE] leading-relaxed">
                   {pendingUser
                     ? 'First-time login requires setting a new personal password before continuing.'
                     : 'Use your Employee ID, User ID, or work email to access your workspace.'}
@@ -424,7 +424,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
               {pendingUser ? (
                 <form onSubmit={handlePasswordChange} className="flex flex-col gap-4">
-                  <div className="rounded-lg border border-[#C0C9C0] dark:border-[#404942] bg-[#CCE6D2]/60 dark:bg-[#0E4D40]/60 text-[#1F3527] dark:text-[#DDF7E3] px-3.5 py-2.5 flex items-start gap-2.5 text-xs leading-relaxed">
+                  <div className="rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] bg-[#CCE6D2]/60 dark:bg-[#0E4D40]/60 text-[#1F3527] dark:text-[#DDF7E3] px-3.5 py-2.5 flex items-start gap-2.5 text-xs leading-relaxed">
                     <KeyRound className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>
                       Signed in as{' '}
@@ -436,11 +436,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   </div>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       New Password
                     </span>
                     <div className="relative flex items-center">
-                      <Lock className="w-4 h-4 text-[#404942] dark:text-[#C0C9C0] absolute left-3 pointer-events-none" />
+                      <Lock className="w-4 h-4 text-[#4D5C58] dark:text-[#D5E2DE] absolute left-3 pointer-events-none" />
                       <input
                         type={showNewPassword ? 'text' : 'password'}
                         autoComplete="new-password"
@@ -457,7 +457,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                         type="button"
                         onClick={() => setShowNewPassword((prev) => !prev)}
                         aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
-                        className="absolute right-2.5 p-1 rounded text-[#404942] dark:text-[#C0C9C0] hover:text-[#181D1B] dark:hover:text-white cursor-pointer"
+                        className="absolute right-2.5 p-1 rounded text-[#4D5C58] dark:text-[#D5E2DE] hover:text-[#17211F] dark:hover:text-white cursor-pointer"
                       >
                         {showNewPassword ? (
                           <EyeOff className="w-4 h-4" />
@@ -469,11 +469,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Confirm New Password
                     </span>
                     <div className="relative flex items-center">
-                      <ShieldCheck className="w-4 h-4 text-[#404942] dark:text-[#C0C9C0] absolute left-3 pointer-events-none" />
+                      <ShieldCheck className="w-4 h-4 text-[#4D5C58] dark:text-[#D5E2DE] absolute left-3 pointer-events-none" />
                       <input
                         type={showConfirmPassword ? 'text' : 'password'}
                         autoComplete="new-password"
@@ -492,7 +492,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                         aria-label={
                           showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'
                         }
-                        className="absolute right-2.5 p-1 rounded text-[#404942] dark:text-[#C0C9C0] hover:text-[#181D1B] dark:hover:text-white cursor-pointer"
+                        className="absolute right-2.5 p-1 rounded text-[#4D5C58] dark:text-[#D5E2DE] hover:text-[#17211F] dark:hover:text-white cursor-pointer"
                       >
                         {showConfirmPassword ? (
                           <EyeOff className="w-4 h-4" />
@@ -514,11 +514,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               ) : (
                 <form onSubmit={handleSignIn} className="flex flex-col gap-4">
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Employee ID (Username)
                     </span>
                     <div className="relative flex items-center">
-                      <BadgeCheck className="w-4 h-4 text-[#404942] dark:text-[#C0C9C0] absolute left-3 pointer-events-none" />
+                      <BadgeCheck className="w-4 h-4 text-[#4D5C58] dark:text-[#D5E2DE] absolute left-3 pointer-events-none" />
                       <input
                         type="text"
                         autoComplete="username"
@@ -536,11 +536,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                    <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                       Password
                     </span>
                     <div className="relative flex items-center">
-                      <Lock className="w-4 h-4 text-[#404942] dark:text-[#C0C9C0] absolute left-3 pointer-events-none" />
+                      <Lock className="w-4 h-4 text-[#4D5C58] dark:text-[#D5E2DE] absolute left-3 pointer-events-none" />
                       <input
                         type={showPassword ? 'text' : 'password'}
                         autoComplete="current-password"
@@ -557,7 +557,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        className="absolute right-2.5 p-1 rounded text-[#404942] dark:text-[#C0C9C0] hover:text-[#181D1B] dark:hover:text-white cursor-pointer"
+                        className="absolute right-2.5 p-1 rounded text-[#4D5C58] dark:text-[#D5E2DE] hover:text-[#17211F] dark:hover:text-white cursor-pointer"
                       >
                         {showPassword ? (
                           <EyeOff className="w-4 h-4" />
@@ -574,9 +574,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                         type="checkbox"
                         checked={rememberMe}
                         onChange={(e) => setRememberMe(e.target.checked)}
-                        className="w-4 h-4 rounded border-[#C0C9C0] dark:border-[#404942] text-[#0E4D40] focus:ring-[#0E4D40] accent-[#0E4D40]"
+                        className="w-4 h-4 rounded border-[#D5E2DE] dark:border-[#4D5C58] text-[#0E4D40] focus:ring-[#0E4D40] accent-[#0E4D40]"
                       />
-                      <span className="text-xs text-[#404942] dark:text-[#C0C9C0] whitespace-nowrap">
+                      <span className="text-xs text-[#4D5C58] dark:text-[#D5E2DE] whitespace-nowrap">
                         Keep me signed in
                       </span>
                     </label>
@@ -606,8 +606,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 </form>
               )}
 
-              <div className="border-t border-[#C0C9C0] dark:border-[#404942] pt-4 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs text-[#404942] dark:text-[#C0C9C0]">
+              <div className="border-t border-[#D5E2DE] dark:border-[#4D5C58] pt-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-[#4D5C58] dark:text-[#D5E2DE]">
                   Need assistance signing in?
                 </span>
                 <button
@@ -621,7 +621,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               </div>
             </div>
 
-            <div className="text-center text-xs text-white/80 dark:text-[#C0C9C0]">
+            <div className="text-center text-xs text-white/80 dark:text-[#D5E2DE]">
               Never share your password, not even with IT.
             </div>
           </section>
@@ -633,16 +633,16 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="support-modal-title"
-            className="fixed inset-0 z-50 bg-[#181D1B]/60 dark:bg-black/75 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#17211F]/60 dark:bg-black/75 flex items-center justify-center p-4"
             onClick={(e) => {
               if (e.target === e.currentTarget) closeModal();
             }}
           >
-            <div className="bg-white dark:bg-[#181D1B] border border-[#C0C9C0] dark:border-[#404942] rounded-xl w-full max-w-lg overflow-hidden shadow-xl">
-              <div className="px-6 py-4 border-b border-[#C0C9C0] dark:border-[#404942] flex items-center justify-between gap-3">
+            <div className="bg-white dark:bg-[#17211F] border border-[#D5E2DE] dark:border-[#4D5C58] rounded-xl w-full max-w-lg overflow-hidden shadow-xl">
+              <div className="px-6 py-4 border-b border-[#D5E2DE] dark:border-[#4D5C58] flex items-center justify-between gap-3">
                 <h3
                   id="support-modal-title"
-                  className="text-lg font-semibold text-[#181D1B] dark:text-[#DFE4E0]"
+                  className="text-lg font-semibold text-[#17211F] dark:text-[#DFE4E0]"
                 >
                   {modalMode === 'reset' ? 'Reset your password' : 'IT Support'}
                 </h3>
@@ -650,7 +650,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   type="button"
                   onClick={closeModal}
                   aria-label="Close dialog"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] text-[#404942] dark:text-[#C0C9C0] cursor-pointer"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] text-[#4D5C58] dark:text-[#D5E2DE] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -676,7 +676,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                           closeModal();
                           setSupportView('hub');
                         }}
-                        className="px-4 py-2 rounded-lg border border-[#C0C9C0] dark:border-[#404942] text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] cursor-pointer"
+                        className="px-4 py-2 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] cursor-pointer"
                       >
                         Open IT Support
                       </button>
@@ -691,12 +691,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   </>
                 ) : modalMode === 'reset' ? (
                   <>
-                    <p className="text-sm text-[#404942] dark:text-[#C0C9C0] leading-relaxed">
+                    <p className="text-sm text-[#4D5C58] dark:text-[#D5E2DE] leading-relaxed">
                       Locked out, or need your password reset by IT? Submit a request below.
                     </p>
                     <form onSubmit={handleModalResetSubmit} className="flex flex-col gap-4">
                       <label className="flex flex-col gap-1.5">
-                        <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                        <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                           Employee ID
                         </span>
                         <input
@@ -709,7 +709,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                         />
                       </label>
                       <label className="flex flex-col gap-1.5">
-                        <span className="text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                        <span className="text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                           Account
                         </span>
                         <input
@@ -725,7 +725,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                         <button
                           type="button"
                           onClick={closeModal}
-                          className="px-4 py-2 rounded-lg border border-[#C0C9C0] dark:border-[#404942] text-xs font-semibold text-[#181D1B] dark:text-[#DFE4E0] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] cursor-pointer"
+                          className="px-4 py-2 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] text-xs font-semibold text-[#17211F] dark:text-[#DFE4E0] hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] cursor-pointer"
                         >
                           Cancel
                         </button>
@@ -740,19 +740,19 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   </>
                 ) : (
                   <>
-                    <p className="text-sm text-[#404942] dark:text-[#C0C9C0] leading-relaxed">
+                    <p className="text-sm text-[#4D5C58] dark:text-[#D5E2DE] leading-relaxed">
                       Something not working? Pick a category to raise a ticket with IT Support.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <button
                         type="button"
                         onClick={() => openModal('reset')}
-                        className="p-4 rounded-lg border border-[#C0C9C0] dark:border-[#404942] text-left hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer"
+                        className="p-4 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] text-left hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer"
                       >
-                        <div className="text-sm font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                        <div className="text-sm font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                           Account &amp; Password
                         </div>
-                        <div className="text-xs text-[#404942] dark:text-[#C0C9C0] mt-0.5">
+                        <div className="text-xs text-[#4D5C58] dark:text-[#D5E2DE] mt-0.5">
                           Locked out or expired
                         </div>
                       </button>
@@ -762,12 +762,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                           closeModal();
                           setSupportView('hardware');
                         }}
-                        className="p-4 rounded-lg border border-[#C0C9C0] dark:border-[#404942] text-left hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer"
+                        className="p-4 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] text-left hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer"
                       >
-                        <div className="text-sm font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                        <div className="text-sm font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                           Hardware &amp; Device
                         </div>
-                        <div className="text-xs text-[#404942] dark:text-[#C0C9C0] mt-0.5">
+                        <div className="text-xs text-[#4D5C58] dark:text-[#D5E2DE] mt-0.5">
                           Laptop, phone or tablet issue
                         </div>
                       </button>
@@ -777,12 +777,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                           closeModal();
                           setSupportView('software');
                         }}
-                        className="p-4 rounded-lg border border-[#C0C9C0] dark:border-[#404942] text-left hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer"
+                        className="p-4 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] text-left hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer"
                       >
-                        <div className="text-sm font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                        <div className="text-sm font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                           App Access
                         </div>
-                        <div className="text-xs text-[#404942] dark:text-[#C0C9C0] mt-0.5">
+                        <div className="text-xs text-[#4D5C58] dark:text-[#D5E2DE] mt-0.5">
                           Request a tool or permission
                         </div>
                       </button>
@@ -792,17 +792,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                           closeModal();
                           setSupportView('network');
                         }}
-                        className="p-4 rounded-lg border border-[#C0C9C0] dark:border-[#404942] text-left hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer"
+                        className="p-4 rounded-lg border border-[#D5E2DE] dark:border-[#4D5C58] text-left hover:bg-[#EAEFEB] dark:hover:bg-[#262B29] transition-colors cursor-pointer"
                       >
-                        <div className="text-sm font-semibold text-[#181D1B] dark:text-[#DFE4E0]">
+                        <div className="text-sm font-semibold text-[#17211F] dark:text-[#DFE4E0]">
                           Network &amp; Wi-Fi
                         </div>
-                        <div className="text-xs text-[#404942] dark:text-[#C0C9C0] mt-0.5">
+                        <div className="text-xs text-[#4D5C58] dark:text-[#D5E2DE] mt-0.5">
                           Internet, cable or VPN issue
                         </div>
                       </button>
                     </div>
-                    <div className="flex justify-end pt-2 border-t border-[#C0C9C0] dark:border-[#404942]">
+                    <div className="flex justify-end pt-2 border-t border-[#D5E2DE] dark:border-[#4D5C58]">
                       <button
                         type="button"
                         onClick={() => {

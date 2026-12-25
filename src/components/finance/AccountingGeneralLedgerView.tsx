@@ -179,7 +179,7 @@ export const AccountingGeneralLedgerView: React.FC<AccountingGeneralLedgerViewPr
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Accounting Foundation & General Ledger
               </h1>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                 Double-Entry Compliant
               </span>
             </div>
@@ -193,7 +193,7 @@ export const AccountingGeneralLedgerView: React.FC<AccountingGeneralLedgerViewPr
             <button
               type="button"
               onClick={() => setIsNewEntryOpen(true)}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Post Journal Voucher</span>
@@ -554,7 +554,7 @@ export const AccountingGeneralLedgerView: React.FC<AccountingGeneralLedgerViewPr
           </div>
 
           {/* Gross Profit Strip */}
-          <div className="p-3 bg-emerald-50 rounded-xl flex justify-between items-center text-xs font-bold text-[#0B5D2A] border border-emerald-200">
+          <div className="p-3 bg-emerald-50 rounded-xl flex justify-between items-center text-xs font-bold text-[#0E4D40] border border-emerald-200">
             <span>Gross Profit ({pnlReport.grossMarginPercent.toFixed(1)}% Margin)</span>
             <span className="font-mono text-sm">{formatINR(pnlReport.grossProfit)}</span>
           </div>
@@ -759,7 +759,7 @@ export const AccountingGeneralLedgerView: React.FC<AccountingGeneralLedgerViewPr
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
                 >
                   Post to General Ledger
                 </button>

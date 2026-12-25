@@ -249,13 +249,13 @@ export function TaxManagementView() {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="p-2 bg-emerald-50 text-[#0B5D2A] rounded-lg">
+              <span className="p-2 bg-emerald-50 text-[#0E4D40] rounded-lg">
                 <Percent className="w-5 h-5" />
               </span>
               <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
                 Tax & GST Compliance Management
               </h1>
-              <span className="px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-[#0B5D2A] rounded-full border border-emerald-200">
+              <span className="px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-[#0E4D40] rounded-full border border-emerald-200">
                 GSTIN: {COMPANY_CONFIG.gstin} (Kerala - 32)
               </span>
             </div>
@@ -268,7 +268,7 @@ export function TaxManagementView() {
             <button
               id="add-tax-master-btn"
               onClick={() => setIsAddTaxModalOpen(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-white bg-[#0B5D2A] hover:bg-[#094c22] rounded-lg transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-white bg-[#0E4D40] hover:bg-[#094c22] rounded-lg transition-colors shadow-xs"
             >
               <Plus className="w-4 h-4" />
               New Tax Rate
@@ -335,7 +335,7 @@ export function TaxManagementView() {
           onClick={() => setActiveTab('masters')}
           className={`pb-3 text-sm font-semibold transition-all relative ${
             activeTab === 'masters'
-              ? 'text-[#0B5D2A] border-b-2 border-[#0B5D2A]'
+              ? 'text-[#0E4D40] border-b-2 border-[#0E4D40]'
               : 'text-slate-500 hover:text-slate-900'
           }`}
         >
@@ -353,7 +353,7 @@ export function TaxManagementView() {
           onClick={() => setActiveTab('gst-rcm')}
           className={`pb-3 text-sm font-semibold transition-all relative ${
             activeTab === 'gst-rcm'
-              ? 'text-[#0B5D2A] border-b-2 border-[#0B5D2A]'
+              ? 'text-[#0E4D40] border-b-2 border-[#0E4D40]'
               : 'text-slate-500 hover:text-slate-900'
           }`}
         >
@@ -371,7 +371,7 @@ export function TaxManagementView() {
           onClick={() => setActiveTab('tds-tcs')}
           className={`pb-3 text-sm font-semibold transition-all relative ${
             activeTab === 'tds-tcs'
-              ? 'text-[#0B5D2A] border-b-2 border-[#0B5D2A]'
+              ? 'text-[#0E4D40] border-b-2 border-[#0E4D40]'
               : 'text-slate-500 hover:text-slate-900'
           }`}
         >
@@ -389,7 +389,7 @@ export function TaxManagementView() {
           onClick={() => setActiveTab('reports')}
           className={`pb-3 text-sm font-semibold transition-all relative ${
             activeTab === 'reports'
-              ? 'text-[#0B5D2A] border-b-2 border-[#0B5D2A]'
+              ? 'text-[#0E4D40] border-b-2 border-[#0E4D40]'
               : 'text-slate-500 hover:text-slate-900'
           }`}
         >
@@ -413,7 +413,7 @@ export function TaxManagementView() {
                 placeholder="Search tax name, code, description..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#0B5D2A]/20 focus:border-[#0B5D2A]"
+                className="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
               />
             </div>
 
@@ -423,7 +423,7 @@ export function TaxManagementView() {
                 id="filter-tax-type"
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                className="text-sm rounded-lg border border-slate-300 px-3 py-1.5 focus:outline-hidden focus:ring-2 focus:ring-[#0B5D2A]"
+                className="text-sm rounded-lg border border-slate-300 px-3 py-1.5 focus:outline-hidden focus:ring-2 focus:ring-[#0E4D40]"
               >
                 <option value="All">All Tax Types</option>
                 <option value="Purchase Tax">Purchase Tax</option>
@@ -491,7 +491,7 @@ export function TaxManagementView() {
                             tax.taxType === 'Sales Tax'
                               ? 'bg-blue-50 text-blue-700 border-blue-200'
                               : tax.taxType === 'Purchase Tax'
-                              ? 'bg-emerald-50 text-[#0B5D2A] border-emerald-200'
+                              ? 'bg-emerald-50 text-[#0E4D40] border-emerald-200'
                               : tax.taxType === 'Expense Tax'
                               ? 'bg-purple-50 text-purple-700 border-purple-200'
                               : 'bg-amber-50 text-amber-800 border-amber-200'
@@ -516,7 +516,7 @@ export function TaxManagementView() {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold ${
                             tax.status === 'Active'
-                              ? 'bg-emerald-100 text-[#0B5D2A]'
+                              ? 'bg-emerald-100 text-[#0E4D40]'
                               : 'bg-slate-100 text-slate-600'
                           }`}
                         >
@@ -547,14 +547,14 @@ export function TaxManagementView() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
               <div>
                 <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <RefreshCw className="w-4 h-4 text-[#0B5D2A]" />
+                  <RefreshCw className="w-4 h-4 text-[#0E4D40]" />
                   Intra-State vs Inter-State Tax Detection Engine
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Evaluates Party Place of Supply / State Code against Casbiro Solutions Company State (Kerala, Code 32) to determine CGST + SGST vs IGST.
                 </p>
               </div>
-              <span className="text-xs font-mono font-bold bg-emerald-50 text-[#0B5D2A] px-2.5 py-1 rounded-md border border-emerald-200">
+              <span className="text-xs font-mono font-bold bg-emerald-50 text-[#0E4D40] px-2.5 py-1 rounded-md border border-emerald-200">
                 Company: Kerala (32)
               </span>
             </div>
@@ -625,7 +625,7 @@ export function TaxManagementView() {
                     type="checkbox"
                     checked={simIsRcm}
                     onChange={(e) => setSimIsRcm(e.target.checked)}
-                    className="rounded text-[#0B5D2A] focus:ring-[#0B5D2A]"
+                    className="rounded text-[#0E4D40] focus:ring-[#0E4D40]"
                   />
                   <span>RCM Applicable</span>
                 </label>
@@ -635,7 +635,7 @@ export function TaxManagementView() {
                     type="checkbox"
                     checked={simIsSez}
                     onChange={(e) => setSimIsSez(e.target.checked)}
-                    className="rounded text-[#0B5D2A] focus:ring-[#0B5D2A]"
+                    className="rounded text-[#0E4D40] focus:ring-[#0E4D40]"
                   />
                   <span>SEZ Zero-Rated</span>
                 </label>
@@ -649,7 +649,7 @@ export function TaxManagementView() {
                   <span
                     className={`px-2.5 py-0.5 text-xs font-bold rounded-full ${
                       simResult.isIntraState
-                        ? 'bg-emerald-100 text-[#0B5D2A]'
+                        ? 'bg-emerald-100 text-[#0E4D40]'
                         : 'bg-blue-100 text-blue-800'
                     }`}
                   >
@@ -688,7 +688,7 @@ export function TaxManagementView() {
                 </div>
                 <div className="pl-4 border-l border-slate-300">
                   <span className="text-xs text-slate-500 block font-sans">Grand Total</span>
-                  <span className="font-extrabold text-[#0B5D2A] text-base">
+                  <span className="font-extrabold text-[#0E4D40] text-base">
                     ₹{simResult.grandTotal.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -699,7 +699,7 @@ export function TaxManagementView() {
           {/* Mod-36 Checksum Verification Tool */}
           <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
             <h2 className="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#0B5D2A]" />
+              <ShieldCheck className="w-4 h-4 text-[#0E4D40]" />
               GSTIN Checksum Validator (Mod-36 Algorithm)
             </h2>
             <p className="text-xs text-slate-500 mb-4">
@@ -719,7 +719,7 @@ export function TaxManagementView() {
 
               <div className="flex items-center gap-2">
                 {gstinValidationResult.isValid ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-[#0B5D2A] border border-emerald-200">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-[#0E4D40] border border-emerald-200">
                     <CheckCircle2 className="w-4 h-4" /> Valid Mod-36 GSTIN (State: {gstinValidationResult.stateCode}, PAN: {gstinValidationResult.pan})
                   </span>
                 ) : (
@@ -927,7 +927,7 @@ export function TaxManagementView() {
                             });
                             setIsChallanModalOpen(true);
                           }}
-                          className="text-xs font-semibold text-[#0B5D2A] hover:underline"
+                          className="text-xs font-semibold text-[#0E4D40] hover:underline"
                         >
                           {entry.challanNumber ? 'Update Challan' : 'Record Deposit'}
                         </button>
@@ -950,7 +950,7 @@ export function TaxManagementView() {
               onClick={() => setReportSubTab('purchase')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
                 reportSubTab === 'purchase'
-                  ? 'bg-[#0B5D2A] text-white'
+                  ? 'bg-[#0E4D40] text-white'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -960,7 +960,7 @@ export function TaxManagementView() {
               onClick={() => setReportSubTab('sales')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
                 reportSubTab === 'sales'
-                  ? 'bg-[#0B5D2A] text-white'
+                  ? 'bg-[#0E4D40] text-white'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -970,7 +970,7 @@ export function TaxManagementView() {
               onClick={() => setReportSubTab('gstr3b')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
                 reportSubTab === 'gstr3b'
-                  ? 'bg-[#0B5D2A] text-white'
+                  ? 'bg-[#0E4D40] text-white'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -980,7 +980,7 @@ export function TaxManagementView() {
               onClick={() => setReportSubTab('tds')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
                 reportSubTab === 'tds'
-                  ? 'bg-[#0B5D2A] text-white'
+                  ? 'bg-[#0E4D40] text-white'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -1049,7 +1049,7 @@ export function TaxManagementView() {
                             <span className="text-slate-400">No</span>
                           )}
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs font-bold text-[#0B5D2A]">
+                        <td className="px-4 py-3 font-mono text-xs font-bold text-[#0E4D40]">
                           ₹{inv.grandTotal.toLocaleString('en-IN')}
                         </td>
                       </tr>
@@ -1329,7 +1329,7 @@ export function TaxManagementView() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
               <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <Plus className="w-5 h-5 text-[#0B5D2A]" />
+                <Plus className="w-5 h-5 text-[#0E4D40]" />
                 Create Tax Master Rate
               </h3>
               <button
@@ -1446,7 +1446,7 @@ export function TaxManagementView() {
                       type="checkbox"
                       checked={taxForm.isRcm}
                       onChange={(e) => setTaxForm({ ...taxForm, isRcm: e.target.checked })}
-                      className="rounded text-[#0B5D2A] focus:ring-[#0B5D2A]"
+                      className="rounded text-[#0E4D40] focus:ring-[#0E4D40]"
                     />
                     <span>Reverse Charge (RCM)</span>
                   </label>
@@ -1463,7 +1463,7 @@ export function TaxManagementView() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0B5D2A] hover:bg-[#094c22] rounded-lg shadow-xs"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0E4D40] hover:bg-[#094c22] rounded-lg shadow-xs"
                 >
                   Save Tax Rate
                 </button>

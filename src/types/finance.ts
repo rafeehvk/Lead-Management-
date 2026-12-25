@@ -663,6 +663,7 @@ export interface ItemMaster {
   barcode?: string;
   description: string;
   brand: string;
+  group?: string;
   category: string;
   hsnCode?: string; // 8 digit HSN or 6 digit SAC (Optional)
   isService: boolean;

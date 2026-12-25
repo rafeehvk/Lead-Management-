@@ -268,15 +268,60 @@ export const ExecutiveKpiCards: React.FC<ExecutiveKpiCardsProps> = ({
   ];
 
   const colorStyles: Record<string, { bg: string; text: string; iconBg: string; border: string }> = {
-    blue: { bg: 'bg-blue-50/50', text: 'text-blue-900', iconBg: 'bg-blue-100 text-blue-700', border: 'border-blue-100' },
-    sky: { bg: 'bg-sky-50/50', text: 'text-sky-900', iconBg: 'bg-sky-100 text-sky-700', border: 'border-sky-100' },
-    emerald: { bg: 'bg-emerald-50/50', text: 'text-emerald-950', iconBg: 'bg-emerald-100 text-emerald-800', border: 'border-emerald-100' },
-    amber: { bg: 'bg-amber-50/50', text: 'text-amber-950', iconBg: 'bg-amber-100 text-amber-800', border: 'border-amber-200' },
-    yellow: { bg: 'bg-yellow-50/50', text: 'text-yellow-950', iconBg: 'bg-yellow-100 text-yellow-800', border: 'border-yellow-200' },
-    red: { bg: 'bg-red-50/50', text: 'text-red-950', iconBg: 'bg-red-100 text-red-700', border: 'border-red-200' },
-    indigo: { bg: 'bg-indigo-50/50', text: 'text-indigo-950', iconBg: 'bg-indigo-100 text-indigo-700', border: 'border-indigo-100' },
-    purple: { bg: 'bg-purple-50/50', text: 'text-purple-950', iconBg: 'bg-purple-100 text-purple-700', border: 'border-purple-100' },
-    slate: { bg: 'bg-slate-50', text: 'text-slate-800', iconBg: 'bg-slate-100 text-slate-600', border: 'border-slate-200' },
+    blue: {
+      bg: 'bg-white dark:bg-[#141A18]',
+      text: 'text-[#17211F] dark:text-[#E6F4F0]',
+      iconBg: 'bg-[#E6F4F0] dark:bg-[#17302A] text-[#0E4D40] dark:text-[#6EE7C8]',
+      border: 'border-[#D5E2DE] dark:border-[#2A3B37]',
+    },
+    sky: {
+      bg: 'bg-white dark:bg-[#141A18]',
+      text: 'text-[#17211F] dark:text-[#E6F4F0]',
+      iconBg: 'bg-[#E6F4F0] dark:bg-[#17302A] text-[#19866E] dark:text-[#6EE7C8]',
+      border: 'border-[#D5E2DE] dark:border-[#2A3B37]',
+    },
+    emerald: {
+      bg: 'bg-[#E6F4F0]/60 dark:bg-[#17302A]/70',
+      text: 'text-[#0E4D40] dark:text-[#6EE7C8]',
+      iconBg: 'bg-[#19866E] text-white',
+      border: 'border-[#19866E]/35 dark:border-[#19866E]/40',
+    },
+    amber: {
+      bg: 'bg-[#FFF8EB] dark:bg-[#2B2213]/60',
+      text: 'text-[#8C5B0A] dark:text-[#F2A93B]',
+      iconBg: 'bg-[#F2A93B]/25 text-[#8C5B0A] dark:text-[#F2A93B]',
+      border: 'border-[#F2A93B]/50 dark:border-[#F2A93B]/35',
+    },
+    yellow: {
+      bg: 'bg-[#FFF8EB] dark:bg-[#2B2213]/50',
+      text: 'text-[#8C5B0A] dark:text-[#F2A93B]',
+      iconBg: 'bg-[#F2A93B]/20 text-[#8C5B0A] dark:text-[#F2A93B]',
+      border: 'border-[#F2A93B]/40 dark:border-[#F2A93B]/30',
+    },
+    red: {
+      bg: 'bg-red-50/70 dark:bg-red-950/25',
+      text: 'text-red-800 dark:text-red-300',
+      iconBg: 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300',
+      border: 'border-red-200 dark:border-red-800/60',
+    },
+    indigo: {
+      bg: 'bg-white dark:bg-[#141A18]',
+      text: 'text-[#17211F] dark:text-[#E6F4F0]',
+      iconBg: 'bg-[#E6F4F0] dark:bg-[#17302A] text-[#0E4D40] dark:text-[#6EE7C8]',
+      border: 'border-[#D5E2DE] dark:border-[#2A3B37]',
+    },
+    purple: {
+      bg: 'bg-white dark:bg-[#141A18]',
+      text: 'text-[#17211F] dark:text-[#E6F4F0]',
+      iconBg: 'bg-[#F4F6F5] dark:bg-[#1B2421] text-[#4D5C58] dark:text-[#9FB5AE]',
+      border: 'border-[#D5E2DE] dark:border-[#2A3B37]',
+    },
+    slate: {
+      bg: 'bg-[#F4F6F5] dark:bg-[#1B2421]',
+      text: 'text-[#4D5C58] dark:text-[#9FB5AE]',
+      iconBg: 'bg-white dark:bg-[#141A18] text-[#4D5C58] dark:text-[#9FB5AE] border border-[#D5E2DE] dark:border-[#2A3B37]',
+      border: 'border-[#D5E2DE] dark:border-[#2A3B37]',
+    },
   };
 
   const renderCardList = (
@@ -299,7 +344,7 @@ export const ExecutiveKpiCards: React.FC<ExecutiveKpiCardsProps> = ({
         <h3 className={`text-xs font-extrabold uppercase tracking-wider ${sectionColor}`}>
           {sectionTitle}
         </h3>
-        <span className="text-[11px] text-slate-400 font-medium">Click card to drill down</span>
+        <span className="text-[11px] text-[#8A9491] font-medium">Click card to drill down</span>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {cards.map((card) => {
@@ -308,31 +353,32 @@ export const ExecutiveKpiCards: React.FC<ExecutiveKpiCardsProps> = ({
           return (
             <button
               key={card.id}
+              type="button"
               onClick={() => onCardClick(card.module, card.filter)}
-              className={`text-left p-3.5 rounded-2xl border ${style.border} ${style.bg} hover:border-[#168A45] hover:shadow-md transition-all group cursor-pointer relative flex flex-col justify-between`}
+              className={`text-left p-3.5 rounded-xl border ${style.border} ${style.bg} hover:border-[#19866E] hover:shadow-xs transition-all group cursor-pointer relative flex flex-col justify-between`}
             >
-              <div className="flex items-center justify-between w-full mb-2">
-                <div className={`p-2 rounded-xl ${style.iconBg} group-hover:scale-105 transition-transform`}>
+              <div className="flex items-center justify-between w-full mb-2 gap-1">
+                <div className={`p-2 rounded-lg ${style.iconBg} shrink-0`}>
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80 border border-slate-200/60 text-slate-600">
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-[#F4F6F5] dark:bg-[#1B2421] border border-[#D5E2DE] dark:border-[#2A3B37] text-[#4D5C58] dark:text-[#9FB5AE] truncate">
                   {card.badge}
                 </span>
               </div>
 
               <div>
-                <div className="text-2xl font-black text-slate-900 tracking-tight mb-0.5">
+                <div className="text-2xl font-black text-[#17211F] dark:text-[#E6F4F0] tracking-tight mb-0.5 tabular-nums">
                   {card.value}
                 </div>
-                <div className="text-xs font-bold text-slate-700 line-clamp-1 group-hover:text-[#0B5D2A] transition-colors">
+                <div className="text-xs font-bold text-[#17211F] dark:text-[#E6F4F0] line-clamp-1 group-hover:text-[#0E4D40] dark:group-hover:text-[#6EE7C8] transition-colors">
                   {card.title}
                 </div>
-                <div className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">
+                <div className="text-[10px] text-[#4D5C58] dark:text-[#9FB5AE] line-clamp-1 mt-0.5">
                   {card.subtitle}
                 </div>
               </div>
 
-              <div className="mt-2 pt-1.5 border-t border-slate-200/50 flex items-center justify-end text-[10px] font-bold text-slate-400 group-hover:text-[#168A45]">
+              <div className="mt-2 pt-1.5 border-t border-[#D5E2DE]/60 dark:border-[#2A3B37] flex items-center justify-end text-[10px] font-bold text-[#8A9491] group-hover:text-[#19866E]">
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </div>
             </button>
@@ -343,71 +389,75 @@ export const ExecutiveKpiCards: React.FC<ExecutiveKpiCardsProps> = ({
   );
 
   return (
-    <div className="space-y-6 mb-8">
+    <div className="mx-4 md:mx-6 space-y-6 mb-8">
       {/* Category Tab Selector */}
-      <div className="flex items-center justify-between flex-wrap gap-3 border-b border-slate-200 pb-3">
-        <div className="flex items-center space-x-1.5 p-1 bg-slate-100 rounded-xl">
+      <div className="flex items-center justify-between flex-wrap gap-3 border-b border-[#D5E2DE] dark:border-[#2A3B37] pb-3">
+        <div className="flex items-center flex-wrap gap-1 p-1 bg-[#E6F4F0] dark:bg-[#17302A] rounded-lg border border-[#D5E2DE] dark:border-[#2A3B37]">
           <button
+            type="button"
             onClick={() => setActiveKpiCategory('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer ${
               activeKpiCategory === 'all'
-                ? 'bg-white text-slate-900 shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0E4D40] text-white'
+                : 'text-[#4D5C58] dark:text-[#9FB5AE] hover:text-[#17211F] dark:hover:text-white'
             }`}
           >
             All Executive KPIs (18)
           </button>
           <button
+            type="button"
             onClick={() => setActiveKpiCategory('leads')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer ${
               activeKpiCategory === 'leads'
-                ? 'bg-white text-blue-700 shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0E4D40] text-white'
+                : 'text-[#4D5C58] dark:text-[#9FB5AE] hover:text-[#17211F] dark:hover:text-white'
             }`}
           >
             Lead KPIs (6)
           </button>
           <button
+            type="button"
             onClick={() => setActiveKpiCategory('hr')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer ${
               activeKpiCategory === 'hr'
-                ? 'bg-white text-emerald-800 shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0E4D40] text-white'
+                : 'text-[#4D5C58] dark:text-[#9FB5AE] hover:text-[#17211F] dark:hover:text-white'
             }`}
           >
             HR KPIs (6)
           </button>
           <button
+            type="button"
             onClick={() => setActiveKpiCategory('documents')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer ${
               activeKpiCategory === 'documents'
-                ? 'bg-white text-amber-800 shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0E4D40] text-white'
+                : 'text-[#4D5C58] dark:text-[#9FB5AE] hover:text-[#17211F] dark:hover:text-white'
             }`}
           >
             Document Compliance KPIs (6)
           </button>
         </div>
 
-        <div className="flex items-center space-x-2 text-xs text-slate-500 font-medium">
+        <div className="flex items-center space-x-2 text-xs text-[#4D5C58] dark:text-[#9FB5AE] font-medium">
           <span>Overall Health:</span>
-          <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-            94.8% Operational
+          <span className="font-bold text-[#0E4D40] dark:text-[#6EE7C8] bg-[#E6F4F0] dark:bg-[#17302A] px-2 py-0.5 rounded-sm border border-[#D5E2DE] dark:border-[#2A3B37] tabular-nums">
+            {kpiData.complianceRate}% Compliance
           </span>
         </div>
       </div>
 
       {/* Render KPI Groupings based on selected tab */}
       {(activeKpiCategory === 'all' || activeKpiCategory === 'leads') && (
-        renderCardList(leadCards, '1. Lead Management Executive KPIs', 'text-blue-700')
+        renderCardList(leadCards, '1. Lead Management Executive KPIs', 'text-[#0E4D40] dark:text-[#6EE7C8]')
       )}
 
       {(activeKpiCategory === 'all' || activeKpiCategory === 'hr') && (
-        renderCardList(hrCards, '2. Human Resources & Attendance KPIs', 'text-emerald-800')
+        renderCardList(hrCards, '2. Human Resources & Attendance KPIs', 'text-[#0E4D40] dark:text-[#6EE7C8]')
       )}
 
       {(activeKpiCategory === 'all' || activeKpiCategory === 'documents') && (
-        renderCardList(docCards, '3. Document Expiry & Legal Compliance KPIs', 'text-amber-800')
+        renderCardList(docCards, '3. Document Expiry & Legal Compliance KPIs', 'text-[#8C5B0A] dark:text-[#F2A93B]')
       )}
     </div>
   );

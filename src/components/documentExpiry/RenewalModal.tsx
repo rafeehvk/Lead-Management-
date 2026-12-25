@@ -132,7 +132,7 @@ export const RenewalModal: React.FC<RenewalModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Modal Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-emerald-800 to-[#168A45] text-white flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 bg-gradient-to-r from-emerald-800 to-[#19866E] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
             <div className="p-2 bg-white/10 rounded-xl">
               <RefreshCw className="w-5 h-5 text-emerald-200 animate-spin-slow" />
@@ -182,8 +182,8 @@ export const RenewalModal: React.FC<RenewalModalProps> = ({
           {/* New Validity Period */}
           <div className="p-4 bg-emerald-50/50 border border-emerald-200/80 rounded-xl space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-[#0B5D2A] flex items-center space-x-1.5 text-xs">
-                <Calendar className="w-4 h-4 text-[#168A45]" />
+              <span className="font-bold text-[#0E4D40] flex items-center space-x-1.5 text-xs">
+                <Calendar className="w-4 h-4 text-[#19866E]" />
                 <span>New Validity Dates</span>
               </span>
               {/* Quick Duration Buttons */}
@@ -192,21 +192,21 @@ export const RenewalModal: React.FC<RenewalModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleQuickDuration(1)}
-                  className="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[#0B5D2A] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
+                  className="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[#0E4D40] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
                 >
                   +1 Year
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickDuration(2)}
-                  className="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[#0B5D2A] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
+                  className="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[#0E4D40] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
                 >
                   +2 Years
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickDuration(3)}
-                  className="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[#0B5D2A] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
+                  className="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[#0E4D40] hover:bg-emerald-100 font-semibold cursor-pointer text-[10px]"
                 >
                   +3 Years
                 </button>
@@ -373,7 +373,7 @@ export const RenewalModal: React.FC<RenewalModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2 text-xs font-bold text-white bg-[#168A45] hover:bg-[#0B5D2A] rounded-xl shadow-xs hover:shadow-md transition-all flex items-center space-x-2 cursor-pointer disabled:opacity-50"
+              className="px-5 py-2 text-xs font-bold text-white bg-[#19866E] hover:bg-[#0E4D40] rounded-xl shadow-xs hover:shadow-md transition-all flex items-center space-x-2 cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Confirm & Archive Prior Terms</span>

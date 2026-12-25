@@ -545,7 +545,7 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
               <div
                 className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                   projection.projectedVariance >= 0
-                    ? 'bg-emerald-50 text-[#168A45]'
+                    ? 'bg-emerald-50 text-[#19866E]'
                     : 'bg-red-50 text-red-600'
                 }`}
               >
@@ -558,7 +558,7 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
             </div>
             <div
               className={`text-xl font-extrabold tracking-tight ${
-                projection.projectedVariance >= 0 ? 'text-[#168A45]' : 'text-red-600'
+                projection.projectedVariance >= 0 ? 'text-[#19866E]' : 'text-red-600'
               }`}
             >
               {projection.projectedVariance >= 0 ? '+' : ''}
@@ -596,7 +596,7 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
                   Day {projection.depletionDay} ({projection.month} {projection.depletionDay})
                 </span>
               ) : (
-                <span className="text-[#168A45]">Within Budget</span>
+                <span className="text-[#19866E]">Within Budget</span>
               )}
             </div>
           </div>
@@ -611,11 +611,11 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
           <div>
             <div className="flex items-center justify-between text-slate-500 mb-1.5">
               <span className="text-[11px] font-bold uppercase tracking-wider">Safe Target Burn</span>
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#168A45] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#19866E] flex items-center justify-center">
                 <Target className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-xl font-extrabold text-[#168A45] tracking-tight">
+            <div className="text-xl font-extrabold text-[#19866E] tracking-tight">
               {formatINR(projection.safeRemainingDailyBurn)}
               <span className="text-xs font-normal text-slate-500"> / day</span>
             </div>
@@ -780,8 +780,8 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
             >
               <defs>
                 <linearGradient id="actualSpendGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#168A45" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#168A45" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#19866E" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="#19866E" stopOpacity={0.0} />
                 </linearGradient>
                 <linearGradient id="projSpendGradient" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#7C3AED" stopOpacity={0.2} />
@@ -842,10 +842,10 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
                 type="monotone"
                 dataKey="actualSpend"
                 name="Actual Spend to Date"
-                stroke="#168A45"
+                stroke="#19866E"
                 strokeWidth={2.5}
                 fill="url(#actualSpendGradient)"
-                dot={{ r: 2.5, fill: '#168A45', strokeWidth: 1 }}
+                dot={{ r: 2.5, fill: '#19866E', strokeWidth: 1 }}
               />
 
               {/* Budget Limit Reference Line */}
@@ -885,7 +885,7 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
         {/* Legend / Status Pill Below Chart */}
         <div className="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#168A45]"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#19866E]"></span>
             <span className="font-semibold text-slate-700">Actual Spend (Day 1 - {projection.daysElapsed}):</span>
             <span className="font-bold text-slate-900">{formatINR(projection.currentSpend)}</span>
           </div>
@@ -919,7 +919,7 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
                 ? 'bg-red-100 text-red-700'
                 : projection.projectedVariancePercent >= 95
                 ? 'bg-amber-100 text-amber-800'
-                : 'bg-emerald-100 text-[#0B5D2A]'
+                : 'bg-emerald-100 text-[#0E4D40]'
             }`}
           >
             {projection.isBreachProjected ? (
@@ -965,7 +965,7 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
                   benchmark of <strong className="font-bold">{formatINR(projection.idealLinearDailyBurn)}/day</strong>.
                   Estimated month-end expenditure is projected at{' '}
                   <strong className="font-bold">{formatINR(projection.projectedEOMSpend)}</strong>, reserving{' '}
-                  <strong className="font-bold text-[#0B5D2A]">
+                  <strong className="font-bold text-[#0E4D40]">
                     +{formatINR(projection.projectedVariance)} in budget headroom
                   </strong>{' '}
                   ({(100 - projection.projectedVariancePercent).toFixed(1)}% buffer).
@@ -1040,7 +1040,7 @@ export const BudgetProjectionView: React.FC<BudgetProjectionViewProps> = ({
                   </td>
                   <td
                     className={`px-4 py-3.5 text-right font-mono font-bold ${
-                      cat.projectedVariance >= 0 ? 'text-[#168A45]' : 'text-red-600'
+                      cat.projectedVariance >= 0 ? 'text-[#19866E]' : 'text-red-600'
                     }`}
                   >
                     {cat.projectedVariance >= 0 ? '+' : ''}

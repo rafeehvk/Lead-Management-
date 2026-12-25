@@ -10,7 +10,7 @@ export type InvoiceThemeStyle =
   | 'thermal';        // Compact Thermal / POS (condensed columns, slip layout, high information density)
 
 export type InvoiceThemeColor =
-  | 'emerald'        // #0B5D2A (My Billbook Default Emerald Green)
+  | 'emerald'        // #0E4D40 (My Billbook Default Emerald Green)
   | 'blue'           // #1E40AF (Sapphire Navy)
   | 'purple'         // #6B21A8 (Royal Purple)
   | 'red'            // #991B1B (Ruby Crimson)
@@ -96,13 +96,13 @@ export const THEME_COLOR_PALETTES: Record<InvoiceThemeColor, ColorPaletteDef> = 
   emerald: {
     id: 'emerald',
     name: 'Emerald Green (My Billbook)',
-    hex: '#0B5D2A',
-    primaryClass: 'bg-[#0B5D2A]',
-    bgLightClass: 'bg-[#EAF7EF]',
-    borderClass: 'border-[#0B5D2A]',
-    textClass: 'text-[#0B5D2A]',
+    hex: '#0E4D40',
+    primaryClass: 'bg-[#0E4D40]',
+    bgLightClass: 'bg-[#E6F4F0]',
+    borderClass: 'border-[#0E4D40]',
+    textClass: 'text-[#0E4D40]',
     badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-    headerBg: '#0B5D2A',
+    headerBg: '#0E4D40',
     headerText: '#FFFFFF',
   },
   blue: {

@@ -113,7 +113,7 @@ export const ExecutiveHeader: React.FC<ExecutiveHeaderProps> = ({
                 onChange={(e) =>
                   onFilterChange({ dateRange: e.target.value as DashboardDateRange })
                 }
-                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#168A45]"
+                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#19866E]"
               >
                 <option value="all">All Time History</option>
                 <option value="today">Today Only</option>
@@ -132,7 +132,7 @@ export const ExecutiveHeader: React.FC<ExecutiveHeaderProps> = ({
               <select
                 value={filterState.branch}
                 onChange={(e) => onFilterChange({ branch: e.target.value })}
-                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#168A45]"
+                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#19866E]"
               >
                 {branches.map((b) => (
                   <option key={b} value={b}>
@@ -150,7 +150,7 @@ export const ExecutiveHeader: React.FC<ExecutiveHeaderProps> = ({
               <select
                 value={filterState.department}
                 onChange={(e) => onFilterChange({ department: e.target.value })}
-                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#168A45]"
+                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#19866E]"
               >
                 {departments.map((d) => (
                   <option key={d} value={d}>
@@ -168,7 +168,7 @@ export const ExecutiveHeader: React.FC<ExecutiveHeaderProps> = ({
               <select
                 value={filterState.employeeId}
                 onChange={(e) => onFilterChange({ employeeId: e.target.value })}
-                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#168A45]"
+                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#19866E]"
               >
                 <option value="all">All Employees ({staff.length})</option>
                 {staff.map((s) => (
@@ -187,7 +187,7 @@ export const ExecutiveHeader: React.FC<ExecutiveHeaderProps> = ({
               <select
                 value={filterState.leadOwner}
                 onChange={(e) => onFilterChange({ leadOwner: e.target.value })}
-                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#168A45]"
+                className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 outline-none focus:border-[#19866E]"
               >
                 <option value="all">All Lead Owners</option>
                 {users.map((u) => (

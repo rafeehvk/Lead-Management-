@@ -144,7 +144,7 @@ export const DocumentExpirySection: React.FC<DocumentExpirySectionProps> = ({
 
         <button
           onClick={onNavigateToDocumentRegistry}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#EAF7EF] hover:bg-[#D9E5DD] text-[#0B5D2A] text-xs font-bold transition-all cursor-pointer shadow-2xs self-start sm:self-auto"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#E6F4F0] hover:bg-[#D5E2DE] text-[#0E4D40] text-xs font-bold transition-all cursor-pointer shadow-2xs self-start sm:self-auto"
         >
           <span>Open Full Document Registry</span>
           <ChevronRight className="w-4 h-4" />
@@ -269,7 +269,7 @@ export const DocumentExpirySection: React.FC<DocumentExpirySectionProps> = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search document name, entity, or reference no..."
-              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none focus:border-[#168A45]"
+              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none focus:border-[#19866E]"
             />
           </div>
         </div>
@@ -412,7 +412,7 @@ export const DocumentExpirySection: React.FC<DocumentExpirySectionProps> = ({
                       </button>
                       <button
                         onClick={() => onOpenRenewModal(doc)}
-                        className="px-2 py-1 rounded bg-[#168A45] hover:bg-[#0B5D2A] text-white text-[10px] font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
+                        className="px-2 py-1 rounded bg-[#19866E] hover:bg-[#0E4D40] text-white text-[10px] font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
                         title="Renew Document"
                       >
                         <RefreshCw className="w-3 h-3" />
@@ -433,7 +433,7 @@ export const DocumentExpirySection: React.FC<DocumentExpirySectionProps> = ({
         </span>
         <button
           onClick={onNavigateToDocumentRegistry}
-          className="font-bold text-[#0B5D2A] hover:text-[#168A45] flex items-center space-x-1 cursor-pointer"
+          className="font-bold text-[#0E4D40] hover:text-[#19866E] flex items-center space-x-1 cursor-pointer"
         >
           <span>View All in Full Registry</span>
           <ChevronRight className="w-3.5 h-3.5" />

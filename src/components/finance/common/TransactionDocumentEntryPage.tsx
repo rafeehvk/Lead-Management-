@@ -780,7 +780,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
             )}
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-[#0B5D2A] border border-emerald-200 uppercase tracking-wide">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-[#0E4D40] border border-emerald-200 uppercase tracking-wide">
                   New Transaction
                 </span>
                 <span className="text-xs text-slate-400">•</span>
@@ -800,11 +800,11 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                 onClick={() => handlePartyTypeChange('Customer')}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   partyType === 'Customer'
-                    ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80 font-black'
+                    ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80 font-black'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <ShoppingBag className="w-3.5 h-3.5 text-[#168A45]" />
+                <ShoppingBag className="w-3.5 h-3.5 text-[#19866E]" />
                 <span>Customer (Sales)</span>
               </button>
 
@@ -846,7 +846,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                   onClick={() => setDocType('sales-invoice')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                     docType === 'sales-invoice'
-                      ? 'bg-[#0B5D2A] text-white shadow-xs'
+                      ? 'bg-[#0E4D40] text-white shadow-xs'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -857,7 +857,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                   onClick={() => setDocType('sales-order')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                     docType === 'sales-order'
-                      ? 'bg-[#0B5D2A] text-white shadow-xs'
+                      ? 'bg-[#0E4D40] text-white shadow-xs'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -868,7 +868,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                   onClick={() => setDocType('sales-quotation')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                     docType === 'sales-quotation'
-                      ? 'bg-[#0B5D2A] text-white shadow-xs'
+                      ? 'bg-[#0E4D40] text-white shadow-xs'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -879,7 +879,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                   onClick={() => setDocType('sales-return')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                     docType === 'sales-return'
-                      ? 'bg-[#0B5D2A] text-white shadow-xs'
+                      ? 'bg-[#0E4D40] text-white shadow-xs'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -975,7 +975,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
               <div className="flex items-center gap-2">
                 <div
                   className={`w-7 h-7 rounded-lg flex items-center justify-center ${
-                    partyType === 'Customer' ? 'bg-emerald-100 text-[#0B5D2A]' : 'bg-blue-100 text-blue-700'
+                    partyType === 'Customer' ? 'bg-emerald-100 text-[#0E4D40]' : 'bg-blue-100 text-blue-700'
                   }`}
                 >
                   <Building2 className="w-4 h-4" />
@@ -991,7 +991,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
               <button
                 type="button"
                 onClick={() => setIsNewPartyModalOpen(true)}
-                className="text-xs font-bold text-[#0B5D2A] hover:text-[#08461F] flex items-center gap-1 cursor-pointer hover:underline"
+                className="text-xs font-bold text-[#0E4D40] hover:text-[#08461F] flex items-center gap-1 cursor-pointer hover:underline"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>+ New Party</span>
@@ -1006,7 +1006,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
               <select
                 value={selectedPartyId}
                 onChange={(e) => setSelectedPartyId(e.target.value)}
-                className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0B5D2A] transition-all cursor-pointer"
+                className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0E4D40] transition-all cursor-pointer"
               >
                 {availableParties.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -1111,7 +1111,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                   type="checkbox"
                   checked={sameAsBilling}
                   onChange={(e) => setSameAsBilling(e.target.checked)}
-                  className="rounded text-[#0B5D2A] focus:ring-emerald-500 w-3.5 h-3.5"
+                  className="rounded text-[#0E4D40] focus:ring-emerald-500 w-3.5 h-3.5"
                 />
                 <span>Same as Bill To</span>
               </label>
@@ -1125,7 +1125,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
               <select
                 value={placeOfSupplyCode}
                 onChange={(e) => setPlaceOfSupplyCode(e.target.value)}
-                className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0B5D2A] transition-all cursor-pointer"
+                className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0E4D40] transition-all cursor-pointer"
               >
                 {GST_STATE_CODES.map((state) => (
                   <option key={state.code} value={state.code}>
@@ -1157,7 +1157,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                 onChange={(e) => setShippingAddress(e.target.value)}
                 placeholder="Enter destination delivery address..."
                 className={`w-full rounded-xl px-3 py-2 text-xs border border-gray-300 transition-all ${
-                  sameAsBilling ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0B5D2A]'
+                  sameAsBilling ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0E4D40]'
                 }`}
               />
             </div>
@@ -1226,7 +1226,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                   {isDocNumberCustom ? 'Auto Sequence' : 'Custom Number'}
                 </button>
               </div>
-              <div className="flex rounded-xl border border-gray-200 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-[#0B5D2A] bg-white shadow-2xs">
+              <div className="flex rounded-xl border border-gray-200 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-[#0E4D40] bg-white shadow-2xs">
                 <span className="inline-flex items-center px-3 bg-slate-100 border-r border-gray-200 text-xs font-black text-slate-800 uppercase tracking-tight select-none">
                   {getDocumentName(docType)}
                 </span>
@@ -1256,7 +1256,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                     // re-trigger payment terms calculation
                     handlePaymentTermsChange(paymentTerms);
                   }}
-                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0B5D2A]"
+                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0E4D40]"
                 />
               </div>
 
@@ -1266,7 +1266,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0B5D2A]"
+                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0E4D40]"
                 />
               </div>
             </div>
@@ -1278,7 +1278,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                 <select
                   value={paymentTerms}
                   onChange={(e) => handlePaymentTermsChange(e.target.value)}
-                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0B5D2A] cursor-pointer"
+                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0E4D40] cursor-pointer"
                 >
                   <option value="Immediate">Due on Receipt (0 days)</option>
                   <option value="Net 7">Net 7 Days</option>
@@ -1295,7 +1295,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                 <select
                   value={paymentType}
                   onChange={(e) => setPaymentType(e.target.value)}
-                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0B5D2A] cursor-pointer"
+                  className="w-full bg-slate-50 border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0E4D40] cursor-pointer"
                 >
                   <option value="Credit / On Account">Credit / On Account</option>
                   <option value="Bank Transfer (NEFT/RTGS)">Bank Transfer (NEFT/RTGS)</option>
@@ -1327,7 +1327,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
       <div className="bg-white border border-gray-200 rounded-2xl shadow-xs overflow-hidden mb-6">
         <div className="p-4 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-emerald-100 text-[#0B5D2A] flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-emerald-100 text-[#0E4D40] flex items-center justify-center">
               <Package className="w-4 h-4" />
             </div>
             <div>
@@ -1341,7 +1341,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
             <button
               type="button"
               onClick={() => handleAddLineItem()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B5D2A] text-white text-xs font-bold hover:bg-[#08461F] transition-colors shadow-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0E4D40] text-white text-xs font-bold hover:bg-[#08461F] transition-colors shadow-xs cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>+ Add Row</span>
@@ -1525,9 +1525,9 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
           <button
             type="button"
             onClick={() => handleAddLineItem()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dashed border-gray-300 text-slate-700 font-bold hover:border-emerald-500 hover:text-[#0B5D2A] transition-colors cursor-pointer bg-white"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dashed border-gray-300 text-slate-700 font-bold hover:border-emerald-500 hover:text-[#0E4D40] transition-colors cursor-pointer bg-white"
           >
-            <Plus className="w-4 h-4 text-[#168A45]" />
+            <Plus className="w-4 h-4 text-[#19866E]" />
             <span>+ Add Another Line Item</span>
           </button>
 
@@ -1546,7 +1546,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
           <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-xs">
             <div className="flex items-center justify-between mb-3 pb-3 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-emerald-100 text-[#0B5D2A] flex items-center justify-center">
+                <div className="w-7 h-7 rounded-lg bg-emerald-100 text-[#0E4D40] flex items-center justify-center">
                   <DollarSign className="w-4 h-4" />
                 </div>
                 <div>
@@ -1560,7 +1560,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                   type="checkbox"
                   checked={isMarkAsPaid}
                   onChange={(e) => setIsMarkAsPaid(e.target.checked)}
-                  className="rounded text-[#0B5D2A] focus:ring-emerald-500 w-4 h-4"
+                  className="rounded text-[#0E4D40] focus:ring-emerald-500 w-4 h-4"
                 />
                 <span>Mark as Paid Immediately</span>
               </label>
@@ -1644,7 +1644,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Notes to recipient..."
-              className="w-full bg-slate-50 border border-gray-300 rounded-xl p-3 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0B5D2A]"
+              className="w-full bg-slate-50 border border-gray-300 rounded-xl p-3 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0E4D40]"
             />
 
             <div className="mt-3">
@@ -1654,7 +1654,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                 value={termsAndConditions}
                 onChange={(e) => setTermsAndConditions(e.target.value)}
                 placeholder="Terms & Conditions..."
-                className="w-full bg-slate-50 border border-gray-300 rounded-xl p-3 text-xs text-slate-800 font-mono text-[11px] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0B5D2A]"
+                className="w-full bg-slate-50 border border-gray-300 rounded-xl p-3 text-xs text-slate-800 font-mono text-[11px] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0E4D40]"
               />
             </div>
           </div>
@@ -1812,7 +1812,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
               type="button"
               disabled={isSubmitting}
               onClick={() => handleSaveDocument({ andCreateNew: true })}
-              className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-xs font-bold text-[#0B5D2A] hover:bg-emerald-100 transition-colors cursor-pointer"
+              className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-xs font-bold text-[#0E4D40] hover:bg-emerald-100 transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Save & New</span>
@@ -1822,7 +1822,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
               type="button"
               disabled={isSubmitting}
               onClick={() => handleSaveDocument()}
-              className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0B5D2A] text-white text-xs font-black hover:bg-[#08461F] transition-all shadow-md hover:shadow-lg cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0E4D40] text-white text-xs font-black hover:bg-[#08461F] transition-all shadow-md hover:shadow-lg cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
@@ -1861,7 +1861,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
             {/* Modal Header */}
             <div className="bg-white rounded-xl p-4 mb-4 border border-gray-200 shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#0B5D2A] flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#0E4D40] flex items-center justify-center font-bold">
                   <Printer className="w-5 h-5" />
                 </div>
                 <div>
@@ -1959,7 +1959,7 @@ export const TransactionDocumentEntryPage: React.FC<TransactionDocumentEntryPage
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0B5D2A] text-white text-xs font-bold hover:bg-[#168A45] transition-colors cursor-pointer shadow-xs"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0E4D40] text-white text-xs font-bold hover:bg-[#19866E] transition-colors cursor-pointer shadow-xs"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print Document</span>

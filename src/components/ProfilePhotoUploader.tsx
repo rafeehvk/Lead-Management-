@@ -147,14 +147,14 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center space-x-4 bg-[#F7FAF8] p-3 rounded-xl border border-gray-200">
+      <div className="flex items-center space-x-4 bg-[#F4F6F5] p-3 rounded-xl border border-gray-200">
         {/* Avatar preview container with interactive camera icon */}
         <div className="relative group shrink-0">
           <div
             onClick={() => fileInputRef.current?.click()}
             className={`${avatarDimensions} rounded-full overflow-hidden border-2 ${
-              currentAvatar ? 'border-[#168A45]' : 'border-dashed border-gray-300'
-            } bg-slate-100 flex items-center justify-center cursor-pointer shadow-xs transition-all group-hover:border-[#168A45] group-hover:shadow-md`}
+              currentAvatar ? 'border-[#19866E]' : 'border-dashed border-gray-300'
+            } bg-slate-100 flex items-center justify-center cursor-pointer shadow-xs transition-all group-hover:border-[#19866E] group-hover:shadow-md`}
             title="Click to choose a new photo"
           >
             {currentAvatar ? (
@@ -169,7 +169,7 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
                 }}
               />
             ) : (
-              <div className="w-full h-full bg-[#168A45] text-white flex items-center justify-center font-bold text-lg">
+              <div className="w-full h-full bg-[#19866E] text-white flex items-center justify-center font-bold text-lg">
                 {initialLetter}
               </div>
             )}
@@ -184,7 +184,7 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="absolute -bottom-1 -right-1 bg-white text-slate-700 p-1 rounded-full border border-gray-200 shadow-xs hover:text-[#168A45] hover:border-[#168A45] transition-colors"
+            className="absolute -bottom-1 -right-1 bg-white text-slate-700 p-1 rounded-full border border-gray-200 shadow-xs hover:text-[#19866E] hover:border-[#19866E] transition-colors"
             title="Upload photo"
           >
             <Camera className="w-3 h-3" />
@@ -205,7 +205,7 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading}
-              className="px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-lg flex items-center space-x-1.5 transition-colors shadow-2xs disabled:opacity-50 cursor-pointer"
+              className="px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-lg flex items-center space-x-1.5 transition-colors shadow-2xs disabled:opacity-50 cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>{isUploading ? 'Uploading...' : currentAvatar ? 'Change Photo' : 'Upload Photo'}</span>
@@ -295,7 +295,7 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
                     setShowPresets(false);
                   }}
                   className={`relative w-10 h-10 rounded-full overflow-hidden border-2 transition-all cursor-pointer ${
-                    isSelected ? 'border-[#168A45] ring-2 ring-[#168A45]/20 scale-105' : 'border-gray-200 hover:border-[#168A45]'
+                    isSelected ? 'border-[#19866E] ring-2 ring-[#19866E]/20 scale-105' : 'border-gray-200 hover:border-[#19866E]'
                   }`}
                 >
                   <img
@@ -305,7 +305,7 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
                     className="w-full h-full object-cover"
                   />
                   {isSelected && (
-                    <div className="absolute inset-0 bg-[#168A45]/30 flex items-center justify-center text-white">
+                    <div className="absolute inset-0 bg-[#19866E]/30 flex items-center justify-center text-white">
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                   )}
@@ -335,12 +335,12 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
               placeholder="https://example.com/avatar.jpg"
               value={customUrl}
               onChange={(e) => setCustomUrl(e.target.value)}
-              className="flex-1 bg-[#F7FAF8] border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+              className="flex-1 bg-[#F4F6F5] border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
             />
             <button
               type="button"
               onClick={handleApplyUrl}
-              className="px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+              className="px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
             >
               Apply
             </button>

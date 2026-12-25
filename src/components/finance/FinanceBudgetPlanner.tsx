@@ -71,7 +71,7 @@ const DEPARTMENTS = [
 ];
 
 const COLOR_PRESETS = [
-  '#168A45', // Emerald
+  '#19866E', // Emerald
   '#0284C7', // Sky blue
   '#7C3AED', // Purple
   '#D97706', // Amber
@@ -128,7 +128,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
     code: '',
     department: 'Operations',
     annualCap: 1200000,
-    color: '#168A45',
+    color: '#19866E',
     description: '',
     alertThresholdPercent: 90,
     isHardCap: false,
@@ -621,7 +621,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
 
             <button
               onClick={() => handleSaveCategoryCaps()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#168A45] hover:bg-[#127238] shadow-2xs transition-all active:scale-98"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#19866E] hover:bg-[#127238] shadow-2xs transition-all active:scale-98"
             >
               <Save className="w-4 h-4" />
               Save & Sync Caps
@@ -663,7 +663,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
         <div className="bg-white border border-gray-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
             <span>TOTAL ANNUAL BUDGET CAP</span>
-            <span className="p-1 rounded-md bg-emerald-50 text-[#168A45]">
+            <span className="p-1 rounded-md bg-emerald-50 text-[#19866E]">
               <Building2 className="w-4 h-4" />
             </span>
           </div>
@@ -761,7 +761,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Calendar className="w-4 h-4 text-[#168A45]" />
+            <Calendar className="w-4 h-4 text-[#19866E]" />
             Monthly Deep-Dive Planner
           </button>
 
@@ -813,7 +813,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
               <span className="text-xs text-slate-400">Quick tip: Click any cell to adjust cap</span>
               <button
                 onClick={() => handleSaveCategoryCaps()}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-[#168A45] border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-[#19866E] border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1.5"
               >
                 <Save className="w-3.5 h-3.5" />
                 Apply Changes
@@ -1012,7 +1012,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => handleSaveCategoryCaps()}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#168A45] hover:bg-[#127238] shadow-2xs transition-all"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#19866E] hover:bg-[#127238] shadow-2xs transition-all"
               >
                 Save All Monthly Category Caps
               </button>
@@ -1050,7 +1050,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
                     onClick={() => setSelectedMonth(m)}
                     className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition-all ${
                       isSelected
-                        ? 'bg-emerald-50 border-[#168A45] text-emerald-950 font-bold shadow-2xs ring-2 ring-[#168A45]/20'
+                        ? 'bg-emerald-50 border-[#19866E] text-emerald-950 font-bold shadow-2xs ring-2 ring-[#19866E]/20'
                         : 'bg-white border-gray-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
                     }`}
                   >
@@ -1188,7 +1188,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
                               ? 'bg-rose-600'
                               : isNearThreshold
                               ? 'bg-amber-500'
-                              : 'bg-[#168A45]'
+                              : 'bg-[#19866E]'
                           }`}
                           style={{ width: `${Math.min(100, utilRate)}%` }}
                         />
@@ -1290,7 +1290,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
           <div className="flex justify-end mt-4">
             <button
               onClick={() => handleSaveCategoryCaps()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#168A45] hover:bg-[#127238] shadow-2xs transition-all active:scale-98"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#19866E] hover:bg-[#127238] shadow-2xs transition-all active:scale-98"
             >
               <Save className="w-4 h-4" />
               Save {MONTH_NAMES[selectedMonth]} Category Caps
@@ -1388,7 +1388,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
                       });
                       setHasUnsavedSettings(true);
                     }}
-                    className="mt-0.5 h-4 w-4 text-[#168A45] rounded border-gray-300 focus:ring-emerald-500"
+                    className="mt-0.5 h-4 w-4 text-[#19866E] rounded border-gray-300 focus:ring-emerald-500"
                   />
                   <label htmlFor="autoSyncLimits" className="text-xs text-slate-700">
                     <strong className="block text-slate-900 font-semibold mb-0.5">
@@ -1442,7 +1442,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
                       });
                       setHasUnsavedSettings(true);
                     }}
-                    className="w-full accent-[#168A45]"
+                    className="w-full accent-[#19866E]"
                   />
                   <span className="text-[11px] text-slate-400">
                     Categories will display an amber advisory warning once expenditures reach this percentage of their monthly cap.
@@ -1550,7 +1550,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
               <div className="flex items-center gap-3">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#168A45] hover:bg-[#127238] shadow-2xs transition-all active:scale-98"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#19866E] hover:bg-[#127238] shadow-2xs transition-all active:scale-98"
                 >
                   <Save className="w-4 h-4" />
                   Save Module Settings
@@ -1728,7 +1728,7 @@ export const FinanceBudgetPlanner: React.FC<FinanceBudgetPlannerProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-bold text-white bg-[#168A45] hover:bg-[#127238] rounded-xl shadow-2xs"
+                  className="px-4 py-2 text-xs font-bold text-white bg-[#19866E] hover:bg-[#127238] rounded-xl shadow-2xs"
                 >
                   {editingCategory ? 'Update Category' : 'Add Category Cap'}
                 </button>

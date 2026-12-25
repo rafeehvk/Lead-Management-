@@ -363,7 +363,7 @@ export const AdvanceAdjustmentManagementView: React.FC<AdvanceAdjustmentManageme
                                   type: adv.advanceType,
                                 })
                               }
-                              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+                              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold shadow-2xs transition-colors cursor-pointer"
                             >
                               <Layers className="w-3.5 h-3.5" />
                               <span>Adjust Against Invoices</span>

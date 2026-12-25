@@ -282,7 +282,7 @@ export const AssetMovementRegisterView: React.FC<AssetMovementRegisterViewProps>
                     currentAsset.status === 'Active' || currentAsset.status === 'Available'
                       ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                       : currentAsset.status === 'Allocated' || currentAsset.status === 'Deployed'
-                      ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#168A45]'
+                      ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#19866E]'
                       : currentAsset.status === 'Under Maintenance' || currentAsset.status === 'In Maintenance'
                       ? 'bg-amber-100 text-amber-800 border border-amber-300'
                       : currentAsset.status === 'Checked Out'
@@ -448,7 +448,7 @@ export const AssetMovementRegisterView: React.FC<AssetMovementRegisterViewProps>
                   return (
                     <tr
                       key={m.id}
-                      className={`hover:bg-[#F7FAF8] transition-colors ${
+                      className={`hover:bg-[#F4F6F5] transition-colors ${
                         isCurrentAsset ? 'bg-emerald-50/20' : ''
                       }`}
                     >

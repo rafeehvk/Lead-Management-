@@ -172,7 +172,7 @@ export const VendorSpendBudgetContributionView: React.FC<VendorSpendBudgetContri
           ? '#DC2626'
           : v.concentrationRisk === 'Moderate'
           ? '#D97706'
-          : '#168A45',
+          : '#19866E',
     }));
   }, [filteredVendors]);
 
@@ -183,7 +183,7 @@ export const VendorSpendBudgetContributionView: React.FC<VendorSpendBudgetContri
     const others = sorted.slice(5);
     const othersSpend = others.reduce((sum, v) => sum + v.effectiveSpend, 0);
 
-    const colors = ['#168A45', '#2563EB', '#7C3AED', '#D97706', '#0D9488', '#94A3B8'];
+    const colors = ['#19866E', '#2563EB', '#7C3AED', '#D97706', '#0D9488', '#94A3B8'];
 
     const result = top5.map((v, i) => ({
       name: v.vendorName.split(' ')[0] + ' (' + v.vendorCode + ')',
@@ -428,12 +428,12 @@ export const VendorSpendBudgetContributionView: React.FC<VendorSpendBudgetContri
           <div id="metric-potential-savings" className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-emerald-800">Identified Annual Savings</span>
-              <span className="p-1.5 rounded-lg bg-emerald-100 text-[#168A45]">
+              <span className="p-1.5 rounded-lg bg-emerald-100 text-[#19866E]">
                 <Sparkles className="w-4 h-4" />
               </span>
             </div>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-bold text-[#0B5D2A]">
+              <span className="text-2xl font-bold text-[#0E4D40]">
                 {formatCompactINR(analysisData.totalPotentialSavings)}
               </span>
               <span className="text-xs font-semibold text-emerald-700">/ year</span>
@@ -453,7 +453,7 @@ export const VendorSpendBudgetContributionView: React.FC<VendorSpendBudgetContri
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
             <div>
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-[#168A45]" />
+                <BarChart3 className="w-4 h-4 text-[#19866E]" />
                 <span>Supplier Spend vs. Total Budget Contribution Benchmark</span>
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -599,7 +599,7 @@ export const VendorSpendBudgetContributionView: React.FC<VendorSpendBudgetContri
                     dataKey="spendLakhs"
                     name="Spend (₹ Lakhs)"
                     radius={[6, 6, 0, 0]}
-                    fill="#168A45"
+                    fill="#19866E"
                   >
                     {chartData.map((entry, index) => (
                       <Cell
@@ -609,7 +609,7 @@ export const VendorSpendBudgetContributionView: React.FC<VendorSpendBudgetContri
                             ? '#EF4444'
                             : entry.concentrationRisk === 'Moderate'
                             ? '#F59E0B'
-                            : '#168A45'
+                            : '#19866E'
                         }
                       />
                     ))}
@@ -965,7 +965,7 @@ export const VendorSpendBudgetContributionView: React.FC<VendorSpendBudgetContri
         <div className="p-4 sm:p-5 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-50/50">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Building2 className="w-4.5 h-4.5 text-[#168A45]" />
+              <Building2 className="w-4.5 h-4.5 text-[#19866E]" />
               <span>Supplier Budget Absorption & Optimization Matrix</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -1308,19 +1308,19 @@ export const VendorSpendBudgetContributionView: React.FC<VendorSpendBudgetContri
                 <span className="text-xs font-bold text-slate-700">Procurement Officer Action Items:</span>
                 <div className="space-y-1.5 text-xs text-slate-600">
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#168A45] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#19866E] shrink-0 mt-0.5" />
                     <span>
                       Initiate vendor contract review 60 days prior to renewal with multi-tier volume pricing.
                     </span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#168A45] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#19866E] shrink-0 mt-0.5" />
                     <span>
                       Audit invoices for SLA compliance and apply prompt settlement discounts (e.g. 2/10 Net 30).
                     </span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#168A45] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#19866E] shrink-0 mt-0.5" />
                     <span>
                       Cross-verify vendor billings against departmental budget category limits before CFO sign-off.
                     </span>

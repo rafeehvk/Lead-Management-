@@ -120,7 +120,7 @@ export const OperationsCommercialSection: React.FC<OperationsCommercialSectionPr
       {/* Header with Unified Tri-Pillar Link */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-100">
         <div className="flex items-center space-x-3">
-          <div className="p-2.5 rounded-xl bg-gradient-to-tr from-[#0B5D2A] to-[#168A45] text-white shadow-xs">
+          <div className="p-2.5 rounded-xl bg-gradient-to-tr from-[#0E4D40] to-[#19866E] text-white shadow-xs">
             <Layers className="w-5 h-5" />
           </div>
           <div>
@@ -128,7 +128,7 @@ export const OperationsCommercialSection: React.FC<OperationsCommercialSectionPr
               <h3 className="text-base font-bold text-slate-900 tracking-tight">
                 Commercial & Supply Chain Operations
               </h3>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#0B5D2A] border border-emerald-200">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#0E4D40] border border-emerald-200">
                 Sales · Purchase · Inventory
               </span>
             </div>
@@ -218,7 +218,7 @@ export const OperationsCommercialSection: React.FC<OperationsCommercialSectionPr
           <div className="space-y-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <div className="p-2 rounded-xl bg-emerald-100 text-[#0B5D2A]">
+                <div className="p-2 rounded-xl bg-emerald-100 text-[#0E4D40]">
                   <ShoppingBag className="w-4 h-4" />
                 </div>
                 <div>
@@ -226,7 +226,7 @@ export const OperationsCommercialSection: React.FC<OperationsCommercialSectionPr
                   <p className="text-[11px] text-slate-500">Procurement, POs & AP</p>
                 </div>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#0B5D2A] border border-emerald-200">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#0E4D40] border border-emerald-200">
                 {metrics.openPOsCount} Open POs
               </span>
             </div>
@@ -258,7 +258,7 @@ export const OperationsCommercialSection: React.FC<OperationsCommercialSectionPr
             <button
               type="button"
               onClick={() => onNavigateToTab('purchase-request')}
-              className="text-[11px] font-semibold text-[#0B5D2A] hover:text-[#168A45] flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-semibold text-[#0E4D40] hover:text-[#19866E] flex items-center gap-1 cursor-pointer"
             >
               <Plus className="w-3 h-3" />
               <span>New PR</span>
@@ -266,7 +266,7 @@ export const OperationsCommercialSection: React.FC<OperationsCommercialSectionPr
             <button
               type="button"
               onClick={() => onNavigateToTab('purchase-dashboard')}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#0B5D2A] group-hover:text-[#168A45] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#0E4D40] group-hover:text-[#19866E] transition-colors cursor-pointer"
             >
               <span>Explore Purchase</span>
               <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />

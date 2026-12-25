@@ -35,7 +35,7 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
       <div className="hr-pdf-page w-[794px] h-[1123px] max-h-[1123px] bg-white relative flex flex-col justify-between overflow-hidden shadow-xl border border-slate-200 mx-auto text-xs p-10 box-border">
         {/* Top Corporate Header */}
         <div>
-          <div className="flex items-center justify-between border-b-2 border-[#168A45] pb-4 mb-4">
+          <div className="flex items-center justify-between border-b-2 border-[#19866E] pb-4 mb-4">
             <div className="flex items-center space-x-3">
               {navLogo ? (
                 <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center overflow-hidden shadow-2xs shrink-0">
@@ -47,7 +47,7 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
                   />
                 </div>
               ) : (
-                <div className="w-12 h-12 rounded-xl bg-[#168A45] text-white flex items-center justify-center font-black text-xl tracking-tight shadow-xs shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#19866E] text-white flex items-center justify-center font-black text-xl tracking-tight shadow-xs shrink-0">
                   {brandName.charAt(0).toUpperCase()}
                 </div>
               )}
@@ -55,7 +55,7 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
                 <h1 className="text-lg font-black text-slate-900 tracking-tight leading-tight uppercase">
                   {parentCompanyLegalName}
                 </h1>
-                <div className="text-xs font-bold text-[#0B5D2A] mt-0.5">
+                <div className="text-xs font-bold text-[#0E4D40] mt-0.5">
                   Staff Registration &amp; Onboarding
                 </div>
               </div>
@@ -73,7 +73,7 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
           {/* Staff Primary Identity Card */}
           <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/90 mb-4 flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <div className="w-16 h-16 rounded-xl bg-emerald-100 border-2 border-emerald-500 flex items-center justify-center text-2xl font-black text-[#0B5D2A] shadow-xs shrink-0 overflow-hidden">
+              <div className="w-16 h-16 rounded-xl bg-emerald-100 border-2 border-emerald-500 flex items-center justify-center text-2xl font-black text-[#0E4D40] shadow-xs shrink-0 overflow-hidden">
                 {staff.profilePhoto ? (
                   <img
                     src={staff.profilePhoto}
@@ -114,8 +114,8 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
 
           {/* Section 1: Personal & Contact Coordinates */}
           <div className="mb-4">
-            <div className="flex items-center space-x-2 text-xs font-bold text-[#0B5D2A] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0B5D2A] text-[10px] flex items-center justify-center font-extrabold">
+            <div className="flex items-center space-x-2 text-xs font-bold text-[#0E4D40] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0E4D40] text-[10px] flex items-center justify-center font-extrabold">
                 1
               </span>
               <span>Personal Coordinates & Demographics</span>
@@ -173,8 +173,8 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
 
           {/* Section 2: Residential Addresses */}
           <div className="mb-4">
-            <div className="flex items-center space-x-2 text-xs font-bold text-[#0B5D2A] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0B5D2A] text-[10px] flex items-center justify-center font-extrabold">
+            <div className="flex items-center space-x-2 text-xs font-bold text-[#0E4D40] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0E4D40] text-[10px] flex items-center justify-center font-extrabold">
                 2
               </span>
               <span>Residential Address Details</span>
@@ -204,8 +204,8 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
 
           {/* Section 3: Salary, Bank & Statutory Payroll Details */}
           <div>
-            <div className="flex items-center space-x-2 text-xs font-bold text-[#0B5D2A] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0B5D2A] text-[10px] flex items-center justify-center font-extrabold">
+            <div className="flex items-center space-x-2 text-xs font-bold text-[#0E4D40] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0E4D40] text-[10px] flex items-center justify-center font-extrabold">
                 3
               </span>
               <span>Statutory Compensation & Bank Account</span>
@@ -285,8 +285,8 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
 
           {/* Section 4: Educational & Professional Qualifications (Moved to Page 1 to eliminate bottom blank space) */}
           <div className="mt-4">
-            <div className="flex items-center space-x-2 text-xs font-bold text-[#0B5D2A] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0B5D2A] text-[10px] flex items-center justify-center font-extrabold">
+            <div className="flex items-center space-x-2 text-xs font-bold text-[#0E4D40] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0E4D40] text-[10px] flex items-center justify-center font-extrabold">
                 4
               </span>
               <span>Educational &amp; Professional Qualifications</span>
@@ -331,7 +331,7 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
         {/* Page 1 Footer */}
         <div className="border-t border-slate-200 pt-3 flex items-center justify-between text-[9px] text-slate-400">
           <div className="uppercase">{parentCompanyLegalName} • STAFF REGISTRATION &amp; ONBOARDING • FOR HR ARCHIVE ONLY</div>
-          <div className="font-bold tracking-widest text-[#168A45]">PAGE 1 OF 2</div>
+          <div className="font-bold tracking-widest text-[#19866E]">PAGE 1 OF 2</div>
         </div>
       </div>
 
@@ -339,7 +339,7 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
       <div className="hr-pdf-page w-[794px] h-[1123px] max-h-[1123px] bg-white relative flex flex-col justify-between overflow-hidden shadow-xl border border-slate-200 mx-auto text-xs p-10 box-border mt-6">
         <div>
           {/* Page 2 Mini Header */}
-          <div className="flex items-center justify-between border-b-2 border-[#168A45] pb-3 mb-4">
+          <div className="flex items-center justify-between border-b-2 border-[#19866E] pb-3 mb-4">
             <div className="flex items-center space-x-2.5">
               {navLogo ? (
                 <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 p-1 flex items-center justify-center overflow-hidden shrink-0">
@@ -351,7 +351,7 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
                   />
                 </div>
               ) : (
-                <div className="w-9 h-9 rounded-lg bg-[#168A45] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[#19866E] text-white flex items-center justify-center font-bold text-xs shrink-0">
                   {brandName.charAt(0).toUpperCase()}
                 </div>
               )}
@@ -359,7 +359,7 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
                 <div className="text-xs font-black text-slate-900 uppercase tracking-tight">
                   {parentCompanyLegalName}
                 </div>
-                <div className="font-bold text-[#0B5D2A] text-[10px]">
+                <div className="font-bold text-[#0E4D40] text-[10px]">
                   Staff Registration &amp; Onboarding • {staff.fullName} ({staff.id})
                 </div>
               </div>
@@ -369,8 +369,8 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
 
           {/* Section 5: Previous Employment & Experience History */}
           <div className="mb-4">
-            <div className="flex items-center space-x-2 text-xs font-bold text-[#0B5D2A] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0B5D2A] text-[10px] flex items-center justify-center font-extrabold">
+            <div className="flex items-center space-x-2 text-xs font-bold text-[#0E4D40] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0E4D40] text-[10px] flex items-center justify-center font-extrabold">
                 5
               </span>
               <span>Prior Career & Employment Experience</span>
@@ -410,8 +410,8 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
 
           {/* Section 6: Family Contacts & Dependents */}
           <div className="mb-4">
-            <div className="flex items-center space-x-2 text-xs font-bold text-[#0B5D2A] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0B5D2A] text-[10px] flex items-center justify-center font-extrabold">
+            <div className="flex items-center space-x-2 text-xs font-bold text-[#0E4D40] uppercase tracking-wider mb-2 border-b border-emerald-100 pb-1">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#0E4D40] text-[10px] flex items-center justify-center font-extrabold">
                 6
               </span>
               <span>Family Contacts &amp; Dependents</span>
@@ -524,7 +524,7 @@ export const PrintableStaffProfile: React.FC<PrintableStaffProfileProps> = ({
         {/* Page 2 Footer */}
         <div className="border-t border-slate-200 pt-3 flex items-center justify-between text-[9px] text-slate-400">
           <div>CASBIRO SOLUTIONS PRIVATE LIMITED • CONFIDENTIAL STAFF DOSSIER</div>
-          <div className="font-bold tracking-widest text-[#168A45]">PAGE 2 OF 2</div>
+          <div className="font-bold tracking-widest text-[#19866E]">PAGE 2 OF 2</div>
         </div>
       </div>
     </div>

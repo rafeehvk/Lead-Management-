@@ -227,10 +227,10 @@ export const ExpiryDashboardTab: React.FC<ExpiryDashboardTabProps> = ({
           className="p-3.5 rounded-2xl border bg-white border-emerald-200 hover:border-emerald-400 hover:shadow-md transition-all text-left group cursor-pointer"
         >
           <div className="flex items-center justify-between mb-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#168A45]"></span>
-            <CheckCircle2 className="w-4 h-4 text-[#168A45] group-hover:scale-110 transition-transform" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#19866E]"></span>
+            <CheckCircle2 className="w-4 h-4 text-[#19866E] group-hover:scale-110 transition-transform" />
           </div>
-          <div className="text-2xl font-black text-[#0B5D2A] tracking-tight">{metrics.renewedCount}</div>
+          <div className="text-2xl font-black text-[#0E4D40] tracking-tight">{metrics.renewedCount}</div>
           <div className="text-xs font-bold text-emerald-950">🟢 Renewed</div>
           <div className="text-[10px] text-emerald-700/80 mt-0.5">Audited history</div>
         </button>
@@ -286,7 +286,7 @@ export const ExpiryDashboardTab: React.FC<ExpiryDashboardTabProps> = ({
           </div>
           <button
             onClick={onOpenNewDocument}
-            className="px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-all cursor-pointer shrink-0 ml-2"
+            className="px-3.5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-all cursor-pointer shrink-0 ml-2"
           >
             + Register Doc
           </button>
@@ -307,7 +307,7 @@ export const ExpiryDashboardTab: React.FC<ExpiryDashboardTabProps> = ({
           </div>
           <button
             onClick={() => onNavigateToDocuments()}
-            className="text-xs font-bold text-[#168A45] hover:text-[#0B5D2A] flex items-center space-x-1 cursor-pointer"
+            className="text-xs font-bold text-[#19866E] hover:text-[#0E4D40] flex items-center space-x-1 cursor-pointer"
           >
             <span>View All Documents</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -381,7 +381,7 @@ export const ExpiryDashboardTab: React.FC<ExpiryDashboardTabProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenRenew(doc)}
-                          className="px-3 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold shadow-2xs transition-all cursor-pointer inline-flex items-center space-x-1"
+                          className="px-3 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold shadow-2xs transition-all cursor-pointer inline-flex items-center space-x-1"
                         >
                           <RefreshCw className="w-3 h-3" />
                           <span>Renew</span>
@@ -473,7 +473,7 @@ export const ExpiryDashboardTab: React.FC<ExpiryDashboardTabProps> = ({
                   iconSize={8}
                   wrapperStyle={{ fontSize: '10px' }}
                 />
-                <Bar dataKey="documents" name="Documents" fill="#168A45" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="documents" name="Documents" fill="#19866E" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="cost" name="Cost (k ₹)" fill="#6366F1" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

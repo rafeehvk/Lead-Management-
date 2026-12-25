@@ -181,11 +181,11 @@ export const PurchaseModule: React.FC<PurchaseModuleProps> = ({
               onClick={() => handleTabSelect('request')}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'request'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <FileText className={`w-3.5 h-3.5 ${activeSubTab === 'request' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <FileText className={`w-3.5 h-3.5 ${activeSubTab === 'request' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Purchase Request</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                 PR
@@ -196,11 +196,11 @@ export const PurchaseModule: React.FC<PurchaseModuleProps> = ({
               onClick={() => handleTabSelect('quotation')}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'quotation'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <FileCheck className={`w-3.5 h-3.5 ${activeSubTab === 'quotation' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <FileCheck className={`w-3.5 h-3.5 ${activeSubTab === 'quotation' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Purchase Quotation</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                 PQ
@@ -211,11 +211,11 @@ export const PurchaseModule: React.FC<PurchaseModuleProps> = ({
               onClick={() => handleTabSelect('comparison')}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'comparison'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <Award className={`w-3.5 h-3.5 ${activeSubTab === 'comparison' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <Award className={`w-3.5 h-3.5 ${activeSubTab === 'comparison' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Quotation Comparison</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
                 L1
@@ -226,13 +226,13 @@ export const PurchaseModule: React.FC<PurchaseModuleProps> = ({
               onClick={() => handleTabSelect('order')}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'order'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <ShoppingBag className={`w-3.5 h-3.5 ${activeSubTab === 'order' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <ShoppingBag className={`w-3.5 h-3.5 ${activeSubTab === 'order' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Purchase Order</span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-[#0B5D2A] border border-emerald-200">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-[#0E4D40] border border-emerald-200">
                 PO
               </span>
             </button>
@@ -241,11 +241,11 @@ export const PurchaseModule: React.FC<PurchaseModuleProps> = ({
               onClick={() => handleTabSelect('goods-receipt')}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'goods-receipt'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <PackageCheck className={`w-3.5 h-3.5 ${activeSubTab === 'goods-receipt' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <PackageCheck className={`w-3.5 h-3.5 ${activeSubTab === 'goods-receipt' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Goods Receipt</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
                 GRPO
@@ -256,11 +256,11 @@ export const PurchaseModule: React.FC<PurchaseModuleProps> = ({
               onClick={() => handleTabSelect('invoice')}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'invoice'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <Receipt className={`w-3.5 h-3.5 ${activeSubTab === 'invoice' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <Receipt className={`w-3.5 h-3.5 ${activeSubTab === 'invoice' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Purchase Invoice</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
                 PI
@@ -271,11 +271,11 @@ export const PurchaseModule: React.FC<PurchaseModuleProps> = ({
               onClick={() => handleTabSelect('return-request')}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'return-request'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <Clock className={`w-3.5 h-3.5 ${activeSubTab === 'return-request' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <Clock className={`w-3.5 h-3.5 ${activeSubTab === 'return-request' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Return Request</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                 PRR
@@ -286,11 +286,11 @@ export const PurchaseModule: React.FC<PurchaseModuleProps> = ({
               onClick={() => handleTabSelect('return')}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeSubTab === 'return'
-                  ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200/80'
+                  ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200/80'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
-              <RotateCcw className={`w-3.5 h-3.5 ${activeSubTab === 'return' ? 'text-[#168A45]' : 'text-slate-400'}`} />
+              <RotateCcw className={`w-3.5 h-3.5 ${activeSubTab === 'return' ? 'text-[#19866E]' : 'text-slate-400'}`} />
               <span>Purchase Return</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
                 DN

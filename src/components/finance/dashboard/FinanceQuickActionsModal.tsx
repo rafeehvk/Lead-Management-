@@ -322,8 +322,8 @@ export const FinanceQuickActionsModal: React.FC<FinanceQuickActionsModalProps> =
         {/* Header */}
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-[#168A45]/20 rounded-xl border border-[#168A45]/30">
-              <PlusCircle className="w-5 h-5 text-[#168A45]" />
+            <div className="p-2.5 bg-[#19866E]/20 rounded-xl border border-[#19866E]/30">
+              <PlusCircle className="w-5 h-5 text-[#19866E]" />
             </div>
             <div>
               <h2 className="text-base font-bold text-white">Finance Quick Actions</h2>
@@ -369,7 +369,7 @@ export const FinanceQuickActionsModal: React.FC<FinanceQuickActionsModalProps> =
                           {act.category}
                         </span>
                       </div>
-                      <h3 className="text-xs font-bold text-slate-900 group-hover:text-[#168A45] transition-colors">
+                      <h3 className="text-xs font-bold text-slate-900 group-hover:text-[#19866E] transition-colors">
                         {act.title}
                       </h3>
                       <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{act.description}</p>
@@ -409,7 +409,7 @@ export const FinanceQuickActionsModal: React.FC<FinanceQuickActionsModalProps> =
                   placeholder="e.g. Apex Corporate Services, Kochi Metro Tech"
                   value={partyName}
                   onChange={(e) => setPartyName(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#168A45]"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#19866E]"
                 />
               </div>
 
@@ -422,7 +422,7 @@ export const FinanceQuickActionsModal: React.FC<FinanceQuickActionsModalProps> =
                     placeholder="e.g. 45000"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#168A45]"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#19866E]"
                   />
                 </div>
                 <div>
@@ -434,7 +434,7 @@ export const FinanceQuickActionsModal: React.FC<FinanceQuickActionsModalProps> =
                     placeholder="e.g. SI-2026-9912"
                     value={reference}
                     onChange={(e) => setReference(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#168A45]"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#19866E]"
                   />
                 </div>
               </div>
@@ -446,7 +446,7 @@ export const FinanceQuickActionsModal: React.FC<FinanceQuickActionsModalProps> =
                   placeholder="Description of supplies, terms, or GL allocation"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#168A45]"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#19866E]"
                 />
               </div>
 
@@ -460,7 +460,7 @@ export const FinanceQuickActionsModal: React.FC<FinanceQuickActionsModalProps> =
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#168A45] hover:bg-[#127038] text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                  className="px-5 py-2 bg-[#19866E] hover:bg-[#136B58] text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
                   Save & Post Voucher
                 </button>

@@ -273,7 +273,7 @@ export const StaffIdCardRenderer: React.FC<StaffIdCardRendererProps> = ({
           className="absolute inset-0 pointer-events-none z-1 opacity-20"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #168A45 1px, transparent 1px), linear-gradient(to bottom, #168A45 1px, transparent 1px)',
+              'linear-gradient(to right, #19866E 1px, transparent 1px), linear-gradient(to bottom, #19866E 1px, transparent 1px)',
             backgroundSize: '20px 20px',
           }}
         />
@@ -324,7 +324,7 @@ export const StaffIdCardRenderer: React.FC<StaffIdCardRendererProps> = ({
           {(!isCustomBg || !template.useFullBackgroundArtwork) && (
             <div
               style={{
-                backgroundColor: template.headerBgColor || '#0B5D2A',
+                backgroundColor: template.headerBgColor || '#0E4D40',
                 color: template.headerTextColor || '#FFFFFF',
               }}
               className="relative z-1 px-4 py-3 text-center shadow-xs"
@@ -352,7 +352,7 @@ export const StaffIdCardRenderer: React.FC<StaffIdCardRendererProps> = ({
               )}
               {/* Accent Line */}
               <div
-                style={{ backgroundColor: template.accentColor || '#168A45' }}
+                style={{ backgroundColor: template.accentColor || '#19866E' }}
                 className="absolute bottom-0 left-0 right-0 h-1"
               />
             </div>
@@ -377,7 +377,7 @@ export const StaffIdCardRenderer: React.FC<StaffIdCardRendererProps> = ({
                     ? 'rounded-2xl'
                     : 'rounded-xs';
 
-                const photoBorderColor = field.borderColor || template.photoBorderColor || '#168A45';
+                const photoBorderColor = field.borderColor || template.photoBorderColor || '#19866E';
                 const photoBorderWidth = field.borderWidth ?? template.photoBorderWidth ?? 3;
                 const placeholderLabel = field.placeholderLabel || field.label || 'EMPLOYEE PHOTO';
 
@@ -425,7 +425,7 @@ export const StaffIdCardRenderer: React.FC<StaffIdCardRendererProps> = ({
                         </span>
                       </div>
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-700 to-[#0B5D2A] text-white">
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-700 to-[#0E4D40] text-white">
                         <span className="text-2xl font-black">
                           {activeStaff.fullName.charAt(0)}
                         </span>
@@ -591,7 +591,7 @@ export const StaffIdCardRenderer: React.FC<StaffIdCardRendererProps> = ({
                     fontSize: `${field.fontSize || 12}px`,
                     color: field.color || '#0F172A',
                     textAlign: field.textAlign || 'left',
-                    backgroundColor: field.backgroundColor || (isBadge ? '#EAF7EF' : undefined),
+                    backgroundColor: field.backgroundColor || (isBadge ? '#E6F4F0' : undefined),
                     borderRadius: field.borderRadius ? `${field.borderRadius}px` : isBadge ? '9999px' : undefined,
                     letterSpacing: field.letterSpacing,
                     textTransform: field.textTransform,
@@ -620,7 +620,7 @@ export const StaffIdCardRenderer: React.FC<StaffIdCardRendererProps> = ({
           {/* Bottom Accent Strip (if built-in theme) */}
           {(!isCustomBg || !template.useFullBackgroundArtwork) && (
             <div
-              style={{ backgroundColor: template.headerBgColor || '#0B5D2A' }}
+              style={{ backgroundColor: template.headerBgColor || '#0E4D40' }}
               className="absolute bottom-0 left-0 right-0 h-2 z-1"
             />
           )}

@@ -79,12 +79,14 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
   const [specialPriceLabel, setSpecialPriceLabel] = useState('Institute Subscription (Special Price)');
   const [paymentSchedule, setPaymentSchedule] = useState<string[]>([]);
   const [newScheduleItem, setNewScheduleItem] = useState('');
+  const [editingScheduleIndex, setEditingScheduleIndex] = useState<number | null>(null);
+  const [editingScheduleText, setEditingScheduleText] = useState('');
   const [paymentTerms, setPaymentTerms] = useState<string[]>([]);
   const [newPaymentTerm, setNewPaymentTerm] = useState('');
   const [acceptanceClause, setAcceptanceClause] = useState('');
   const [clientDesignation, setClientDesignation] = useState('Principal / Authorized Signatory');
   const [companyAuthorizedPerson, setCompanyAuthorizedPerson] = useState('Sakeer Ali V');
-  const [companyDesignation, setCompanyDesignation] = useState('Director & Authorized Signatory');
+  const [companyDesignation, setCompanyDesignation] = useState('Sales & Marketing Manager');
 
   const [activeFormTab, setActiveFormTab] = useState<'general' | 'pricing' | 'agreement'>('general');
 
@@ -146,8 +148,9 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
     setSpecialPriceLabel('Institute Subscription (Special Price)');
     setPaymentSchedule([
       'Registration fee at the time of registration',
-      'Balance 60% after students onboarding, after two months balance 40% will pay.',
     ]);
+    setEditingScheduleIndex(null);
+    setEditingScheduleText('');
     setPaymentTerms([
       'Registration Fee will be included in the Trial Price and will be deducted from it.',
       'The Trial Price is applicable only for the current academic year (2026–2027 Academic Year).',
@@ -160,7 +163,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
     );
     setClientDesignation('Principal / Authorized Signatory');
     setCompanyAuthorizedPerson('Sakeer Ali V');
-    setCompanyDesignation('Director & Authorized Signatory');
+    setCompanyDesignation('Sales & Marketing Manager');
     setActiveFormTab('general');
     setIsEditorOpen(true);
   };
@@ -187,11 +190,13 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
       setSpecialPrice(ag.specialPrice ?? 65);
       setSpecialPriceLabel(ag.specialPriceLabel || 'Institute Subscription (Special Price)');
       setPaymentSchedule(ag.paymentSchedule ? [...ag.paymentSchedule] : []);
+      setEditingScheduleIndex(null);
+      setEditingScheduleText('');
       setPaymentTerms(ag.paymentTerms ? [...ag.paymentTerms] : []);
       setAcceptanceClause(ag.acceptanceClause || '');
       setClientDesignation(ag.clientDesignation || 'Principal / Authorized Signatory');
       setCompanyAuthorizedPerson(ag.companyAuthorizedPerson || 'Sakeer Ali V');
-      setCompanyDesignation(ag.companyDesignation || 'Director & Authorized Signatory');
+      setCompanyDesignation(ag.companyDesignation || 'Sales & Marketing Manager');
     }
 
     setActiveFormTab('general');
@@ -301,6 +306,31 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
 
   const handleRemoveScheduleItem = (index: number) => {
     setPaymentSchedule(paymentSchedule.filter((_, i) => i !== index));
+    if (editingScheduleIndex === index) {
+      setEditingScheduleIndex(null);
+      setEditingScheduleText('');
+    } else if (editingScheduleIndex !== null && editingScheduleIndex > index) {
+      setEditingScheduleIndex(editingScheduleIndex - 1);
+    }
+  };
+
+  const handleStartEditScheduleItem = (index: number) => {
+    setEditingScheduleIndex(index);
+    setEditingScheduleText(paymentSchedule[index] || '');
+  };
+
+  const handleSaveEditScheduleItem = (index: number) => {
+    if (!editingScheduleText.trim()) return;
+    const updated = [...paymentSchedule];
+    updated[index] = editingScheduleText.trim();
+    setPaymentSchedule(updated);
+    setEditingScheduleIndex(null);
+    setEditingScheduleText('');
+  };
+
+  const handleCancelEditScheduleItem = () => {
+    setEditingScheduleIndex(null);
+    setEditingScheduleText('');
   };
 
   const handleAddPaymentTerm = () => {
@@ -382,12 +412,12 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
           <div className="space-y-1">
             <div className="flex items-center space-x-2.5">
               <span className="p-2 bg-emerald-50 rounded-xl text-emerald-800 border border-emerald-200/80">
-                <FileSignature className="w-5 h-5 text-[#168A45]" />
+                <FileSignature className="w-5 h-5 text-[#19866E]" />
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Proposal Templates Master
               </h2>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                 {templates.length} Saved Presets
               </span>
             </div>
@@ -414,7 +444,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
                 <button
                   type="button"
                   onClick={handleOpenCreate}
-                  className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Create Proposal Template</span>
@@ -442,7 +472,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
               placeholder="Search template name, code, plan..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-gray-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#168A45] focus:bg-white"
+              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-gray-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#19866E] focus:bg-white"
             />
           </div>
 
@@ -664,7 +694,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
                     <button
                       type="button"
                       onClick={() => onSelectTemplateForProposal(template)}
-                      className="px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-lg text-xs transition-colors flex items-center space-x-1 cursor-pointer shadow-2xs"
+                      className="px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-lg text-xs transition-colors flex items-center space-x-1 cursor-pointer shadow-2xs"
                     >
                       <span>Use in Proposal</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -685,7 +715,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 shrink-0">
               <div className="flex items-center space-x-2">
                 <span className="p-1.5 bg-emerald-50 rounded-lg text-emerald-800">
-                  <FileSignature className="w-4 h-4 text-[#168A45]" />
+                  <FileSignature className="w-4 h-4 text-[#19866E]" />
                 </span>
                 <h3 className="font-bold text-slate-900 text-base">
                   {editingTemplate ? 'Edit Proposal Template' : 'Create New Proposal Template'}
@@ -753,7 +783,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
                         placeholder="e.g. Standard 5-Year Institutional ERP Model"
                         value={formName}
                         onChange={(e) => setFormName(e.target.value)}
-                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-medium focus:outline-none focus:border-[#168A45]"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-medium focus:outline-none focus:border-[#19866E]"
                       />
                     </div>
                     <div>
@@ -823,7 +853,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
                         onChange={(e) => setFormIsDefault(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#168A45]" />
+                      <div className="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#19866E]" />
                     </label>
                   </div>
                 </div>
@@ -842,7 +872,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
                     <button
                       type="button"
                       onClick={handleAddPricingItem}
-                      className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-[#0B5D2A] rounded-lg text-xs font-bold flex items-center space-x-1 cursor-pointer transition-colors"
+                      className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-[#0E4D40] rounded-lg text-xs font-bold flex items-center space-x-1 cursor-pointer transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Pricing Line</span>
@@ -1063,29 +1093,85 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
                       Payment Schedule Milestones ({paymentSchedule.length})
                     </label>
                     <div className="space-y-1.5">
-                      {paymentSchedule.map((stg, i) => (
-                        <div key={i} className="flex items-center space-x-2 text-xs bg-slate-50 p-2 rounded-lg border border-slate-200">
-                          <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[10px] shrink-0">
-                            {i + 1}
-                          </span>
-                          <span className="flex-1 text-slate-700">{stg}</span>
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveScheduleItem(i)}
-                            className="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      ))}
+                      {paymentSchedule.map((stg, i) => {
+                        const isEditing = editingScheduleIndex === i;
+                        return (
+                          <div key={i} className="flex items-center space-x-2 text-xs bg-slate-50 p-2 rounded-lg border border-slate-200">
+                            <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[10px] shrink-0">
+                              {i + 1}
+                            </span>
+                            {isEditing ? (
+                              <>
+                                <input
+                                  type="text"
+                                  autoFocus
+                                  value={editingScheduleText}
+                                  onChange={(e) => setEditingScheduleText(e.target.value)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      e.preventDefault();
+                                      handleSaveEditScheduleItem(i);
+                                    } else if (e.key === 'Escape') {
+                                      handleCancelEditScheduleItem();
+                                    }
+                                  }}
+                                  className="flex-1 px-2.5 py-1 bg-white border border-emerald-500 rounded-md text-xs text-slate-800 focus:outline-none"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => handleSaveEditScheduleItem(i)}
+                                  className="text-emerald-700 hover:bg-emerald-50 p-1 rounded cursor-pointer"
+                                  title="Save milestone"
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={handleCancelEditScheduleItem}
+                                  className="text-slate-400 hover:text-slate-700 p-1 rounded cursor-pointer"
+                                  title="Cancel edit"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              </>
+                            ) : (
+                              <>
+                                <span className="flex-1 text-slate-700">{stg}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleStartEditScheduleItem(i)}
+                                  className="text-slate-400 hover:text-emerald-700 p-1 rounded cursor-pointer"
+                                  title="Edit milestone"
+                                >
+                                  <Edit className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveScheduleItem(i)}
+                                  className="text-slate-400 hover:text-rose-600 p-1 rounded cursor-pointer"
+                                  title="Delete milestone"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
 
                     <div className="flex items-center space-x-2 pt-1">
                       <input
                         type="text"
-                        placeholder="Add new milestone (e.g. 50% upon deployment)..."
+                        placeholder="Add new milestone (e.g. Registration fee at registration)..."
                         value={newScheduleItem}
                         onChange={(e) => setNewScheduleItem(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleAddScheduleItem();
+                          }
+                        }}
                         className="flex-1 px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs"
                       />
                       <button
@@ -1206,7 +1292,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
                   ) : (
                     <button
                       type="submit"
-                      className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer"
+                      className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer"
                     >
                       Save Template
                     </button>
@@ -1358,7 +1444,7 @@ export const ProposalTemplatesManager: React.FC<ProposalTemplatesManagerProps> =
                     onSelectTemplateForProposal(previewTemplate);
                     setIsPreviewOpen(false);
                   }}
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-xl text-xs cursor-pointer shadow-xs"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-xl text-xs cursor-pointer shadow-xs"
                 >
                   Use Template in Proposal
                 </button>

@@ -152,7 +152,7 @@ export const RecentActivitiesTimeline: React.FC<RecentActivitiesTimelineProps> =
               {onNavigateToModule && (
                 <button
                   onClick={() => onNavigateToModule(act.module)}
-                  className="text-slate-400 hover:text-[#0B5D2A] p-1 cursor-pointer shrink-0"
+                  className="text-slate-400 hover:text-[#0E4D40] p-1 cursor-pointer shrink-0"
                   title={`Open ${act.module} module`}
                 >
                   <ArrowRight className="w-4 h-4" />

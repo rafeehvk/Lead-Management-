@@ -197,12 +197,12 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
   const getTypeIcon = (type: FollowUpType) => {
     switch (type) {
       case 'Call':
-        return <Phone className="w-3.5 h-3.5 text-[#168A45]" />;
+        return <Phone className="w-3.5 h-3.5 text-[#19866E]" />;
       case 'Demo':
-        return <Video className="w-3.5 h-3.5 text-[#0B5D2A]" />;
+        return <Video className="w-3.5 h-3.5 text-[#0E4D40]" />;
       case 'Meeting':
       case 'Site Visit':
-        return <Building className="w-3.5 h-3.5 text-[#168A45]" />;
+        return <Building className="w-3.5 h-3.5 text-[#19866E]" />;
       case 'Email':
         return <Mail className="w-3.5 h-3.5 text-slate-500" />;
       case 'WhatsApp':
@@ -235,7 +235,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
             <h2 className="text-xl font-bold text-slate-800">
               Client Follow-up Tracker
             </h2>
-            <span className="bg-[#EAF7EF] text-[#0B5D2A] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#D9E5DD]">
+            <span className="bg-[#E6F4F0] text-[#0E4D40] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#D5E2DE]">
               Gmail Alerts Active
             </span>
           </div>
@@ -251,7 +251,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
               onClick={() => setScope('my')}
               className={`px-3 py-1 rounded-lg transition-all ${
                 scope === 'my'
-                  ? 'bg-white text-[#0B5D2A] font-bold shadow-2xs'
+                  ? 'bg-white text-[#0E4D40] font-bold shadow-2xs'
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >
@@ -261,7 +261,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
               onClick={() => setScope('all')}
               className={`px-3 py-1 rounded-lg transition-all ${
                 scope === 'all'
-                  ? 'bg-white text-[#0B5D2A] font-bold shadow-2xs'
+                  ? 'bg-white text-[#0E4D40] font-bold shadow-2xs'
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >
@@ -272,9 +272,9 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
           {onOpenNotifications && (
             <button
               onClick={onOpenNotifications}
-              className="bg-white hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs"
+              className="bg-white hover:bg-[#E6F4F0] text-[#0E4D40] border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs"
             >
-              <Bell className="w-3.5 h-3.5 text-[#168A45]" />
+              <Bell className="w-3.5 h-3.5 text-[#19866E]" />
               <span className="hidden sm:inline">Notification Center</span>
             </button>
           )}
@@ -282,16 +282,16 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
           {canExport && (
             <button
               onClick={onExportCsv}
-              className="bg-white hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs"
+              className="bg-white hover:bg-[#E6F4F0] text-[#0E4D40] border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs"
             >
-              <Download className="w-3.5 h-3.5 text-[#168A45]" />
+              <Download className="w-3.5 h-3.5 text-[#19866E]" />
               <span className="hidden sm:inline">Export CSV</span>
             </button>
           )}
 
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center space-x-1.5 transition-all shadow-xs active:scale-98"
+            className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center space-x-1.5 transition-all shadow-xs active:scale-98"
           >
             <Plus className="w-4 h-4" />
             <span>+ Log Follow-up</span>
@@ -301,9 +301,9 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
 
       {/* Success Toast */}
       {successToast && (
-        <div className="bg-[#EAF7EF] border border-[#D9E5DD] rounded-xl p-3 text-xs text-[#0B5D2A] font-bold flex items-center justify-between shadow-xs animate-in fade-in">
+        <div className="bg-[#E6F4F0] border border-[#D5E2DE] rounded-xl p-3 text-xs text-[#0E4D40] font-bold flex items-center justify-between shadow-xs animate-in fade-in">
           <div className="flex items-center space-x-2">
-            <CheckCircle2 className="w-4 h-4 text-[#168A45]" />
+            <CheckCircle2 className="w-4 h-4 text-[#19866E]" />
             <span>{successToast}</span>
           </div>
           <button onClick={() => setSuccessToast(null)} className="text-slate-400 hover:text-slate-700">
@@ -314,18 +314,18 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
 
       {/* Tabs & Search */}
       <div className="bg-white border border-gray-200 rounded-xl p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center space-x-1.5 bg-[#F7FAF8] p-1 rounded-lg border border-gray-200">
+        <div className="flex items-center space-x-1.5 bg-[#F4F6F5] p-1 rounded-lg border border-gray-200">
           <button
             onClick={() => setTab('today')}
             className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center space-x-1.5 ${
               tab === 'today'
-                ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200'
+                ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
             <span>Today's Due</span>
             {todayCount > 0 && (
-              <span className="bg-[#168A45] text-white text-[10px] px-1.5 py-0.2 rounded-full">
+              <span className="bg-[#19866E] text-white text-[10px] px-1.5 py-0.2 rounded-full">
                 {todayCount}
               </span>
             )}
@@ -335,7 +335,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
             onClick={() => setTab('upcoming')}
             className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
               tab === 'upcoming'
-                ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200'
+                ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -362,7 +362,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
             onClick={() => setTab('all')}
             className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
               tab === 'all'
-                ? 'bg-white text-[#0B5D2A] shadow-xs border border-gray-200'
+                ? 'bg-white text-[#0E4D40] shadow-xs border border-gray-200'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -377,7 +377,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
             placeholder="Search discussion notes..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-[#F7FAF8] border border-gray-200 text-xs rounded-lg pl-9 pr-3 py-1.5 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45] focus:ring-1 focus:ring-[#168A45]"
+            className="w-full bg-[#F4F6F5] border border-gray-200 text-xs rounded-lg pl-9 pr-3 py-1.5 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E] focus:ring-1 focus:ring-[#19866E]"
           />
         </div>
       </div>
@@ -392,13 +392,13 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
           filtered.map((fup) => (
             <div
               key={fup.id}
-              className={`bg-white border rounded-xl p-4 shadow-xs hover:border-[#168A45] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-                fup.status === 'Completed' ? 'opacity-80 bg-[#F7FAF8] border-gray-200' : 'border-gray-200'
+              className={`bg-white border rounded-xl p-4 shadow-xs hover:border-[#19866E] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+                fup.status === 'Completed' ? 'opacity-80 bg-[#F4F6F5] border-gray-200' : 'border-gray-200'
               }`}
             >
               <div className="space-y-1.5 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                     {fup.id}
                   </span>
                   <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-800">
@@ -432,13 +432,13 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 pt-1">
                   <span>
                     Staff:{' '}
-                    <strong className={fup.staff === currentUser.name ? 'text-[#0B5D2A]' : ''}>
+                    <strong className={fup.staff === currentUser.name ? 'text-[#0E4D40]' : ''}>
                       {fup.staff}
                     </strong>
                   </span>
                   <span>Date Logged: {fup.followUpDate}</span>
                   {fup.nextFollowUpDate && (
-                    <span className="text-[#0B5D2A] font-semibold">
+                    <span className="text-[#0E4D40] font-semibold">
                       Next Follow-up: {fup.nextFollowUpDate}
                     </span>
                   )}
@@ -453,9 +453,9 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                     onClick={() => handleSendReminderForFollowUp(fup)}
                     disabled={sendingFollowUpId === fup.id}
                     title="Send automated Gmail notification to assigned salesperson"
-                    className="bg-white hover:bg-[#EAF7EF] text-[#0B5D2A] border border-gray-200 hover:border-[#168A45] px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 shadow-2xs"
+                    className="bg-white hover:bg-[#E6F4F0] text-[#0E4D40] border border-gray-200 hover:border-[#19866E] px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 shadow-2xs"
                   >
-                    <Send className="w-3 h-3 text-[#168A45]" />
+                    <Send className="w-3 h-3 text-[#19866E]" />
                     <span>{sendingFollowUpId === fup.id ? 'Sending...' : 'Email Reminder'}</span>
                   </button>
                 )}
@@ -463,7 +463,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                 {fup.status !== 'Completed' ? (
                   <button
                     onClick={() => handleMarkCompleted(fup)}
-                    className="bg-[#EAF7EF] hover:bg-[#168A45] hover:text-white text-[#0B5D2A] border border-[#D9E5DD] px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 shadow-2xs"
+                    className="bg-[#E6F4F0] hover:bg-[#19866E] hover:text-white text-[#0E4D40] border border-[#D5E2DE] px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 shadow-2xs"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Mark Done</span>
@@ -485,7 +485,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
           <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-lg shadow-xl overflow-hidden animate-in fade-in duration-150">
             <div className="bg-slate-50 border-b border-gray-200 px-6 py-4 flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-800 flex items-center gap-2">
-                <CalendarClock className="w-5 h-5 text-[#168A45]" />
+                <CalendarClock className="w-5 h-5 text-[#19866E]" />
                 Log Client Follow-up
               </h3>
               <button
@@ -504,7 +504,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                 <select
                   value={formData.leadId}
                   onChange={(e) => handleLeadSelect(e.target.value)}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#19866E]"
                 >
                   {leads.map((l) => (
                     <option key={l.id} value={l.id}>
@@ -524,7 +524,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                     onChange={(e) =>
                       setFormData({ ...formData, followUpType: e.target.value as FollowUpType })
                     }
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                   >
                     <option value="Call">Phone Call</option>
                     <option value="Meeting">In-Person Meeting</option>
@@ -542,7 +542,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                   <select
                     value={formData.staff}
                     onChange={(e) => setFormData({ ...formData, staff: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                   >
                     {users.map((u) => (
                       <option key={u.id} value={u.name}>
@@ -563,7 +563,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                   placeholder="Summarize the client discussion, pricing reactions, feature questions, or decisions..."
                   value={formData.discussion}
                   onChange={(e) => setFormData({ ...formData, discussion: e.target.value })}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                 />
               </div>
 
@@ -576,7 +576,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                     type="date"
                     value={formData.nextFollowUpDate}
                     onChange={(e) => setFormData({ ...formData, nextFollowUpDate: e.target.value })}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                   />
                 </div>
 
@@ -587,7 +587,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                   >
                     <option value="Completed">Completed</option>
                     <option value="Pending">Pending</option>
@@ -605,7 +605,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                   placeholder="e.g. Send revised quote, schedule management committee demo"
                   value={formData.remarks}
                   onChange={(e) => setFormData({ ...formData, remarks: e.target.value })}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#168A45]"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#19866E]"
                 />
               </div>
 
@@ -619,7 +619,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold shadow-xs"
+                  className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold shadow-xs"
                 >
                   Save Log
                 </button>

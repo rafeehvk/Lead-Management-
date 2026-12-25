@@ -339,14 +339,14 @@ Casbiro Solutions Private Limited`;
         <div>
           <div className="flex items-center space-x-2">
             <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-emerald-100 text-[#168A45] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-emerald-100 text-[#19866E] flex items-center justify-center">
                 <Video className="w-4 h-4" />
               </div>
               Google Meet Collaboration Hub
             </h2>
             {isAuthenticated ? (
-              <span className="bg-[#EAF7EF] text-[#0B5D2A] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#168A45] animate-pulse"></span>
+              <span className="bg-[#E6F4F0] text-[#0E4D40] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#19866E] animate-pulse"></span>
                 Meet API Live
               </span>
             ) : (
@@ -364,7 +364,7 @@ Casbiro Solutions Private Limited`;
           <div className="flex items-center space-x-2">
             <button
               onClick={() => setIsScheduleModalOpen(true)}
-              className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs"
+              className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs"
             >
               <Calendar className="w-4 h-4" />
               <span>Schedule Demo Call</span>
@@ -382,8 +382,8 @@ Casbiro Solutions Private Limited`;
 
       {/* Success Toast */}
       {successToast && (
-        <div className="p-3 bg-[#EAF7EF] border border-[#168A45]/30 text-[#0B5D2A] text-xs font-bold rounded-xl flex items-center space-x-2 animate-in fade-in">
-          <CheckCircle2 className="w-4 h-4 text-[#168A45]" />
+        <div className="p-3 bg-[#E6F4F0] border border-[#19866E]/30 text-[#0E4D40] text-xs font-bold rounded-xl flex items-center space-x-2 animate-in fade-in">
+          <CheckCircle2 className="w-4 h-4 text-[#19866E]" />
           <span>{successToast}</span>
         </div>
       )}
@@ -391,7 +391,7 @@ Casbiro Solutions Private Limited`;
       {/* AUTHENTICATION PROMPT CARD (If not connected) */}
       {!isAuthenticated && (
         <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-4 w-full my-6 text-center">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-[#168A45] flex items-center justify-center mx-auto shadow-2xs">
+          <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-[#19866E] flex items-center justify-center mx-auto shadow-2xs">
             <Video className="w-7 h-7" />
           </div>
 
@@ -439,10 +439,10 @@ Casbiro Solutions Private Limited`;
 
       {/* QUICK LAUNCH INSTANT DEMO BANNER */}
       {isAuthenticated && (
-        <div className="bg-linear-to-r from-[#168A45]/10 via-[#EAF7EF] to-white border border-[#168A45]/30 rounded-2xl p-5 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="bg-linear-to-r from-[#19866E]/10 via-[#E6F4F0] to-white border border-[#19866E]/30 rounded-2xl p-5 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="p-1.5 rounded-lg bg-[#168A45] text-white">
+              <span className="p-1.5 rounded-lg bg-[#19866E] text-white">
                 <Sparkles className="w-4 h-4" />
               </span>
               <h3 className="text-sm font-bold text-slate-800">
@@ -458,7 +458,7 @@ Casbiro Solutions Private Limited`;
             <select
               value={instantLeadId}
               onChange={(e) => setInstantLeadId(e.target.value)}
-              className="text-xs bg-white border border-gray-200 rounded-xl px-3 py-2 text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#168A45]"
+              className="text-xs bg-white border border-gray-200 rounded-xl px-3 py-2 text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#19866E]"
             >
               <option value="">Attach to Lead (Optional)</option>
               {leads.map((l) => (
@@ -471,7 +471,7 @@ Casbiro Solutions Private Limited`;
             <button
               onClick={handleCreateInstantMeet}
               disabled={isCreatingInstantMeet}
-              className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition-all shadow-xs active:scale-95 disabled:opacity-50"
+              className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition-all shadow-xs active:scale-95 disabled:opacity-50"
             >
               <Video className="w-4 h-4" />
               <span>{isCreatingInstantMeet ? 'Creating Room...' : 'Start Instant Demo'}</span>
@@ -485,8 +485,8 @@ Casbiro Solutions Private Limited`;
         <div className="p-4 bg-emerald-50 border border-emerald-300 rounded-2xl space-y-3 animate-in fade-in">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <CheckCircle2 className="w-5 h-5 text-[#168A45]" />
-              <h4 className="text-xs font-bold text-[#0B5D2A]">
+              <CheckCircle2 className="w-5 h-5 text-[#19866E]" />
+              <h4 className="text-xs font-bold text-[#0E4D40]">
                 Google Meet Conference Room is Ready!
               </h4>
             </div>
@@ -516,7 +516,7 @@ Casbiro Solutions Private Limited`;
                 className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold flex items-center space-x-1 transition-all"
               >
                 {copiedId === 'instant-meet' ? (
-                  <Check className="w-3.5 h-3.5 text-[#168A45]" />
+                  <Check className="w-3.5 h-3.5 text-[#19866E]" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
@@ -527,7 +527,7 @@ Casbiro Solutions Private Limited`;
                 href={createdInstantSpace.meetingUri}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg font-bold flex items-center space-x-1.5 shadow-xs transition-all"
+                className="px-4 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg font-bold flex items-center space-x-1.5 shadow-xs transition-all"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>Join Google Meet Call</span>
@@ -546,7 +546,7 @@ Casbiro Solutions Private Limited`;
               onClick={() => setFilterTab('UPCOMING')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 filterTab === 'UPCOMING'
-                  ? 'bg-[#EAF7EF] text-[#0B5D2A] shadow-2xs'
+                  ? 'bg-[#E6F4F0] text-[#0E4D40] shadow-2xs'
                   : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -556,7 +556,7 @@ Casbiro Solutions Private Limited`;
               onClick={() => setFilterTab('ALL')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 filterTab === 'ALL'
-                  ? 'bg-[#EAF7EF] text-[#0B5D2A] shadow-2xs'
+                  ? 'bg-[#E6F4F0] text-[#0E4D40] shadow-2xs'
                   : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -570,7 +570,7 @@ Casbiro Solutions Private Limited`;
                 }}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   filterTab === 'PAST_RECORDS'
-                    ? 'bg-[#EAF7EF] text-[#0B5D2A] shadow-2xs'
+                    ? 'bg-[#E6F4F0] text-[#0E4D40] shadow-2xs'
                     : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
@@ -586,7 +586,7 @@ Casbiro Solutions Private Limited`;
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search meetings, schools..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#F7FAF8] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#168A45]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#F4F6F5] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#19866E]"
             />
           </div>
         </div>
@@ -611,7 +611,7 @@ Casbiro Solutions Private Limited`;
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
                             m.status === 'Scheduled'
-                              ? 'bg-emerald-50 text-[#0B5D2A] border border-emerald-200'
+                              ? 'bg-emerald-50 text-[#0E4D40] border border-emerald-200'
                               : m.status === 'Completed'
                               ? 'bg-blue-50 text-blue-700 border border-blue-200'
                               : 'bg-slate-100 text-slate-600'
@@ -627,8 +627,8 @@ Casbiro Solutions Private Limited`;
                           {m.title}
                         </h4>
                         {m.instituteName && (
-                          <div className="flex items-center space-x-1 text-xs text-[#0B5D2A] font-semibold mt-0.5">
-                            <Building2 className="w-3.5 h-3.5 text-[#168A45]" />
+                          <div className="flex items-center space-x-1 text-xs text-[#0E4D40] font-semibold mt-0.5">
+                            <Building2 className="w-3.5 h-3.5 text-[#19866E]" />
                             <span>{m.instituteName}</span>
                             {m.contactPerson && (
                               <span className="text-slate-400">({m.contactPerson})</span>
@@ -638,13 +638,13 @@ Casbiro Solutions Private Limited`;
                       </div>
 
                       {/* Timing & Participants */}
-                      <div className="grid grid-cols-2 gap-2 text-xs bg-[#F7FAF8] p-2.5 rounded-xl border border-gray-100">
+                      <div className="grid grid-cols-2 gap-2 text-xs bg-[#F4F6F5] p-2.5 rounded-xl border border-gray-100">
                         <div className="flex items-center space-x-1.5 text-slate-600">
-                          <Calendar className="w-3.5 h-3.5 text-[#168A45]" />
+                          <Calendar className="w-3.5 h-3.5 text-[#19866E]" />
                           <span>{m.scheduledDate}</span>
                         </div>
                         <div className="flex items-center space-x-1.5 text-slate-600">
-                          <Clock className="w-3.5 h-3.5 text-[#168A45]" />
+                          <Clock className="w-3.5 h-3.5 text-[#19866E]" />
                           <span>
                             {m.scheduledTime} ({m.durationMinutes}m)
                           </span>
@@ -668,7 +668,7 @@ Casbiro Solutions Private Limited`;
                           title="Copy Meeting URL"
                         >
                           {copiedId === m.id ? (
-                            <Check className="w-4 h-4 text-[#168A45]" />
+                            <Check className="w-4 h-4 text-[#19866E]" />
                           ) : (
                             <Copy className="w-4 h-4" />
                           )}
@@ -677,7 +677,7 @@ Casbiro Solutions Private Limited`;
                         {lead && onOpenGmailForLead && (
                           <button
                             onClick={() => onOpenGmailForLead(lead)}
-                            className="p-1.5 text-slate-400 hover:text-[#168A45] hover:bg-[#EAF7EF] rounded-lg transition-colors"
+                            className="p-1.5 text-slate-400 hover:text-[#19866E] hover:bg-[#E6F4F0] rounded-lg transition-colors"
                             title="Email Demo Invite / Notes via Gmail"
                           >
                             <Mail className="w-4 h-4" />
@@ -697,7 +697,7 @@ Casbiro Solutions Private Limited`;
                         href={m.meetingUri}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-xs transition-all"
+                        className="px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-xs transition-all"
                       >
                         <Video className="w-3.5 h-3.5" />
                         <span>Join Call</span>
@@ -733,18 +733,18 @@ Casbiro Solutions Private Limited`;
               <button
                 onClick={loadConferenceLogs}
                 disabled={isLoadingRecords}
-                className="p-2 text-slate-500 hover:text-[#168A45] hover:bg-emerald-50 rounded-lg transition-colors"
+                className="p-2 text-slate-500 hover:text-[#19866E] hover:bg-emerald-50 rounded-lg transition-colors"
                 title="Refresh Conference Logs"
               >
                 <RefreshCw
-                  className={`w-4 h-4 ${isLoadingRecords ? 'animate-spin text-[#168A45]' : ''}`}
+                  className={`w-4 h-4 ${isLoadingRecords ? 'animate-spin text-[#19866E]' : ''}`}
                 />
               </button>
             </div>
 
             {isLoadingRecords ? (
               <div className="py-12 text-center space-y-2">
-                <RefreshCw className="w-6 h-6 text-[#168A45] animate-spin mx-auto" />
+                <RefreshCw className="w-6 h-6 text-[#19866E] animate-spin mx-auto" />
                 <p className="text-xs text-slate-500">Querying Google Meet conference records...</p>
               </div>
             ) : conferenceRecords.length > 0 ? (
@@ -760,7 +760,7 @@ Casbiro Solutions Private Limited`;
                   </thead>
                   <tbody className="divide-y divide-gray-100">
                     {conferenceRecords.map((cr) => (
-                      <tr key={cr.name} className="hover:bg-[#F7FAF8]">
+                      <tr key={cr.name} className="hover:bg-[#F4F6F5]">
                         <td className="py-2.5 px-3 font-mono text-[11px] text-slate-700">
                           {cr.name.replace('conferenceRecords/', '')}
                         </td>
@@ -795,9 +795,9 @@ Casbiro Solutions Private Limited`;
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95">
             {/* Header */}
-            <div className="px-5 py-4 bg-[#F7FAF8] border-b border-gray-200 flex items-center justify-between">
+            <div className="px-5 py-4 bg-[#F4F6F5] border-b border-gray-200 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Calendar className="w-4 h-4 text-[#168A45]" />
+                <Calendar className="w-4 h-4 text-[#19866E]" />
                 <h3 className="text-sm font-bold text-slate-800">
                   Schedule Google Meet Demo Call
                 </h3>
@@ -822,7 +822,7 @@ Casbiro Solutions Private Limited`;
                   required
                   value={schedTitle}
                   onChange={(e) => setSchedTitle(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#F7FAF8] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#168A45] font-semibold text-slate-800"
+                  className="w-full px-3 py-2 bg-[#F4F6F5] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#19866E] font-semibold text-slate-800"
                 />
               </div>
 
@@ -841,7 +841,7 @@ Casbiro Solutions Private Limited`;
                       if (lead.email) setSchedEmails(lead.email);
                     }
                   }}
-                  className="w-full px-3 py-2 bg-[#F7FAF8] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#168A45]"
+                  className="w-full px-3 py-2 bg-[#F4F6F5] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#19866E]"
                 >
                   <option value="">-- Select Institution --</option>
                   {leads.map((l) => (
@@ -863,7 +863,7 @@ Casbiro Solutions Private Limited`;
                     required
                     value={schedDate}
                     onChange={(e) => setSchedDate(e.target.value)}
-                    className="w-full px-2.5 py-2 bg-[#F7FAF8] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#168A45]"
+                    className="w-full px-2.5 py-2 bg-[#F4F6F5] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#19866E]"
                   />
                 </div>
                 <div>
@@ -875,7 +875,7 @@ Casbiro Solutions Private Limited`;
                     required
                     value={schedTime}
                     onChange={(e) => setSchedTime(e.target.value)}
-                    className="w-full px-2.5 py-2 bg-[#F7FAF8] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#168A45]"
+                    className="w-full px-2.5 py-2 bg-[#F4F6F5] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#19866E]"
                   />
                 </div>
                 <div>
@@ -888,7 +888,7 @@ Casbiro Solutions Private Limited`;
                     step="15"
                     value={schedDuration}
                     onChange={(e) => setSchedDuration(parseInt(e.target.value) || 30)}
-                    className="w-full px-2.5 py-2 bg-[#F7FAF8] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#168A45]"
+                    className="w-full px-2.5 py-2 bg-[#F4F6F5] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#19866E]"
                   />
                 </div>
               </div>
@@ -903,7 +903,7 @@ Casbiro Solutions Private Limited`;
                   placeholder="principal@school.edu, trustee@school.org"
                   value={schedEmails}
                   onChange={(e) => setSchedEmails(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#F7FAF8] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#168A45]"
+                  className="w-full px-3 py-2 bg-[#F4F6F5] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#19866E]"
                 />
               </div>
 
@@ -916,7 +916,7 @@ Casbiro Solutions Private Limited`;
                   rows={3}
                   value={schedAgenda}
                   onChange={(e) => setSchedAgenda(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#F7FAF8] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#168A45] leading-relaxed"
+                  className="w-full px-3 py-2 bg-[#F4F6F5] border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#19866E] leading-relaxed"
                 />
               </div>
 
@@ -928,7 +928,7 @@ Casbiro Solutions Private Limited`;
                     id="sendInvite"
                     checked={schedSendEmailInvite}
                     onChange={(e) => setSchedSendEmailInvite(e.target.checked)}
-                    className="w-4 h-4 text-[#168A45] rounded border-gray-300 focus:ring-[#168A45]"
+                    className="w-4 h-4 text-[#19866E] rounded border-gray-300 focus:ring-[#19866E]"
                   />
                   <label
                     htmlFor="sendInvite"
@@ -951,7 +951,7 @@ Casbiro Solutions Private Limited`;
                 <button
                   type="submit"
                   disabled={isScheduling}
-                  className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-5 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs disabled:opacity-50"
+                  className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-5 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs disabled:opacity-50"
                 >
                   <Video className="w-3.5 h-3.5" />
                   <span>{isScheduling ? 'Creating Space...' : 'Schedule Meeting'}</span>

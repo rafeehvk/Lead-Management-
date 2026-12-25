@@ -149,7 +149,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       value: metrics.newLeads,
       icon: UserPlus,
       actionFilter: 'New',
-      color: 'text-[#168A45]',
+      color: 'text-[#19866E]',
       highlight: true,
     },
     {
@@ -157,7 +157,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       value: metrics.followUpsToday,
       icon: CalendarCheck,
       actionFilter: 'Follow-up',
-      color: 'text-[#0B5D2A]',
+      color: 'text-[#0E4D40]',
       highlight: true,
       customClick: () => onNavigateToFollowUps('today'),
     },
@@ -166,7 +166,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       value: metrics.qualifiedLeads,
       icon: CheckCircle2,
       actionFilter: 'Qualified',
-      color: 'text-[#168A45]',
+      color: 'text-[#19866E]',
       highlight: false,
     },
     {
@@ -174,7 +174,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       value: metrics.proposalsPending,
       icon: FileClock,
       actionFilter: 'Send Proposal',
-      color: 'text-[#0B5D2A]',
+      color: 'text-[#0E4D40]',
       highlight: true,
     },
   ];
@@ -186,7 +186,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       value: metrics.proposalsSent,
       icon: FileCheck,
       actionFilter: 'Proposal Sent',
-      color: 'text-[#168A45]',
+      color: 'text-[#19866E]',
       highlight: false,
     },
     {
@@ -202,7 +202,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       value: metrics.won,
       icon: Trophy,
       actionFilter: 'Won',
-      color: 'text-[#0B5D2A]',
+      color: 'text-[#0E4D40]',
       highlight: true,
     },
     {
@@ -239,7 +239,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* Real-time Cloud Operational Pulse & Multi-Device Metrics */}
       <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-4 sm:p-5 text-white shadow-md border border-slate-700/60 relative overflow-hidden">
         {/* Ambient subtle glow background */}
-        <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#168A45]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#19866E]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-700/70">
@@ -421,7 +421,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#168A45]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#19866E]" />
             Key CRM Indicators
           </h3>
           <span className="text-xs text-slate-400">
@@ -437,12 +437,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 key={`row1-${idx}`}
                 onClick={() => (card.customClick ? card.customClick() : onNavigateToLeads(card.actionFilter))}
-                className={`bg-white border border-gray-200 rounded-xl p-3.5 text-left shadow-xs hover:shadow-sm hover:border-[#168A45] transition-all group relative overflow-hidden flex flex-col justify-between ${
-                  card.highlight ? 'bg-gradient-to-b from-white to-[#F7FAF8]' : ''
+                className={`bg-white border border-gray-200 rounded-xl p-3.5 text-left shadow-xs hover:shadow-sm hover:border-[#19866E] transition-all group relative overflow-hidden flex flex-col justify-between ${
+                  card.highlight ? 'bg-gradient-to-b from-white to-[#F4F6F5]' : ''
                 }`}
               >
                 <div className="flex items-center justify-between w-full mb-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#EAF7EF] flex items-center justify-center text-[#168A45] group-hover:bg-[#168A45] group-hover:text-white transition-colors">
+                  <div className="w-8 h-8 rounded-lg bg-[#E6F4F0] flex items-center justify-center text-[#19866E] group-hover:bg-[#19866E] group-hover:text-white transition-colors">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
@@ -467,12 +467,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 key={`row2-${idx}`}
                 onClick={() => onNavigateToLeads(card.actionFilter)}
-                className={`bg-white border border-gray-200 rounded-xl p-3.5 text-left shadow-xs hover:shadow-sm hover:border-[#168A45] transition-all group relative overflow-hidden flex flex-col justify-between ${
-                  card.highlight ? 'bg-gradient-to-b from-white to-[#F7FAF8]' : ''
+                className={`bg-white border border-gray-200 rounded-xl p-3.5 text-left shadow-xs hover:shadow-sm hover:border-[#19866E] transition-all group relative overflow-hidden flex flex-col justify-between ${
+                  card.highlight ? 'bg-gradient-to-b from-white to-[#F4F6F5]' : ''
                 }`}
               >
                 <div className="flex items-center justify-between w-full mb-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#EAF7EF] flex items-center justify-center text-[#168A45] group-hover:bg-[#168A45] group-hover:text-white transition-colors">
+                  <div className="w-8 h-8 rounded-lg bg-[#E6F4F0] flex items-center justify-center text-[#19866E] group-hover:bg-[#19866E] group-hover:text-white transition-colors">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
@@ -497,7 +497,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#EAF7EF] text-[#168A45] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#E6F4F0] text-[#19866E] flex items-center justify-center">
                   <FileClock className="w-4 h-4" />
                 </div>
                 <div>
@@ -509,25 +509,25 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   </p>
                 </div>
               </div>
-              <span className="bg-[#EAF7EF] text-[#0B5D2A] text-xs font-bold px-2.5 py-0.5 rounded-full border border-[#D9E5DD]">
+              <span className="bg-[#E6F4F0] text-[#0E4D40] text-xs font-bold px-2.5 py-0.5 rounded-full border border-[#D5E2DE]">
                 {readyForProposal.length} Pending
               </span>
             </div>
 
             <div className="mt-4 space-y-3 max-h-[380px] overflow-y-auto pr-1">
               {readyForProposal.length === 0 ? (
-                <div className="text-center py-8 text-xs text-slate-400 bg-[#F7FAF8] rounded-xl border border-dashed border-gray-200">
+                <div className="text-center py-8 text-xs text-slate-400 bg-[#F4F6F5] rounded-xl border border-dashed border-gray-200">
                   No pending proposal requests right now.
                 </div>
               ) : (
                 readyForProposal.map((lead) => (
                   <div
                     key={lead.id}
-                    className="p-3.5 rounded-xl border border-gray-200 bg-[#F7FAF8] hover:bg-white hover:border-[#168A45] transition-all flex flex-col justify-between gap-3 shadow-2xs"
+                    className="p-3.5 rounded-xl border border-gray-200 bg-[#F4F6F5] hover:bg-white hover:border-[#19866E] transition-all flex flex-col justify-between gap-3 shadow-2xs"
                   >
                     <div>
                       <div className="flex items-center space-x-2">
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                           {lead.id}
                         </span>
                         <h5 className="font-bold text-xs sm:text-sm text-slate-800 truncate">
@@ -543,7 +543,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
                     <button
                       onClick={() => onCreateProposalFromLead(lead)}
-                      className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center justify-center space-x-1.5 shadow-xs transition-colors self-end sm:self-auto"
+                      className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center justify-center space-x-1.5 shadow-xs transition-colors self-end sm:self-auto"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>Create Proposal</span>
@@ -560,7 +560,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </span>
             <button
               onClick={onNavigateToProposals}
-              className="text-xs font-bold text-[#168A45] hover:text-[#0B5D2A] flex items-center space-x-1"
+              className="text-xs font-bold text-[#19866E] hover:text-[#0E4D40] flex items-center space-x-1"
             >
               <span>View All Proposals</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -574,7 +574,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {/* Header with Title and Quick Counts */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#EAF7EF] text-[#168A45] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#E6F4F0] text-[#19866E] flex items-center justify-center">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
@@ -595,7 +595,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     {overdueFollowUpsList.length} Overdue
                   </span>
                 )}
-                <span className="text-[11px] font-bold text-[#0B5D2A] bg-[#EAF7EF] border border-[#D9E5DD] px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-[#0E4D40] bg-[#E6F4F0] border border-[#D5E2DE] px-2 py-0.5 rounded-full">
                   {todayFollowUpsList.length} Due Today
                 </span>
                 <span className="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
@@ -611,7 +611,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 onClick={() => setFollowUpTab('today')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                   followUpTab === 'today'
-                    ? 'bg-[#168A45] text-white shadow-xs'
+                    ? 'bg-[#19866E] text-white shadow-xs'
                     : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-gray-200'
                 }`}
               >
@@ -673,27 +673,27 @@ export const Dashboard: React.FC<DashboardProps> = ({
               {followUpTab === 'today' && (
                 <>
                   {todayFollowUpsList.length === 0 ? (
-                    <div className="text-center py-8 text-xs text-slate-400 bg-[#F7FAF8] rounded-xl border border-dashed border-gray-200">
+                    <div className="text-center py-8 text-xs text-slate-400 bg-[#F4F6F5] rounded-xl border border-dashed border-gray-200">
                       No pending follow-ups scheduled for today.
                     </div>
                   ) : (
                     todayFollowUpsList.map((fup) => (
                       <div
                         key={fup.id}
-                        className="p-3 rounded-xl border border-emerald-100 bg-[#F7FAF8] text-xs space-y-1.5 hover:border-[#168A45] hover:bg-white transition-all shadow-2xs"
+                        className="p-3 rounded-xl border border-emerald-100 bg-[#F4F6F5] text-xs space-y-1.5 hover:border-[#19866E] hover:bg-white transition-all shadow-2xs"
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-slate-800 text-sm">
                             {fup.instituteName || 'Institutional Lead'}
                           </span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-[#0B5D2A] border border-[#D9E5DD]">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-[#0E4D40] border border-[#D5E2DE]">
                             {fup.followUpType}
                           </span>
                         </div>
                         <p className="text-slate-600 line-clamp-2">{fup.discussion}</p>
                         <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-gray-100/60">
                           <span>Staff: <strong className="text-slate-700">{fup.staff}</strong></span>
-                          <span className="text-[#168A45] font-bold bg-[#EAF7EF] px-2 py-0.5 rounded-full">Due Today</span>
+                          <span className="text-[#19866E] font-bold bg-[#E6F4F0] px-2 py-0.5 rounded-full">Due Today</span>
                         </div>
                       </div>
                     ))
@@ -705,7 +705,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               {followUpTab === 'upcoming' && (
                 <>
                   {upcomingFollowUpsList.length === 0 ? (
-                    <div className="text-center py-8 text-xs text-slate-400 bg-[#F7FAF8] rounded-xl border border-dashed border-gray-200">
+                    <div className="text-center py-8 text-xs text-slate-400 bg-[#F4F6F5] rounded-xl border border-dashed border-gray-200">
                       No upcoming follow-ups scheduled in the calendar.
                     </div>
                   ) : (
@@ -742,7 +742,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               {followUpTab === 'overdue' && (
                 <>
                   {overdueFollowUpsList.length === 0 ? (
-                    <div className="text-center py-8 text-xs text-slate-400 bg-[#F7FAF8] rounded-xl border border-dashed border-gray-200">
+                    <div className="text-center py-8 text-xs text-slate-400 bg-[#F4F6F5] rounded-xl border border-dashed border-gray-200">
                       Great job! No overdue follow-ups pending.
                     </div>
                   ) : (
@@ -781,7 +781,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between">
             <button
               onClick={() => onNavigateToFollowUps(followUpTab)}
-              className="text-xs font-bold text-[#168A45] hover:text-[#0B5D2A] flex items-center space-x-1"
+              className="text-xs font-bold text-[#19866E] hover:text-[#0E4D40] flex items-center space-x-1"
             >
               <span>Manage Full Follow-up Agenda</span>
               <ArrowRight className="w-3.5 h-3.5" />

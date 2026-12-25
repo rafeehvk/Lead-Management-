@@ -138,7 +138,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-[#168A45] shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-[#19866E] shrink-0">
             <MapPin className="w-5 h-5" />
           </div>
           <div>
@@ -190,7 +190,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
       >
         <div className="flex items-center justify-between">
           <div className="font-bold text-slate-900 flex items-center space-x-1.5 text-xs">
-            <Building2 className="w-4 h-4 text-[#168A45]" />
+            <Building2 className="w-4 h-4 text-[#19866E]" />
             <span>
               {editingBranch
                 ? `Edit Branch / Location: ${editingBranch.branchName}`
@@ -222,7 +222,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
               value={branchCode}
               onChange={(e) => setBranchCode(e.target.value.toUpperCase())}
               placeholder="e.g. KCH-01 or BLR-05"
-              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-mono font-bold uppercase focus:outline-hidden focus:border-[#168A45]"
+              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-mono font-bold uppercase focus:outline-hidden focus:border-[#19866E]"
             />
           </div>
 
@@ -234,7 +234,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
               onChange={(e) => setBranchName(e.target.value)}
               placeholder="e.g. Kochi Corporate HQ, Thrissur Regional Office..."
               required
-              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-semibold focus:outline-hidden focus:border-[#168A45]"
+              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white font-semibold focus:outline-hidden focus:border-[#19866E]"
             />
           </div>
 
@@ -245,7 +245,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="e.g. Kochi"
-              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-hidden focus:border-[#168A45]"
+              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-hidden focus:border-[#19866E]"
             />
           </div>
 
@@ -256,7 +256,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Building, Road, Locality, PIN Code"
-              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-hidden focus:border-[#168A45]"
+              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-hidden focus:border-[#19866E]"
             />
           </div>
 
@@ -267,7 +267,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
               value={contactPerson}
               onChange={(e) => setContactPerson(e.target.value)}
               placeholder="e.g. Dr. Ramesh Nambiar"
-              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-hidden focus:border-[#168A45]"
+              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-hidden focus:border-[#19866E]"
             />
           </div>
 
@@ -278,7 +278,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
               value={contactPhone}
               onChange={(e) => setContactPhone(e.target.value)}
               placeholder="+91 94471 00000"
-              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-hidden focus:border-[#168A45]"
+              className="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 bg-white focus:outline-hidden focus:border-[#19866E]"
             />
           </div>
         </div>
@@ -298,7 +298,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
 
           <button
             type="submit"
-            className="flex items-center space-x-1.5 px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-bold rounded-xl shadow-xs cursor-pointer transition-all"
+            className="flex items-center space-x-1.5 px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-bold rounded-xl shadow-xs cursor-pointer transition-all"
           >
             {editingBranch ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
             <span>{editingBranch ? 'Update Branch' : 'Add Branch / Location'}</span>
@@ -358,7 +358,7 @@ export const BranchMasterTable: React.FC<BranchMasterTableProps> = ({
 
                 return (
                   <tr key={branch.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="px-4 py-3 font-mono font-bold text-[#0B5D2A]">
+                    <td className="px-4 py-3 font-mono font-bold text-[#0E4D40]">
                       <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px]">
                         {branch.branchCode}
                       </span>

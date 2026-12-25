@@ -264,7 +264,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
         );
       case 'proposal':
         return (
-          <div className="w-7 h-7 rounded-full bg-[#EAF7EF] text-[#168A45] flex items-center justify-center ring-4 ring-white shadow-2xs">
+          <div className="w-7 h-7 rounded-full bg-[#E6F4F0] text-[#19866E] flex items-center justify-center ring-4 ring-white shadow-2xs">
             <FileText className="w-3.5 h-3.5" />
           </div>
         );
@@ -290,13 +290,13 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
       <div className="p-4 border-b border-gray-200 bg-white">
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-[#EAF7EF] text-[#168A45] flex items-center justify-center">
+            <div className="w-6 h-6 rounded-md bg-[#E6F4F0] text-[#19866E] flex items-center justify-center">
               <Clock className="w-3.5 h-3.5" />
             </div>
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
               Activity & History
             </h4>
-            <span className="px-2 py-0.5 rounded-full bg-[#EAF7EF] text-[#0B5D2A] text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-[#E6F4F0] text-[#0E4D40] text-[11px] font-bold">
               {activities.length}
             </span>
           </div>
@@ -304,7 +304,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
           <button
             type="button"
             onClick={() => setShowQuickLogger(!showQuickLogger)}
-            className="px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[#168A45] text-[#168A45] hover:bg-[#EAF7EF] flex items-center gap-1 transition-colors shadow-2xs"
+            className="px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[#19866E] text-[#19866E] hover:bg-[#E6F4F0] flex items-center gap-1 transition-colors shadow-2xs"
           >
             <Plus className="w-3 h-3" />
             <span>{showQuickLogger ? 'Close' : 'Log Activity'}</span>
@@ -319,7 +319,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
             placeholder="Search activities, emails, changes..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+            className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
           />
           {searchQuery && (
             <button
@@ -338,7 +338,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
             onClick={() => setFilterType('all')}
             className={`px-2.5 py-1 rounded-md text-[11px] font-bold whitespace-nowrap transition-colors ${
               filterType === 'all'
-                ? 'bg-[#168A45] text-white shadow-2xs'
+                ? 'bg-[#19866E] text-white shadow-2xs'
                 : 'bg-white text-slate-600 border border-gray-200 hover:bg-slate-50'
             }`}
           >
@@ -385,7 +385,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
             onClick={() => setFilterType('proposal')}
             className={`px-2.5 py-1 rounded-md text-[11px] font-bold whitespace-nowrap transition-colors flex items-center gap-1 ${
               filterType === 'proposal'
-                ? 'bg-[#0B5D2A] text-white shadow-2xs'
+                ? 'bg-[#0E4D40] text-white shadow-2xs'
                 : 'bg-white text-slate-600 border border-gray-200 hover:bg-slate-50'
             }`}
           >
@@ -409,7 +409,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
 
       {/* Quick Activity Logger Drawer */}
       {showQuickLogger && (
-        <div className="p-3.5 bg-white border-b-2 border-[#168A45] shadow-xs animate-in fade-in duration-150">
+        <div className="p-3.5 bg-white border-b-2 border-[#19866E] shadow-xs animate-in fade-in duration-150">
           <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-gray-100">
             <div className="flex items-center gap-1.5">
               <button
@@ -467,7 +467,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                 placeholder="Type interaction note, client feedback, or special instructions..."
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}
-                className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
               />
               <div className="flex items-center justify-between pt-1">
                 <span className="text-[10px] text-slate-500">
@@ -475,7 +475,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                 </span>
                 <button
                   type="submit"
-                  className="px-3 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-md flex items-center gap-1 shadow-2xs"
+                  className="px-3 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-md flex items-center gap-1 shadow-2xs"
                 >
                   <Send className="w-3 h-3" />
                   <span>Post Note</span>
@@ -495,7 +495,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                   <select
                     value={fupType}
                     onChange={(e) => setFupType(e.target.value as FollowUpType)}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-indigo-500"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-indigo-500"
                   >
                     <option value="Call">Phone Call</option>
                     <option value="Meeting">In-Person Meeting</option>
@@ -511,7 +511,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                   <select
                     value={fupStatus}
                     onChange={(e) => setFupStatus(e.target.value as any)}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-indigo-500"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-indigo-500"
                   >
                     <option value="Completed">Completed</option>
                     <option value="Pending">Pending / Scheduled</option>
@@ -529,7 +529,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                   placeholder="Summary of discussion with principal/management..."
                   value={fupDiscussion}
                   onChange={(e) => setFupDiscussion(e.target.value)}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-indigo-500"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-indigo-500"
                 />
               </div>
 
@@ -542,7 +542,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                     type="date"
                     value={fupNextDate}
                     onChange={(e) => setFupNextDate(e.target.value)}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white"
                   />
                 </div>
                 <div className="pt-3.5 flex justify-end">
@@ -572,7 +572,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                     placeholder="recipient@school.edu"
                     value={emailRecipient}
                     onChange={(e) => setEmailRecipient(e.target.value)}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-blue-500"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-blue-500"
                   />
                 </div>
                 <div>
@@ -585,7 +585,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                     placeholder="MYSAR Proposal Update..."
                     value={emailSubject}
                     onChange={(e) => setEmailSubject(e.target.value)}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-blue-500"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -598,7 +598,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                   placeholder="Key details or email content summary dispatched to client..."
                   value={emailNotes}
                   onChange={(e) => setEmailNotes(e.target.value)}
-                  className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-blue-500"
+                  className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-blue-500"
                 />
               </div>
               <div className="flex justify-end">
@@ -638,7 +638,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
             <button
               type="button"
               onClick={() => setShowQuickLogger(true)}
-              className="mt-3 inline-flex items-center gap-1 px-3 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-lg shadow-2xs"
+              className="mt-3 inline-flex items-center gap-1 px-3 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-lg shadow-2xs"
             >
               <Plus className="w-3 h-3" />
               <span>Log First Activity</span>
@@ -673,7 +673,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                             </span>
                           )}
                           {act.type === 'proposal' && act.metadata?.proposalNumber && (
-                            <span className="px-1.5 py-0.5 rounded bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] text-[10px] font-bold">
+                            <span className="px-1.5 py-0.5 rounded bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] text-[10px] font-bold">
                               {act.metadata.proposalNumber}
                             </span>
                           )}
@@ -738,9 +738,9 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
 
                     {/* Proposal Value Box */}
                     {act.type === 'proposal' && act.metadata?.proposalAmount && (
-                      <div className="mt-2 p-2 rounded-lg bg-[#EAF7EF]/70 border border-[#D9E5DD] flex items-center justify-between text-xs">
+                      <div className="mt-2 p-2 rounded-lg bg-[#E6F4F0]/70 border border-[#D5E2DE] flex items-center justify-between text-xs">
                         <span className="text-slate-600 text-[11px]">Proposal Total Value:</span>
-                        <span className="text-[#0B5D2A] font-extrabold text-xs">
+                        <span className="text-[#0E4D40] font-extrabold text-xs">
                           {formatINR(act.metadata.proposalAmount)}
                         </span>
                       </div>
@@ -756,7 +756,7 @@ export const LeadActivityTimeline: React.FC<LeadActivityTimelineProps> = ({
                           <button
                             type="button"
                             onClick={() => toggleExpand(act.id)}
-                            className="mt-1 text-[10px] font-bold text-[#168A45] hover:underline flex items-center gap-0.5"
+                            className="mt-1 text-[10px] font-bold text-[#19866E] hover:underline flex items-center gap-0.5"
                           >
                             {isExpanded ? (
                               <>

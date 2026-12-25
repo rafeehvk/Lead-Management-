@@ -538,7 +538,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
         {/* 1. Header Bar */}
         <div className="p-4 sm:p-5 border-b border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#168A45] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#19866E] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
               <Bell className="w-5 h-5 animate-pulse" />
             </div>
             <div>
@@ -546,7 +546,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                 <h2 className="text-lg font-black text-slate-900 tracking-tight">
                   All Notifications & Alerts
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                   {counts.unread} Active / Unread
                 </span>
                 {counts.critical > 0 && (
@@ -576,7 +576,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                 onClick={handleBatchSendEmails}
                 disabled={isBatchSending}
                 title="Send automated Gmail reminders to all assigned sales reps"
-                className="px-3.5 py-1.5 rounded-xl bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold flex items-center space-x-1.5 transition-colors shadow-2xs cursor-pointer disabled:opacity-50"
+                className="px-3.5 py-1.5 rounded-xl bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold flex items-center space-x-1.5 transition-colors shadow-2xs cursor-pointer disabled:opacity-50"
               >
                 {isBatchSending ? (
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -636,7 +636,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
             onClick={() => setActiveTab('leads')}
             className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center space-x-1.5 cursor-pointer shrink-0 ${
               activeTab === 'leads'
-                ? 'bg-[#168A45] text-white shadow-2xs'
+                ? 'bg-[#19866E] text-white shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'
             }`}
           >
@@ -644,7 +644,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
             <span>Leads & Follow-ups</span>
             <span
               className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                activeTab === 'leads' ? 'bg-[#0B5D2A] text-white' : 'bg-emerald-100 text-[#0B5D2A]'
+                activeTab === 'leads' ? 'bg-[#0E4D40] text-white' : 'bg-emerald-100 text-[#0E4D40]'
               }`}
             >
               {counts.leads}
@@ -722,7 +722,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
               className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
                 activeTab === 'email_dispatch'
                   ? 'bg-emerald-950 text-white'
-                  : 'bg-emerald-100 text-[#0B5D2A]'
+                  : 'bg-emerald-100 text-[#0E4D40]'
               }`}
             >
               {counts.emailDispatch}
@@ -764,7 +764,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
               placeholder="Search notifications..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-[#168A45] transition-colors"
+              className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-[#19866E] transition-colors"
             />
             {searchQuery && (
               <button
@@ -784,7 +784,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
             <div className="space-y-4">
               <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B5D2A] flex items-center space-x-1.5">
+                  <h4 className="text-sm font-bold text-[#0E4D40] flex items-center space-x-1.5">
                     <Mail className="w-4 h-4" />
                     <span>Automated Follow-up Gmail Alerts</span>
                   </h4>
@@ -796,7 +796,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                   <button
                     onClick={handleBatchSendEmails}
                     disabled={isBatchSending}
-                    className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+                    className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
                   >
                     {isBatchSending ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -829,7 +829,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                           onClick={() => setSelectedEmailNotif(notif)}
                           className={`p-3.5 rounded-xl border text-xs cursor-pointer transition-all ${
                             isSelected
-                              ? 'bg-white border-[#168A45] shadow-md ring-1 ring-[#168A45]'
+                              ? 'bg-white border-[#19866E] shadow-md ring-1 ring-[#19866E]'
                               : 'bg-white border-slate-200 hover:border-slate-300 shadow-2xs'
                           }`}
                         >
@@ -858,7 +858,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                                 handleSendSingleEmail(notif);
                               }}
                               disabled={isSendingThis}
-                              className="px-2.5 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-[10px] font-bold flex items-center space-x-1 cursor-pointer disabled:opacity-50"
+                              className="px-2.5 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-[10px] font-bold flex items-center space-x-1 cursor-pointer disabled:opacity-50"
                             >
                               {isSendingThis ? (
                                 <RefreshCw className="w-3 h-3 animate-spin" />
@@ -914,7 +914,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                             <button
                               onClick={() => handleSendSingleEmail(selectedEmailNotif)}
                               disabled={sendingEmailId === selectedEmailNotif.id}
-                              className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+                              className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-xs cursor-pointer disabled:opacity-50"
                             >
                               {sendingEmailId === selectedEmailNotif.id ? (
                                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -1015,7 +1015,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                               <span
                                 className={`text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider ${
                                   item.module === 'leads'
-                                    ? 'bg-emerald-100 text-[#0B5D2A] border border-emerald-200'
+                                    ? 'bg-emerald-100 text-[#0E4D40] border border-emerald-200'
                                     : item.module === 'hr'
                                     ? 'bg-blue-100 text-blue-800 border border-blue-200'
                                     : item.module === 'documents'
@@ -1074,7 +1074,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                             <div className="flex items-center space-x-1.5">
                               <button
                                 onClick={() => handleApproveLeave(item.leaveRequest!)}
-                                className="px-3 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
+                                className="px-3 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Approve Leave</span>
@@ -1091,7 +1091,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                             <button
                               onClick={() => handleActionClick(item)}
                               disabled={sendingEmailId === item.emailNotification.id}
-                              className="px-3.5 py-1.5 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 cursor-pointer transition-colors shadow-2xs disabled:opacity-50"
+                              className="px-3.5 py-1.5 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 cursor-pointer transition-colors shadow-2xs disabled:opacity-50"
                             >
                               {sendingEmailId === item.emailNotification.id ? (
                                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -1103,7 +1103,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                           ) : (
                             <button
                               onClick={() => handleActionClick(item)}
-                              className="px-3.5 py-1.5 bg-slate-900 hover:bg-[#168A45] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 cursor-pointer transition-colors shadow-2xs"
+                              className="px-3.5 py-1.5 bg-slate-900 hover:bg-[#19866E] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 cursor-pointer transition-colors shadow-2xs"
                             >
                               <span>{item.actionLabel || 'View Details'}</span>
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -1165,7 +1165,7 @@ export const AllNotificationsModal: React.FC<AllNotificationsModalProps> = ({
                 onClose();
                 onNavigateToTab('dashboard');
               }}
-              className="px-3 py-1.5 text-slate-600 hover:text-[#168A45] hover:bg-[#EAF7EF] rounded-xl font-semibold transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-slate-600 hover:text-[#19866E] hover:bg-[#E6F4F0] rounded-xl font-semibold transition-colors cursor-pointer"
             >
               Open Main Dashboard
             </button>

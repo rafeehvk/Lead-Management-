@@ -185,8 +185,8 @@ export const ROLE_DEFINITIONS: Record<
       'Access Google Apps Script code hub and database initialization',
       'Export full CSV databases and reset demo environment',
     ],
-    badgeClass: 'bg-emerald-100 text-[#0B5D2A] border-emerald-300 font-bold',
-    dotColor: 'bg-[#0B5D2A]',
+    badgeClass: 'bg-emerald-100 text-[#0E4D40] border-emerald-300 font-bold',
+    dotColor: 'bg-[#0E4D40]',
   },
   Manager: {
     name: 'Manager',
@@ -214,8 +214,8 @@ export const ROLE_DEFINITIONS: Record<
       'Receive automated email reminders for approaching follow-up dates',
       'Log call, meeting, and demo discussion notes',
     ],
-    badgeClass: 'bg-[#EAF7EF] text-[#168A45] border-[#D9E5DD] font-semibold',
-    dotColor: 'bg-[#168A45]',
+    badgeClass: 'bg-[#E6F4F0] text-[#19866E] border-[#D5E2DE] font-semibold',
+    dotColor: 'bg-[#19866E]',
   },
   Staff: {
     name: 'Staff',

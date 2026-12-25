@@ -344,7 +344,7 @@ export const ActionRequiredSection: React.FC<ActionRequiredProps> = ({
                       <div className="flex items-center space-x-1.5">
                         <button
                           onClick={() => onApproveLeave(req.id)}
-                          className="px-2.5 py-1 rounded bg-[#168A45] hover:bg-[#0B5D2A] text-white text-[10px] font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
+                          className="px-2.5 py-1 rounded bg-[#19866E] hover:bg-[#0E4D40] text-white text-[10px] font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
                           title="Approve Leave Request"
                         >
                           <CheckCircle2 className="w-3 h-3" />
@@ -451,7 +451,7 @@ export const ActionRequiredSection: React.FC<ActionRequiredProps> = ({
                       </button>
                       <button
                         onClick={() => onOpenRenewModal(doc)}
-                        className="px-2.5 py-1 rounded bg-[#168A45] hover:bg-[#0B5D2A] text-white text-[10px] font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
+                        className="px-2.5 py-1 rounded bg-[#19866E] hover:bg-[#0E4D40] text-white text-[10px] font-bold flex items-center space-x-1 cursor-pointer transition-colors shadow-2xs"
                       >
                         <RefreshCw className="w-3 h-3" />
                         <span>Renew Now</span>

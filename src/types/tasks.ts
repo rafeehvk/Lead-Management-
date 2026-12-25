@@ -46,6 +46,9 @@ export interface AllocatedTask {
   category: TaskCategory;
   department: string;
   departmentCode?: string;
+  erpModule?: string;
+  referenceDoc?: string;
+  notifyEmployee?: boolean;
   priority: TaskPriority;
   status: TaskStatus;
   

@@ -75,6 +75,8 @@ const HR_STORAGE_KEYS = {
 };
 
 class HrStorageService {
+  private cleanedDuplicateStaffIds = new Set<string>();
+
   private getStorage<T>(key: string, defaultVal: T): T {
     try {
       const item = localStorage.getItem(key);
@@ -225,14 +227,31 @@ class HrStorageService {
       }
     }
 
-    const count = positions.length + 1;
-    const newId = `POS-2026-${String(count).padStart(3, '0')}`;
+    const currentYear = new Date().getFullYear();
+    const prefix = `POS-${currentYear}-`;
+    const seqRegex = new RegExp(`^POS-${currentYear}-(\\d+)$`);
+    let maxSeq = 0;
+    positions.forEach((p) => {
+      [p.code, p.id].forEach((val) => {
+        if (!val) return;
+        const match = val.trim().match(seqRegex);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (!isNaN(num) && num > maxSeq) maxSeq = num;
+        }
+      });
+    });
+    const newId = `${prefix}${String(maxSeq + 1).padStart(3, '0')}`;
+    const today = (() => {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    })();
     const vacancies = posData.vacancies || 1;
     const filled = posData.filled || 0;
     const newPos: Position = {
       id: newId,
       name: posData.name || 'New Position',
-      code: posData.code || `POS-${String(count).padStart(2, '0')}`,
+      code: posData.code || newId,
       division: posData.division || 'Operations Division',
       department: posData.department || 'Operations',
       vacancies,
@@ -249,7 +268,7 @@ class HrStorageService {
       jobLocation: posData.jobLocation || 'Kochi Corporate HQ',
       closingDate: posData.closingDate || new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0],
       status: posData.status || 'Open',
-      createdDate: new Date().toISOString().split('T')[0],
+      createdDate: posData.createdDate || today,
     };
 
     positions.unshift(newPos);
@@ -1829,6 +1848,131 @@ class HrStorageService {
     return this.generateNextEmployeeId(deptCode, existingStaffList);
   }
 
+  private normalizeStaffText(value?: string): string {
+    return (value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  private getStaffCompletenessScore(s: StaffMember): number {
+    let score = 0;
+    if (s.email && s.email.trim()) score += 10;
+    if (s.personalEmail && s.personalEmail.trim()) score += 4;
+    if (s.contactNumber && s.contactNumber.trim()) score += 8;
+    if (s.profilePhoto && s.profilePhoto.trim()) score += 8;
+    if (s.position && s.position.trim()) score += 6;
+    if (s.systemAccess?.username && s.systemAccess.username.trim()) score += 6;
+    if (s.systemAccess?.password && s.systemAccess.password.trim()) score += 4;
+    if (Number(s.salary?.grossSalary) > 0) score += 6;
+    if (Array.isArray(s.documents) && s.documents.length > 0) score += s.documents.length * 2;
+    if (s.aadhaarNumber && s.aadhaarNumber.trim()) score += 3;
+    if (s.panNumber && s.panNumber.trim()) score += 3;
+    if (s.joiningDate && s.joiningDate.trim()) score += 2;
+    if (s.branchLocation && s.branchLocation.trim()) score += 2;
+    if (s.employmentStatus === 'Active') score += 1;
+    return score;
+  }
+
+  private pickPreferredStaff(a: StaffMember, b: StaffMember): { keeper: StaffMember; loser: StaffMember } {
+    const scoreA = this.getStaffCompletenessScore(a);
+    const scoreB = this.getStaffCompletenessScore(b);
+    if (scoreA !== scoreB) {
+      return scoreA > scoreB ? { keeper: a, loser: b } : { keeper: b, loser: a };
+    }
+    const dateA = a.updatedDate || a.createdDate || '';
+    const dateB = b.updatedDate || b.createdDate || '';
+    if (dateA !== dateB) {
+      return dateA > dateB ? { keeper: a, loser: b } : { keeper: b, loser: a };
+    }
+    // Deterministic tie-breaker across devices/sessions
+    const idA = (a.id || '').trim();
+    const idB = (b.id || '').trim();
+    return idA >= idB ? { keeper: a, loser: b } : { keeper: b, loser: a };
+  }
+
+  private mergeStaffFallbackFields(keeper: StaffMember, loser: StaffMember): StaffMember {
+    return {
+      ...keeper,
+      email: keeper.email?.trim() ? keeper.email : loser.email || '',
+      personalEmail: keeper.personalEmail?.trim() ? keeper.personalEmail : loser.personalEmail,
+      contactNumber: keeper.contactNumber?.trim() ? keeper.contactNumber : loser.contactNumber || '',
+      whatsappNumber: keeper.whatsappNumber?.trim() ? keeper.whatsappNumber : loser.whatsappNumber || '',
+      position: keeper.position?.trim() ? keeper.position : loser.position || '',
+      department: keeper.department?.trim() ? keeper.department : loser.department || 'Operations',
+      branchLocation: keeper.branchLocation?.trim() ? keeper.branchLocation : loser.branchLocation,
+      profilePhoto: keeper.profilePhoto?.trim() ? keeper.profilePhoto : loser.profilePhoto,
+      aadhaarNumber: keeper.aadhaarNumber?.trim() ? keeper.aadhaarNumber : loser.aadhaarNumber,
+      panNumber: keeper.panNumber?.trim() ? keeper.panNumber : loser.panNumber,
+      documents:
+        Array.isArray(keeper.documents) && keeper.documents.length > 0
+          ? keeper.documents
+          : loser.documents || [],
+      systemAccess: {
+        ...loser.systemAccess,
+        ...keeper.systemAccess,
+        username: keeper.systemAccess?.username?.trim()
+          ? keeper.systemAccess.username
+          : loser.systemAccess?.username || '',
+        password: keeper.systemAccess?.password?.trim()
+          ? keeper.systemAccess.password
+          : loser.systemAccess?.password || '',
+      },
+    };
+  }
+
+  /**
+   * Deterministically removes duplicate staff records matching by ID, non-empty email,
+   * or exact (fullName + department + position). Always preserves the most complete /
+   * most recently updated record and returns the removed duplicates for cloud cleanup.
+   */
+  public deduplicateStaffRecords(list: StaffMember[]): {
+    unique: StaffMember[];
+    duplicates: StaffMember[];
+  } {
+    const unique: StaffMember[] = [];
+    const duplicates: StaffMember[] = [];
+    const idIndex = new Map<string, number>();
+    const emailIndex = new Map<string, number>();
+    const nameDeptPosIndex = new Map<string, number>();
+
+    const registerKeys = (member: StaffMember, idx: number) => {
+      const idKey = this.normalizeStaffText(member.id || member.staffCode);
+      const emailKey = this.normalizeStaffText(member.email);
+      const nameKey = this.normalizeStaffText(member.fullName);
+      const deptKey = this.normalizeStaffText(member.department);
+      const posKey = this.normalizeStaffText(member.position);
+      if (idKey) idIndex.set(idKey, idx);
+      if (emailKey) emailIndex.set(emailKey, idx);
+      if (nameKey && deptKey) nameDeptPosIndex.set(`${nameKey}|${deptKey}|${posKey}`, idx);
+    };
+
+    for (const s of list) {
+      if (!s || (!s.id && !s.staffCode && !s.fullName)) continue;
+      const idKey = this.normalizeStaffText(s.id || s.staffCode);
+      const emailKey = this.normalizeStaffText(s.email);
+      const nameKey = this.normalizeStaffText(s.fullName);
+      const deptKey = this.normalizeStaffText(s.department);
+      const posKey = this.normalizeStaffText(s.position);
+      const ndpKey = nameKey && deptKey ? `${nameKey}|${deptKey}|${posKey}` : '';
+
+      const existingIdx =
+        (idKey && idIndex.has(idKey) ? idIndex.get(idKey) : undefined) ??
+        (emailKey && emailIndex.has(emailKey) ? emailIndex.get(emailKey) : undefined) ??
+        (ndpKey && nameDeptPosIndex.has(ndpKey) ? nameDeptPosIndex.get(ndpKey) : undefined);
+
+      if (existingIdx !== undefined) {
+        const { keeper, loser } = this.pickPreferredStaff(unique[existingIdx], s);
+        unique[existingIdx] = this.mergeStaffFallbackFields(keeper, loser);
+        duplicates.push(loser);
+        registerKeys(unique[existingIdx], existingIdx);
+      } else {
+        const newIdx = unique.length;
+        unique.push(s);
+        registerKeys(s, newIdx);
+      }
+    }
+
+    return { unique, duplicates };
+  }
+
   // --- STAFF MANAGEMENT ---
   public getStaff(): StaffMember[] {
     const rawList = this.getStorage<StaffMember[]>(HR_STORAGE_KEYS.STAFF, initialStaffMembers);
@@ -1845,49 +1989,53 @@ class HrStorageService {
             !deletedStaffIds.has(s.staffCode.toLowerCase()) &&
             !deletedStaffIds.has(s.staffCode.toUpperCase())))
     );
-    
-    // Automatically migrate/standardize any legacy IDs to CB/{DeptCode}/{GlobalContinuousNumber}
-    // Ensures global continuous numbering without department-wise reset (e.g. CB/101/001, CB101/002, CB/102/003, CB/103/004)
-    let hasChanges = cleanList.length !== rawList.length;
-    const seenNumbers = new Set<number>();
-    let hasDuplicateNumbersOrLegacy = false;
 
-    for (const s of cleanList) {
+    const { unique: dedupedList } = this.deduplicateStaffRecords(cleanList);
+    let hasChanges = dedupedList.length !== rawList.length;
+
+    // Collect already-valid unique sequence numbers so existing valid IDs are NEVER needlessly renumbered
+    const usedNumbers = new Set<number>();
+    let maxNum = 0;
+    const legacyAlpha = new Set(['ACAD', 'ADM', 'ADMI', 'FIN', 'HR', 'IT', 'MKT', 'OPS']);
+
+    for (const s of dedupedList) {
       const sId = (s.id || s.staffCode || '').trim();
       const match = sId.match(/^CB\/?([A-Za-z0-9_-]+)\/(\d+)$/i);
-      if (match) {
-        const dept = match[1];
+      if (match && !legacyAlpha.has(match[1].toUpperCase())) {
         const num = parseInt(match[2], 10);
-        // If the department code is still legacy alpha (e.g. ACAD, ADMI, IT) or number is repeated across different staff
-        if (['ACAD', 'ADM', 'ADMI', 'FIN', 'HR', 'IT', 'MKT', 'OPS'].includes(dept.toUpperCase()) || seenNumbers.has(num)) {
-          hasDuplicateNumbersOrLegacy = true;
-          break;
+        if (!isNaN(num) && num > 0 && !usedNumbers.has(num)) {
+          usedNumbers.add(num);
+          if (num > maxNum) maxNum = num;
         }
-        seenNumbers.add(num);
-      } else {
-        hasDuplicateNumbersOrLegacy = true;
-        break;
       }
     }
 
-    let runningSeq = 0;
-    const validatedList = cleanList.map((s) => {
+    const assignedNumbers = new Set<number>();
+    const validatedList = dedupedList.map((s) => {
       const deptCode = this.getDepartmentCodeByNameOrCode(s.departmentCode || s.department || 'Operations');
-      let id = (s.id || s.staffCode || '').trim();
+      const id = (s.id || s.staffCode || '').trim();
       const match = id.match(/^CB\/?([A-Za-z0-9_-]+)\/(\d+)$/i);
 
       let seqNum: number;
       let effectiveDept = deptCode;
 
-      if (!hasDuplicateNumbersOrLegacy && match) {
-        seqNum = parseInt(match[2], 10);
-        effectiveDept = this.getDepartmentCodeByNameOrCode(match[1]);
+      if (match) {
+        const parsedNum = parseInt(match[2], 10);
+        if (!isNaN(parsedNum) && parsedNum > 0 && !assignedNumbers.has(parsedNum)) {
+          seqNum = parsedNum;
+          effectiveDept = this.getDepartmentCodeByNameOrCode(match[1]);
+        } else {
+          maxNum += 1;
+          seqNum = maxNum;
+          hasChanges = true;
+        }
       } else {
-        runningSeq += 1;
-        seqNum = runningSeq;
+        maxNum += 1;
+        seqNum = maxNum;
         hasChanges = true;
       }
 
+      assignedNumbers.add(seqNum);
       const normalized = `CB/${effectiveDept}/${String(seqNum).padStart(3, '0')}`;
       if (id !== normalized || s.staffCode !== normalized || s.departmentCode !== effectiveDept) {
         hasChanges = true;
@@ -1925,38 +2073,67 @@ class HrStorageService {
     const deptParam = staffData.departmentCode || staffData.department || 'Operations';
     const deptCode = this.getDepartmentCodeByNameOrCode(deptParam);
 
-    if (staffData.id) {
-      const idx = staffList.findIndex((s) => s.id === staffData.id || (staffData.previousEmployeeId && s.id === staffData.previousEmployeeId));
-      if (idx !== -1) {
-        const current = staffList[idx];
-        const otherStaff = staffList.filter((_, i) => i !== idx);
-        const finalId = this.formatOrValidateEmployeeId(
-          staffData.id || current.id,
-          deptCode,
-          otherStaff
-        );
+    // Match existing staff by ID, previousEmployeeId, non-empty email, or exact (name + department + position)
+    const incomingEmail = this.normalizeStaffText(staffData.email);
+    const incomingName = this.normalizeStaffText(staffData.fullName);
+    const incomingDept = this.normalizeStaffText(staffData.department || 'Operations');
+    const incomingPos = this.normalizeStaffText(staffData.position);
 
-        const updated: StaffMember = {
-          ...current,
-          ...staffData,
-          id: finalId,
-          staffCode: finalId,
-          departmentCode: deptCode,
-          updatedDate: new Date().toISOString().split('T')[0],
-          systemAccess: {
-            ...current.systemAccess,
-            ...staffData.systemAccess,
-            username: staffData.systemAccess?.username || current.systemAccess?.username || '',
-            password: staffData.systemAccess?.password || current.systemAccess?.password || (current.systemAccess as any)?.initialPassword || '',
-          },
-        };
-        staffList[idx] = updated;
-        this.setStorage(HR_STORAGE_KEYS.STAFF, staffList);
-        this.addActivity(actorName, 'HR Admin', 'Updated Staff Record', 'Staff', `${updated.id} - ${updated.fullName}`);
-        this.syncStaffToUserAccount(updated);
-        cloudSync.syncStaff(updated);
-        return updated;
+    const idx = staffList.findIndex(
+      (s) =>
+        (staffData.id && s.id === staffData.id) ||
+        (staffData.previousEmployeeId && s.id === staffData.previousEmployeeId) ||
+        (incomingEmail && this.normalizeStaffText(s.email) === incomingEmail) ||
+        (incomingName &&
+          incomingDept &&
+          this.normalizeStaffText(s.fullName) === incomingName &&
+          this.normalizeStaffText(s.department) === incomingDept &&
+          this.normalizeStaffText(s.position) === incomingPos)
+    );
+
+    if (idx !== -1) {
+      const current = staffList[idx];
+      const otherStaff = staffList.filter((_, i) => i !== idx);
+      const finalId = this.formatOrValidateEmployeeId(
+        staffData.id || current.id,
+        deptCode,
+        otherStaff
+      );
+
+      const updated: StaffMember = {
+        ...current,
+        ...staffData,
+        id: finalId,
+        staffCode: finalId,
+        departmentCode: deptCode,
+        updatedDate: new Date().toISOString().split('T')[0],
+        systemAccess: {
+          ...current.systemAccess,
+          ...staffData.systemAccess,
+          username: staffData.systemAccess?.username || current.systemAccess?.username || '',
+          password:
+            staffData.systemAccess?.password ||
+            current.systemAccess?.password ||
+            (current.systemAccess as any)?.initialPassword ||
+            '',
+        },
+      };
+      staffList[idx] = updated;
+      this.setStorage(HR_STORAGE_KEYS.STAFF, staffList);
+      this.addActivity(
+        actorName,
+        'HR Admin',
+        'Updated Staff Record',
+        'Staff',
+        `${updated.id} - ${updated.fullName}`
+      );
+      this.syncStaffToUserAccount(updated);
+      // Remove orphaned Firestore document if employee ID changed during edit
+      if (current.id && current.id !== updated.id) {
+        cloudSync.deleteStaff(current.id).catch(() => {});
       }
+      cloudSync.syncStaff(updated);
+      return updated;
     }
 
     const newId = this.formatOrValidateEmployeeId(staffData.id || staffData.staffCode, deptCode, staffList);
@@ -2889,7 +3066,18 @@ class HrStorageService {
       return true;
     });
 
-    this.setStorage(HR_STORAGE_KEYS.STAFF, sanitizedCloud);
+    const { unique, duplicates } = this.deduplicateStaffRecords(sanitizedCloud);
+    const uniqueIds = new Set(unique.map((u) => u.id));
+
+    // Delete orphaned duplicate documents from Firestore without tombstoning the kept person's email
+    for (const dup of duplicates) {
+      if (dup.id && !uniqueIds.has(dup.id) && !this.cleanedDuplicateStaffIds.has(dup.id)) {
+        this.cleanedDuplicateStaffIds.add(dup.id);
+        cloudSync.deleteStaff(dup.id).catch(() => {});
+      }
+    }
+
+    this.setStorage(HR_STORAGE_KEYS.STAFF, unique);
     try {
       window.dispatchEvent(new CustomEvent('mysar_staff_updated'));
       window.dispatchEvent(new CustomEvent('mysar_hr_data_updated'));

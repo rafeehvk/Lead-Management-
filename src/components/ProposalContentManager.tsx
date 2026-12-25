@@ -262,7 +262,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner with Quick Actions */}
-      <div className="bg-gradient-to-r from-[#0B5D2A] to-[#168A45] text-white rounded-2xl p-5 shadow-sm">
+      <div className="bg-gradient-to-r from-[#0E4D40] to-[#19866E] text-white rounded-2xl p-5 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
@@ -293,7 +293,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 <button
                   type="button"
                   onClick={handleSave}
-                  className="bg-white text-[#0B5D2A] hover:bg-emerald-50 px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm transition-transform active:scale-95"
+                  className="bg-white text-[#0E4D40] hover:bg-emerald-50 px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm transition-transform active:scale-95"
                 >
                   <Save className="w-4 h-4" />
                   <span>Save Proposal Content</span>
@@ -314,7 +314,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 key={item}
                 type="button"
                 onClick={() => handlePromoteRoadmapToLive(item)}
-                className="bg-white/20 hover:bg-white text-white hover:text-[#0B5D2A] px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all"
+                className="bg-white/20 hover:bg-white text-white hover:text-[#0E4D40] px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all"
                 title={`Mark ${item} as completed and add to Section 3 Live Modules`}
               >
                 <span>{item}</span>
@@ -326,15 +326,15 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
       </div>
 
       {savedSuccess && (
-        <div className="bg-[#EAF7EF] border border-[#168A45] text-[#0B5D2A] text-xs font-bold px-4 py-3 rounded-xl flex items-center space-x-2 shadow-xs animate-fadeIn">
-          <CheckCircle className="w-4 h-4 text-[#168A45]" />
+        <div className="bg-[#E6F4F0] border border-[#19866E] text-[#0E4D40] text-xs font-bold px-4 py-3 rounded-xl flex items-center space-x-2 shadow-xs animate-fadeIn">
+          <CheckCircle className="w-4 h-4 text-[#19866E]" />
           <span>Proposal content configuration saved successfully!</span>
         </div>
       )}
 
       {actionFeedback && (
         <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold px-4 py-3 rounded-xl flex items-center space-x-2 shadow-xs animate-fadeIn">
-          <Sparkles className="w-4 h-4 text-[#168A45] shrink-0" />
+          <Sparkles className="w-4 h-4 text-[#19866E] shrink-0" />
           <span>{actionFeedback}</span>
         </div>
       )}
@@ -360,7 +360,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
               onClick={() => setActiveSection(tab.id as any)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
                 isActive
-                  ? 'bg-[#168A45] text-white shadow-xs'
+                  ? 'bg-[#19866E] text-white shadow-xs'
                   : 'bg-white text-slate-600 hover:bg-slate-100 border border-gray-200'
               }`}
             >
@@ -387,7 +387,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#168A45]" />
+                  <Layers className="w-4 h-4 text-[#19866E]" />
                   Section 3: Core Modules in MYSAR
                 </h4>
                 <p className="text-xs text-slate-500">
@@ -399,7 +399,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddingModule(true)}
-                  className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors self-start"
+                  className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors self-start"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add New Module</span>
@@ -419,15 +419,15 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 onChange={(e) =>
                   setContent({ ...content, modulesIntroText: e.target.value })
                 }
-                className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
               />
             </div>
 
             {/* ADD NEW MODULE FORM */}
             {isAddingModule && (
-              <div className="bg-[#EAF7EF] border-2 border-[#168A45] rounded-xl p-4 space-y-3">
+              <div className="bg-[#E6F4F0] border-2 border-[#19866E] rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h5 className="text-xs font-black text-[#0B5D2A] uppercase tracking-wider flex items-center gap-1.5">
+                  <h5 className="text-xs font-black text-[#0E4D40] uppercase tracking-wider flex items-center gap-1.5">
                     <Plus className="w-4 h-4" /> Add New Module to Proposal
                   </h5>
                   <button
@@ -447,7 +447,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       placeholder="e.g. Finance Management"
                       value={newModuleName}
                       onChange={(e) => setNewModuleName(e.target.value)}
-                      className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:border-[#168A45]"
+                      className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:border-[#19866E]"
                     />
                   </div>
                   <div>
@@ -457,7 +457,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       placeholder="e.g. Administration & Finance"
                       value={newModuleCategory}
                       onChange={(e) => setNewModuleCategory(e.target.value)}
-                      className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:border-[#168A45]"
+                      className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:border-[#19866E]"
                     />
                   </div>
                 </div>
@@ -471,7 +471,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                     placeholder="Fee structure setup&#10;Payment tracking and reminders&#10;Collection and pending reports"
                     value={newModuleFeatures}
                     onChange={(e) => setNewModuleFeatures(e.target.value)}
-                    className="w-full bg-white border border-gray-200 rounded-lg p-2.5 text-slate-800 focus:border-[#168A45]"
+                    className="w-full bg-white border border-gray-200 rounded-lg p-2.5 text-slate-800 focus:border-[#19866E]"
                   />
                 </div>
 
@@ -487,7 +487,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                     type="button"
                     onClick={handleAddNewModule}
                     disabled={!newModuleName.trim()}
-                    className="bg-[#168A45] hover:bg-[#0B5D2A] disabled:opacity-50 text-white px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5"
+                    className="bg-[#19866E] hover:bg-[#0E4D40] disabled:opacity-50 text-white px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Module</span>
@@ -509,7 +509,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-full bg-[#EAF7EF] text-[#0B5D2A] font-black text-xs flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-full bg-[#E6F4F0] text-[#0E4D40] font-black text-xs flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
                       <input
@@ -525,7 +525,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                             ),
                           }));
                         }}
-                        className="font-bold text-slate-900 text-sm bg-transparent border-b border-transparent hover:border-gray-300 focus:border-[#168A45] px-1 py-0.5 focus:bg-white rounded"
+                        className="font-bold text-slate-900 text-sm bg-transparent border-b border-transparent hover:border-gray-300 focus:border-[#19866E] px-1 py-0.5 focus:bg-white rounded"
                       />
                       {mod.category && (
                         <span className="text-[10px] uppercase font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
@@ -540,7 +540,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         onClick={() => handleToggleModuleLive(mod.id)}
                         className={`text-xs px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-colors ${
                           mod.isLive
-                            ? 'bg-[#EAF7EF] text-[#0B5D2A] border border-[#168A45]/30'
+                            ? 'bg-[#E6F4F0] text-[#0E4D40] border border-[#19866E]/30'
                             : 'bg-gray-200 text-slate-600'
                         }`}
                       >
@@ -568,7 +568,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                     </div>
                     {mod.features.map((feat, fIdx) => (
                       <div key={fIdx} className="flex items-center gap-2 group">
-                        <span className="text-[#168A45] font-black">•</span>
+                        <span className="text-[#19866E] font-black">•</span>
                         <input
                           type="text"
                           disabled={!canManage}
@@ -589,7 +589,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                               ),
                             }));
                           }}
-                          className="flex-1 bg-transparent hover:bg-[#F7FAF8] focus:bg-white border-b border-transparent hover:border-gray-200 focus:border-[#168A45] px-1 py-0.5 text-slate-700 rounded text-xs"
+                          className="flex-1 bg-transparent hover:bg-[#F4F6F5] focus:bg-white border-b border-transparent hover:border-gray-200 focus:border-[#19866E] px-1 py-0.5 text-slate-700 rounded text-xs"
                         />
                         {canManage && (
                           <button
@@ -607,7 +607,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                     {/* Quick add feature line */}
                     {canManage && (
                       <div className="flex items-center gap-2 pt-1">
-                        <span className="text-[#168A45] font-black text-xs">+</span>
+                        <span className="text-[#19866E] font-black text-xs">+</span>
                         <input
                           type="text"
                           placeholder="Add new feature bullet..."
@@ -624,12 +624,12 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                               handleAddFeatureToModule(mod.id);
                             }
                           }}
-                          className="flex-1 bg-[#F7FAF8] border border-gray-200 rounded px-2 py-1 text-xs text-slate-800 focus:bg-white focus:border-[#168A45]"
+                          className="flex-1 bg-[#F4F6F5] border border-gray-200 rounded px-2 py-1 text-xs text-slate-800 focus:bg-white focus:border-[#19866E]"
                         />
                         <button
                           type="button"
                           onClick={() => handleAddFeatureToModule(mod.id)}
-                          className="bg-slate-100 hover:bg-[#EAF7EF] text-slate-700 hover:text-[#0B5D2A] px-2.5 py-1 rounded text-xs font-bold border border-gray-200"
+                          className="bg-slate-100 hover:bg-[#E6F4F0] text-slate-700 hover:text-[#0E4D40] px-2.5 py-1 rounded text-xs font-bold border border-gray-200"
                         >
                           Add
                         </button>
@@ -649,7 +649,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-4">
             <div>
               <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#168A45]" />
+                <Sparkles className="w-4 h-4 text-[#19866E]" />
                 Section 8: Upcoming Modules & Roadmap
               </h4>
               <p className="text-xs text-slate-500">
@@ -669,13 +669,13 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 onChange={(e) =>
                   setContent({ ...content, upcomingModulesIntro: e.target.value })
                 }
-                className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
               />
             </div>
 
             {/* Quick add roadmap item */}
             {canManage && (
-              <div className="flex items-center gap-2 bg-[#F7FAF8] p-3 rounded-xl border border-gray-200">
+              <div className="flex items-center gap-2 bg-[#F4F6F5] p-3 rounded-xl border border-gray-200">
                 <input
                   type="text"
                   placeholder="e.g. Finance Management, Smart Canteen..."
@@ -687,12 +687,12 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       handleAddRoadmapItem();
                     }
                   }}
-                  className="flex-1 bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:border-[#168A45]"
+                  className="flex-1 bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:border-[#19866E]"
                 />
                 <button
                   type="button"
                   onClick={handleAddRoadmapItem}
-                  className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5"
+                  className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add to Roadmap</span>
@@ -705,10 +705,10 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
               {content.upcomingModules.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-gray-200 rounded-xl p-3 flex items-center justify-between shadow-2xs hover:border-[#168A45] transition-colors"
+                  className="bg-white border border-gray-200 rounded-xl p-3 flex items-center justify-between shadow-2xs hover:border-[#19866E] transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#168A45]" />
+                    <span className="w-2 h-2 rounded-full bg-[#19866E]" />
                     <span className="font-bold text-xs text-slate-800">{item}</span>
                   </div>
 
@@ -716,7 +716,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => handlePromoteRoadmapToLive(item)}
-                      className="bg-[#EAF7EF] hover:bg-[#168A45] text-[#0B5D2A] hover:text-white px-2 py-1 rounded text-[11px] font-black transition-colors"
+                      className="bg-[#E6F4F0] hover:bg-[#19866E] text-[#0E4D40] hover:text-white px-2 py-1 rounded text-[11px] font-black transition-colors"
                       title="Promote to Section 3 Live Modules"
                     >
                       Promote to Live
@@ -749,7 +749,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   onChange={(e) =>
                     setContent({ ...content, studentAppNote: e.target.value })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
 
@@ -764,7 +764,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   onChange={(e) =>
                     setContent({ ...content, finalCallToAction: e.target.value })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
                 <span className="text-[10px] text-slate-400 mt-0.5 block">
                   Use {'{{INSTITUTE_NAME}}'} for dynamic institution replacement.
@@ -774,7 +774,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
               {/* Dedicated Signatories & Acceptance Section Settings */}
               <div className="pt-4 border-t border-gray-200 space-y-3">
                 <div>
-                  <h5 className="font-bold text-slate-900 text-xs uppercase tracking-wider text-[#168A45] flex items-center gap-1.5">
+                  <h5 className="font-bold text-slate-900 text-xs uppercase tracking-wider text-[#19866E] flex items-center gap-1.5">
                     <CheckCircle className="w-3.5 h-3.5" />
                     Acceptance & Signatories Section (Page 15 Dedicated Sign-off Page)
                   </h5>
@@ -795,7 +795,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       onChange={(e) =>
                         setContent({ ...content, signatoryTitle: e.target.value })
                       }
-                      className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                      className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                     />
                   </div>
 
@@ -810,7 +810,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       onChange={(e) =>
                         setContent({ ...content, clientSignatoryLabel: e.target.value })
                       }
-                      className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                      className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                     />
                   </div>
 
@@ -829,7 +829,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       onChange={(e) =>
                         setContent({ ...content, signatoryAgreementText: e.target.value })
                       }
-                      className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 text-xs"
+                      className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 text-xs"
                       placeholder="Enter acceptance & declaration text..."
                     />
                   </div>
@@ -845,7 +845,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       onChange={(e) =>
                         setContent({ ...content, clientSignatoryDesignation: e.target.value })
                       }
-                      className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                      className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                     />
                   </div>
 
@@ -856,11 +856,11 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                     <input
                       type="text"
                       disabled={!canManage}
-                      value={content.companySignatoryDesignation || 'Director & Authorized Signatory'}
+                      value={content.companySignatoryDesignation || 'Sales & Marketing Manager'}
                       onChange={(e) =>
                         setContent({ ...content, companySignatoryDesignation: e.target.value })
                       }
-                      className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                      className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                     />
                   </div>
                 </div>
@@ -876,7 +876,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-4">
             <div>
               <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                <ClipboardList className="w-4 h-4 text-[#168A45]" />
+                <ClipboardList className="w-4 h-4 text-[#19866E]" />
                 Section 4: Reports in MYSAR
               </h4>
               <p className="text-xs text-slate-500">
@@ -895,13 +895,13 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 onChange={(e) =>
                   setContent({ ...content, reportsIntroText: e.target.value })
                 }
-                className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800"
+                className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800"
               />
             </div>
 
             <div className="space-y-4 pt-2">
               {content.reportCategories.map((cat, catIdx) => (
-                <div key={cat.id} className="border border-gray-200 rounded-xl p-4 bg-[#F7FAF8] space-y-3">
+                <div key={cat.id} className="border border-gray-200 rounded-xl p-4 bg-[#F4F6F5] space-y-3">
                   <div className="flex items-center justify-between">
                     <input
                       type="text"
@@ -942,7 +942,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   <div className="space-y-1.5 pl-2 text-xs">
                     {cat.reports.map((rep, rIdx) => (
                       <div key={rIdx} className="flex items-center gap-2 group">
-                        <span className="text-[#168A45] font-black">•</span>
+                        <span className="text-[#19866E] font-black">•</span>
                         <input
                           type="text"
                           disabled={!canManage}
@@ -992,7 +992,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                     {/* Add report item */}
                     {canManage && (
                       <div className="flex items-center gap-2 pt-1">
-                        <span className="text-[#168A45] font-black text-xs">+</span>
+                        <span className="text-[#19866E] font-black text-xs">+</span>
                         <input
                           type="text"
                           placeholder="Add new report title..."
@@ -1034,7 +1034,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                             }));
                             input.value = '';
                           }}
-                          className="bg-slate-200 hover:bg-[#EAF7EF] text-slate-800 hover:text-[#0B5D2A] px-2.5 py-1 rounded text-xs font-bold"
+                          className="bg-slate-200 hover:bg-[#E6F4F0] text-slate-800 hover:text-[#0E4D40] px-2.5 py-1 rounded text-xs font-bold"
                         >
                           Add Report
                         </button>
@@ -1054,7 +1054,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-4">
             <div>
               <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[#168A45]" />
+                <HelpCircle className="w-4 h-4 text-[#19866E]" />
                 Section 5: Services from Team MYSAR
               </h4>
               <p className="text-xs text-slate-500">
@@ -1073,13 +1073,13 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 onChange={(e) =>
                   setContent({ ...content, servicesIntroText: e.target.value })
                 }
-                className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800"
+                className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800"
               />
             </div>
 
             <div className="space-y-4 pt-2">
               {content.services.map((srv, idx) => (
-                <div key={srv.id} className="border border-gray-200 rounded-xl p-4 bg-[#F7FAF8] space-y-2">
+                <div key={srv.id} className="border border-gray-200 rounded-xl p-4 bg-[#F4F6F5] space-y-2">
                   <input
                     type="text"
                     disabled={!canManage}
@@ -1099,7 +1099,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   <div className="space-y-1 pl-4 text-xs">
                     {srv.points.map((p, pIdx) => (
                       <div key={pIdx} className="flex items-center gap-2">
-                        <span className="text-[#168A45] font-black">•</span>
+                        <span className="text-[#19866E] font-black">•</span>
                         <input
                           type="text"
                           disabled={!canManage}
@@ -1138,7 +1138,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-4">
             <div>
               <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-[#168A45]" />
+                <DollarSign className="w-4 h-4 text-[#19866E]" />
                 Section 6: Pricing Notes & Descriptions
               </h4>
               <p className="text-xs text-slate-500">
@@ -1157,7 +1157,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 onChange={(e) =>
                   setContent({ ...content, pricingIntroText: e.target.value })
                 }
-                className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800"
+                className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-xs text-slate-800"
               />
             </div>
 
@@ -1179,7 +1179,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       },
                     })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
 
@@ -1200,7 +1200,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       },
                     })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
 
@@ -1221,7 +1221,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                       },
                     })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
             </div>
@@ -1235,7 +1235,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-4">
             <div>
               <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                <Building className="w-4 h-4 text-[#168A45]" />
+                <Building className="w-4 h-4 text-[#19866E]" />
                 Section 1: About Company (Page 3)
               </h4>
             </div>
@@ -1252,7 +1252,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   onChange={(e) =>
                     setContent({ ...content, aboutCompanyText1: e.target.value })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
 
@@ -1267,7 +1267,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   onChange={(e) =>
                     setContent({ ...content, aboutCompanyText2: e.target.value })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
 
@@ -1277,7 +1277,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 </label>
                 {content.companyObjectives.map((obj, idx) => (
                   <div key={idx} className="flex items-center gap-2 mb-1.5">
-                    <span className="text-[#168A45] font-black">•</span>
+                    <span className="text-[#19866E] font-black">•</span>
                     <input
                       type="text"
                       disabled={!canManage}
@@ -1291,7 +1291,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                           ),
                         }));
                       }}
-                      className="flex-1 bg-[#F7FAF8] border border-gray-200 rounded px-2.5 py-1 text-slate-800"
+                      className="flex-1 bg-[#F4F6F5] border border-gray-200 rounded px-2.5 py-1 text-slate-800"
                     />
                   </div>
                 ))}
@@ -1308,14 +1308,14 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   onChange={(e) =>
                     setContent({ ...content, companyScaleNote: e.target.value })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
             </div>
 
             <div className="pt-4 border-t border-gray-100">
               <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2 mb-3">
-                <BookOpen className="w-4 h-4 text-[#168A45]" />
+                <BookOpen className="w-4 h-4 text-[#19866E]" />
                 Section 2: About Product / Platform (Page 4)
               </h4>
 
@@ -1331,7 +1331,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                     onChange={(e) =>
                       setContent({ ...content, aboutProductText: e.target.value })
                     }
-                    className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                    className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                   />
                 </div>
 
@@ -1341,7 +1341,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   </label>
                   {content.productHighlights.map((hl, idx) => (
                     <div key={idx} className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[#168A45] font-black">•</span>
+                      <span className="text-[#19866E] font-black">•</span>
                       <input
                         type="text"
                         disabled={!canManage}
@@ -1355,7 +1355,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                             ),
                           }));
                         }}
-                        className="flex-1 bg-[#F7FAF8] border border-gray-200 rounded px-2.5 py-1 text-slate-800"
+                        className="flex-1 bg-[#F4F6F5] border border-gray-200 rounded px-2.5 py-1 text-slate-800"
                       />
                     </div>
                   ))}
@@ -1372,7 +1372,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                     onChange={(e) =>
                       setContent({ ...content, productSummaryQuote: e.target.value })
                     }
-                    className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                    className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                   />
                 </div>
               </div>
@@ -1387,7 +1387,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
           <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-4">
             <div>
               <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#168A45]" />
+                <Phone className="w-4 h-4 text-[#19866E]" />
                 Section 7: Contact Information (Page 13)
               </h4>
             </div>
@@ -1404,7 +1404,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   onChange={(e) =>
                     setContent({ ...content, contactIntroText: e.target.value })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
 
@@ -1428,7 +1428,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         ),
                       }));
                     }}
-                    className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 mb-1.5"
+                    className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 mb-1.5"
                   />
                 ))}
               </div>
@@ -1442,7 +1442,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   {content.contactPersons.map((p, idx) => (
                     <div
                       key={idx}
-                      className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#F7FAF8] p-2.5 rounded-lg border border-gray-200"
+                      className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#F4F6F5] p-2.5 rounded-lg border border-gray-200"
                     >
                       <input
                         type="text"
@@ -1508,7 +1508,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   onChange={(e) =>
                     setContent({ ...content, contactEmail: e.target.value })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
 
@@ -1523,7 +1523,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   onChange={(e) =>
                     setContent({ ...content, closingNote: e.target.value })
                   }
-                  className="w-full bg-[#F7FAF8] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
+                  className="w-full bg-[#F4F6F5] disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800"
                 />
               </div>
             </div>
@@ -1550,22 +1550,22 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <div>
                   <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-                    <Printer className="w-4 h-4 text-[#168A45]" />
+                    <Printer className="w-4 h-4 text-[#19866E]" />
                     Proposal Themes: Print & PDF Custom Header & Footer Configuration
                   </h4>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Configure custom header and footer text fields that display specifically on the printed and downloaded PDF versions of your proposals.
                   </p>
                 </div>
-                <span className="text-[11px] font-bold text-[#0B5D2A] bg-[#EAF7EF] border border-[#D9E5DD] px-2.5 py-1 rounded-full shrink-0">
+                <span className="text-[11px] font-bold text-[#0E4D40] bg-[#E6F4F0] border border-[#D5E2DE] px-2.5 py-1 rounded-full shrink-0">
                   A4 Print & PDF Exclusive
                 </span>
               </div>
 
               {/* Dynamic Placeholders Reference */}
-              <div className="bg-[#F7FAF8] border border-emerald-200/80 rounded-xl p-3.5 text-xs space-y-1.5">
-                <div className="font-bold text-[#0B5D2A] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#168A45]" />
+              <div className="bg-[#F4F6F5] border border-emerald-200/80 rounded-xl p-3.5 text-xs space-y-1.5">
+                <div className="font-bold text-[#0E4D40] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#19866E]" />
                   <span>Supported Dynamic Variables (Auto-filled per Proposal):</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 pt-0.5">
@@ -1580,7 +1580,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                   ].map((token) => (
                     <code
                       key={token}
-                      className="px-2 py-0.5 bg-white border border-emerald-200 rounded text-[11px] font-mono text-[#0B5D2A] font-semibold"
+                      className="px-2 py-0.5 bg-white border border-emerald-200 rounded text-[11px] font-mono text-[#0E4D40] font-semibold"
                     >
                       {token}
                     </code>
@@ -1606,7 +1606,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         disabled={!canManage}
                         checked={theme.printHeaderEnabled}
                         onChange={(e) => updateTheme({ printHeaderEnabled: e.target.checked })}
-                        className="rounded text-[#168A45] focus:ring-[#168A45] w-4 h-4 cursor-pointer"
+                        className="rounded text-[#19866E] focus:ring-[#19866E] w-4 h-4 cursor-pointer"
                       />
                       <span className="text-xs font-bold text-slate-700">Enable</span>
                     </label>
@@ -1623,7 +1623,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         value={theme.printHeaderText}
                         onChange={(e) => updateTheme({ printHeaderText: e.target.value })}
                         placeholder="e.g. CONFIDENTIAL COMMERCIAL PROPOSAL • CASBIRO SOLUTIONS PVT LTD"
-                        className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-[#168A45]"
+                        className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-[#19866E]"
                       />
                     </div>
 
@@ -1637,7 +1637,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         value={theme.printHeaderSubtext || ''}
                         onChange={(e) => updateTheme({ printHeaderSubtext: e.target.value })}
                         placeholder="e.g. Ref: {{PROPOSAL_NUMBER}} | Date: {{PROPOSAL_DATE}}"
-                        className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-[#168A45]"
+                        className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-[#19866E]"
                       />
                     </div>
 
@@ -1651,7 +1651,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         disabled={!canManage || !theme.printHeaderEnabled}
                         checked={!!theme.showHeaderOnCoverPage}
                         onChange={(e) => updateTheme({ showHeaderOnCoverPage: e.target.checked })}
-                        className="rounded text-[#168A45] focus:ring-[#168A45] w-4 h-4 cursor-pointer"
+                        className="rounded text-[#19866E] focus:ring-[#19866E] w-4 h-4 cursor-pointer"
                       />
                     </label>
                   </div>
@@ -1674,7 +1674,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         disabled={!canManage}
                         checked={theme.printFooterEnabled}
                         onChange={(e) => updateTheme({ printFooterEnabled: e.target.checked })}
-                        className="rounded text-[#168A45] focus:ring-[#168A45] w-4 h-4 cursor-pointer"
+                        className="rounded text-[#19866E] focus:ring-[#19866E] w-4 h-4 cursor-pointer"
                       />
                       <span className="text-xs font-bold text-slate-700">Enable</span>
                     </label>
@@ -1691,7 +1691,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         value={theme.printFooterText}
                         onChange={(e) => updateTheme({ printFooterText: e.target.value })}
                         placeholder="e.g. Issued for {{INSTITUTE_NAME}} • Casbiro Solutions Private Limited"
-                        className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-[#168A45]"
+                        className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-[#19866E]"
                       />
                     </div>
 
@@ -1705,7 +1705,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         value={theme.printFooterSubtext || ''}
                         onChange={(e) => updateTheme({ printFooterSubtext: e.target.value })}
                         placeholder="e.g. Official Printed / PDF Copy • Valid for 30 Days • www.mysar.in"
-                        className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-[#168A45]"
+                        className="w-full bg-white disabled:bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-[#19866E]"
                       />
                     </div>
 
@@ -1719,7 +1719,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                         disabled={!canManage || !theme.printFooterEnabled}
                         checked={theme.showFooterOnCoverPage !== false}
                         onChange={(e) => updateTheme({ showFooterOnCoverPage: e.target.checked })}
-                        className="rounded text-[#168A45] focus:ring-[#168A45] w-4 h-4 cursor-pointer"
+                        className="rounded text-[#19866E] focus:ring-[#19866E] w-4 h-4 cursor-pointer"
                       />
                     </label>
                   </div>
@@ -1734,8 +1734,8 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
                 </div>
 
                 {theme.printHeaderEnabled ? (
-                  <div className="w-full border border-emerald-200 bg-[#F7FAF8] px-4 py-2 rounded-lg flex items-center justify-between gap-4 text-[10px] text-slate-600">
-                    <span className="font-bold text-[#0B5D2A] uppercase truncate">
+                  <div className="w-full border border-emerald-200 bg-[#F4F6F5] px-4 py-2 rounded-lg flex items-center justify-between gap-4 text-[10px] text-slate-600">
+                    <span className="font-bold text-[#0E4D40] uppercase truncate">
                       {(theme.printHeaderText || '').replace('{{PROPOSAL_NUMBER}}', 'MYSAR/2026/104').replace('{{PROPOSAL_DATE}}', '05/10/2026').replace('{{INSTITUTE_NAME}}', 'St. Marys Higher Secondary School')}
                     </span>
                     <span className="font-mono font-semibold text-slate-600 shrink-0">
@@ -1750,15 +1750,15 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
 
                 {theme.printFooterEnabled ? (
                   <div className="w-full border border-emerald-200 rounded-lg overflow-hidden">
-                    <div className="bg-[#F7FAF8] px-4 py-1.5 flex items-center justify-between gap-4 text-[10px] text-slate-600 border-b border-emerald-200">
+                    <div className="bg-[#F4F6F5] px-4 py-1.5 flex items-center justify-between gap-4 text-[10px] text-slate-600 border-b border-emerald-200">
                       <span className="font-semibold text-slate-700 truncate">
                         {(theme.printFooterText || '').replace('{{INSTITUTE_NAME}}', 'St. Marys Higher Secondary School').replace('{{PROPOSAL_NUMBER}}', 'MYSAR/2026/104')}
                       </span>
-                      <span className="font-medium text-[#0B5D2A] shrink-0">
+                      <span className="font-medium text-[#0E4D40] shrink-0">
                         {(theme.printFooterSubtext || '').replace('{{PROPOSAL_NUMBER}}', 'MYSAR/2026/104')}
                       </span>
                     </div>
-                    <div className="h-7 bg-[#168A45] flex items-center justify-between px-4 text-white text-[10px]">
+                    <div className="h-7 bg-[#19866E] flex items-center justify-between px-4 text-white text-[10px]">
                       <span className="font-semibold tracking-wider uppercase">
                         MYSAR • {(settings.companyName || 'CASBIRO SOLUTIONS PRIVATE LIMITED').toUpperCase()}
                       </span>
@@ -1782,7 +1782,7 @@ export const ProposalContentManager: React.FC<ProposalContentManagerProps> = ({
           <button
             type="button"
             onClick={handleSave}
-            className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-xs flex items-center space-x-2 transition-all active:scale-98"
+            className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-xs flex items-center space-x-2 transition-all active:scale-98"
           >
             <Save className="w-4 h-4" />
             <span>Save All Proposal Content</span>

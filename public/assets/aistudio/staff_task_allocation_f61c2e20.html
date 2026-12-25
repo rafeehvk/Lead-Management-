@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Task Allocation — Casbiro ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0E4D40',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E4D40',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C6454',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE6D2',
+        'light-on-secondary-container': '#1F3527',
+        'light-tertiary': '#551E22',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#713437',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAF6',
+        'light-on-background': '#181D1B',
+        'light-surface': '#F6FAF6',
+        'light-surface-dim': '#D6DBD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5F1',
+        'light-surface-container': '#EAEFEB',
+        'light-surface-container-high': '#E5E9E5',
+        'light-surface-container-highest': '#DFE4E0',
+        'light-on-surface': '#181D1B',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9C0',
+        'light-inverse-surface': '#181D1B',
+        'light-inverse-on-surface': '#EDF2EE',
+        'light-inverse-primary': '#95D4AC',
+        'dark-primary': '#95D4AC',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#0E4D40',
+        'dark-on-primary-container': '#DDF7E3',
+        'dark-secondary': '#B3CDB9',
+        'dark-on-secondary': '#1F3527',
+        'dark-secondary-container': '#354C3D',
+        'dark-on-secondary-container': '#CFE9D5',
+        'dark-tertiary': '#FFB3B4',
+        'dark-on-tertiary': '#551E22',
+        'dark-tertiary-container': '#713437',
+        'dark-on-tertiary-container': '#FFDAD9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1412',
+        'dark-on-background': '#DFE4E0',
+        'dark-surface': '#0F1412',
+        'dark-surface-dim': '#0A0F0D',
+        'dark-surface-bright': '#353A38',
+        'dark-surface-container-lowest': '#0A0F0D',
+        'dark-surface-container-low': '#181D1B',
+        'dark-surface-container': '#1C211F',
+        'dark-surface-container-high': '#262B29',
+        'dark-surface-container-highest': '#313633',
+        'dark-on-surface': '#DFE4E0',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9C0',
+        'dark-outline': '#8A938B',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#DFE4E0',
+        'dark-inverse-on-surface': '#181D1B',
+        'dark-inverse-primary': '#0E4D40',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-light-on-surface/50 z-30 lg:hidden hidden"></div>
+
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border-r border-light-on-primary-container/15 dark:border-dark-outline-variant flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-gutter-lg py-gutter-lg border-b border-light-on-primary-container/15 dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+          </div>
+          <div>
+            <div class="font-headline text-headline-sm text-light-on-primary-container dark:text-dark-on-primary-container">Casbiro ERP</div>
+            <div class="font-body text-body-sm text-light-inverse-primary dark:text-dark-primary">v1.0 • Forest Ledger</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation" class="lg:hidden p-gutter-xs rounded hover:bg-light-primary/60 text-light-on-primary-container dark:text-dark-on-primary-container">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="ERP Modules" class="flex-1 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-xs" id="sidebar-nav"></nav>
+      <div class="px-gutter-lg py-gutter-md border-t border-light-on-primary-container/15 dark:border-dark-outline-variant">
+        <div class="font-label text-label-md text-light-on-primary-container dark:text-dark-on-primary-container truncate">Casbiro Solutions Private Limited</div>
+        <div class="font-mono text-body-sm text-light-inverse-primary dark:text-dark-on-surface-variant">GSTIN: 27AABCV4821M1Z5</div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Staff Task Allocation</h1>
+        </div>
+        <div class="flex items-center gap-gutter-md flex-wrap">
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../employee-portal/EmployeeHome.html" aria-label="Open user profile" class="inline-flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-sm shrink-0">AM</span>
+            <span class="font-label text-label-md whitespace-nowrap">Profile</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="page-root" class="flex-1 p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl"></main>
+    </div>
+  </div>
+
+  <!-- Allocate Task Modal -->
+  <div id="allocate-task-modal" class="fixed inset-0 z-50 bg-light-on-surface/50 dark:bg-dark-surface-container-lowest/80 hidden flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="allocate-modal-title" onclick="if (event.target === this) closeAllocateModal()">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden">
+      <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div>
+          <h2 id="allocate-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Allocate Staff Task</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Assign a new deliverable with priority and due date.</p>
+        </div>
+        <button type="button" onclick="closeAllocateModal()" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); saveNewTask();" class="p-gutter-xl flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md">Task Title</span>
+          <input id="f-task-title" type="text" required placeholder="e.g., Q4 GST Reconciliation &amp; Filing" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Assign To</span>
+            <select id="f-task-staff" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="Aarav Mehta|EMP-001|AM">Aarav Mehta (EMP-001)</option>
+              <option value="Sneha Kulkarni|EMP-002|SK">Sneha Kulkarni (EMP-002)</option>
+              <option value="Rohan Verma|EMP-003|RV">Rohan Verma (EMP-003)</option>
+              <option value="Kavita Joshi|EMP-004|KJ">Kavita Joshi (EMP-004)</option>
+              <option value="Arjun Menon|EMP-005|AM">Arjun Menon (EMP-005)</option>
+              <option value="Meera Iyer|EMP-006|MI">Meera Iyer (EMP-006)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Department</span>
+            <select id="f-task-dept" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="Finance &amp; Accounts">Finance &amp; Accounts</option>
+              <option value="Product Engineering">Product Engineering</option>
+              <option value="Enterprise Sales">Enterprise Sales</option>
+              <option value="Campus Implementation">Campus Implementation</option>
+              <option value="People &amp; HR Ops">People &amp; HR Ops</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Priority</span>
+            <select id="f-task-priority" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Due Date</span>
+            <input id="f-task-due" type="date" required value="2026-12-30" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md">Module / Notes</span>
+          <input id="f-task-module" type="text" placeholder="e.g., Finance • Monthly Close" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </label>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" onclick="closeAllocateModal()" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Assign Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let expandedGroups = { HR: true };
+    function toggleSidebarGroup(key) { expandedGroups[key] = !expandedGroups[key]; renderSidebar(); }
+    const SIDEBAR_TREE = [
+      {"key":"Dashboard","label":"Dashboard","children":[{"label":"Overview","modId":"dashboard","href":"../dashboard/Dashboard.html"},{"label":"Finance","modId":"dashboard-finance","href":"../dashboard-finance/FinanceDashboard.html"},{"label":"HR","modId":"dashboard-hr","href":"../dashboard-hr/HRDashboard.html"},{"label":"Marketing","modId":"dashboard-marketing","href":"../dashboard-marketing/MarketingDashboard.html"},{"label":"Asset","modId":"dashboard-asset","href":"../dashboard-asset/AssetDashboard.html"}]},
+      {"key":"Administration","label":"Administration","children":[{"key":"Administration:Company","label":"Company","children":[{"label":"Company Profile","modId":"company-profile","href":"../admin-company-profile/CompanyProfile.html"},{"label":"Print Design","modId":"print-design","href":"../admin-print-design/PrintDesign.html"}]},{"key":"Administration:System Setup","label":"System Setup","children":[{"label":"Proposal Master","modId":"proposal-master","href":"../admin-proposal-master/ProposalMaster.html"},{"label":"Plan Master","modId":"plan-master","href":"../admin-plan-master/PlanMaster.html"}]},{"key":"Administration:Setup","label":"Setup","children":[{"label":"Business Partners Master","modId":"partners","href":"../admin-business-partners/BusinessPartners.html"},{"label":"Item Master","modId":"items","href":"../admin-item-master/ItemMaster.html"},{"key":"Administration:Setup:FinanceMaster","label":"Finance Master","children":[{"label":"Chart of Accounts","modId":"coa","href":"../admin-chart-of-accounts/ChartOfAccounts.html"},{"label":"Ledgers","modId":"ledgers","href":"../admin-ledgers/Ledgers.html"}]},{"key":"Administration:Setup:HRMaster","label":"HR Master","children":[{"label":"Department","modId":"department","href":"../admin-departments/Departments.html"},{"label":"Job Title","modId":"job-title","href":"../admin-job-titles/JobTitles.html"}]},{"label":"Access Log","modId":"access-log","href":"../admin-access-log/AccessLog.html"}]},{"key":"Administration:User Settings","label":"User Settings","children":[{"label":"Users","modId":"users","href":"../admin-users/Users.html"},{"label":"User Access","modId":"user-access","href":"../admin-user-access/UserAccess.html"},{"label":"Employee Portal","modId":"employee-portal","href":"../admin-employee-portal/EmployeePortal.html"}]}]},
+      {"key":"Finance","label":"Finance","children":[{"key":"Finance:Sales","label":"Sales","children":[{"label":"Sales Request","modId":"sales-request","href":"../sales-request/SalesRequest.html"},{"label":"Sales Order","modId":"sales-order","href":"../sales-order/SalesOrder.html"},{"label":"Sales","modId":"sales","href":"../sales-invoices/Sales.html"},{"label":"Sales Return Request","modId":"sales-return-request","href":"../sales-return-request/SalesReturnRequest.html"},{"label":"Sales Return","modId":"sales-return","href":"../sales-return/SalesReturn.html"}]},{"key":"Finance:Purchase","label":"Purchase","children":[{"label":"Purchase Request","modId":"purchase-request","href":"../purchase-request/PurchaseRequest.html"},{"label":"Purchase Order","modId":"purchase-order","href":"../purchase-order/PurchaseOrder.html"},{"label":"Purchase","modId":"purchase","href":"../purchase-bills/Purchase.html"},{"label":"Purchase Return Request","modId":"purchase-return-request","href":"../purchase-return-request/PurchaseReturnRequest.html"},{"label":"Purchase Return","modId":"purchase-return","href":"../purchase-return/PurchaseReturn.html"}]},{"key":"Finance:BusinessPartner","label":"Business Partner","children":[{"label":"Create BP","modId":"bp-create","href":"../admin-business-partners/BusinessPartners.html"},{"label":"BP Pricing","modId":"bp-pricing","href":"../finance-bp-pricing/BPPricing.html"},{"label":"Partner List","modId":"partners","href":"../admin-business-partners/BusinessPartners.html"}]},{"key":"Finance:IncomeExpense","label":"Income / Expense","children":[{"label":"Income","modId":"income","href":"../finance-income/Income.html"},{"label":"Expense","modId":"expense","href":"../finance-expense/Expense.html"}]},{"label":"Budget Master","modId":"budget","href":"../finance-budget/BudgetMaster.html"},{"key":"Finance:Inventory","label":"Inventory","children":[{"label":"Item Master","modId":"inventory-items","href":"../finance-item-master/FinanceItemMaster.html"}]},{"key":"Finance:Banking","label":"Banking","children":[{"label":"Receipts","modId":"receipts","href":"../finance-income/Income.html"},{"label":"Payments","modId":"payments","href":"../finance-expense/Expense.html"}]},{"key":"Finance:Reports","label":"Financial Reports","children":[{"label":"Reports","modId":"financial-reports","href":"../finance-reports/FinancialReports.html"}]}]},
+      {"key":"HR","label":"HR","children":[{"label":"Recruitment","modId":"hr-recruitment","href":"../hr-recruitment/Recruitment.html"},{"label":"Staff","modId":"hr-staff","href":"../hr-staff/Staff.html"},{"label":"Task Allocation","modId":"hr-task-allocation","href":"../hr-task-allocation/StaffTaskAllocation.html"},{"label":"Attendance","modId":"hr-attendance","href":"../hr-attendance/DailyAttendance.html"},{"label":"Leave Management","modId":"hr-leave","href":"../hr-leave/LeaveManagement.html"},{"label":"Payroll","modId":"hr-payroll","href":"../hr-payroll/Payroll.html"},{"label":"Salary Structure","modId":"hr-salary-structure","href":"../hr-salary-structure/SalaryStructure.html"},{"label":"Loans & Advances","modId":"hr-loans","href":"../hr-loans/LoansAdvances.html"},{"label":"Performance Reviews","modId":"hr-performance","href":"../hr-performance/PerformanceReviews.html"}]},
+      {"key":"Marketing","label":"Marketing","children":[{"key":"Marketing:Leads","label":"Leads","children":[{"label":"Lead Management","modId":"leads","href":"../lead-management/LeadManagement.html"},{"label":"Create Lead","modId":"lead-create","href":"../lead-create/CreateLead.html"},{"label":"Follow-ups","modId":"lead-followup","href":"../lead-followup/LeadFollowup.html"},{"label":"Proposals","modId":"proposals","href":"../lead-proposal/CreateProposal.html"}]},{"key":"Marketing:Campaigns","label":"Campaigns","children":[{"label":"Marketing","modId":"marketing-campaigns","href":"../marketing-campaigns/Campaigns.html"}]}]},
+      {"key":"Assets","label":"Assets","children":[{"label":"Asset Master","modId":"asset-master","href":"../asset-master/AssetMaster.html"},{"label":"Asset Allocation","modId":"asset-allocation","href":"../asset-allocation/AssetAllocation.html"},{"label":"Asset Service","modId":"asset-service","href":"../asset-service/AssetService.html"}]},
+      {"key":"Request","label":"Request","children":[{"label":"Leave Request","modId":"request-leave","href":"../request-leave/LeaveRequest.html"},{"label":"Asset Request","modId":"request-asset","href":"../request-asset/AssetRequest.html"},{"label":"IT Support Request","modId":"it-support","href":"../support-ticket/RaiseTicket.html"},{"label":"Maintenance Request","modId":"request-maintenance","href":"../request-maintenance/MaintenanceRequest.html"},{"label":"Transportation Request","modId":"request-transportation","href":"../request-transportation/TransportationRequest.html"}]},
+      {"key":"Reports","label":"Reports","children":[{"key":"Reports:Sales","label":"Sales","children":[{"label":"Sales Reports","modId":"reports-sales","href":"../reports-sales/SalesReports.html"}]},{"key":"Reports:Purchase","label":"Purchase","children":[{"label":"Purchase Reports","modId":"reports-purchase","href":"../reports-purchase/PurchaseReports.html"}]},{"key":"Reports:HR","label":"HR","children":[{"label":"HR Reports","modId":"reports-hr","href":"../reports-hr/HRReports.html"}]},{"key":"Reports:Marketing","label":"Marketing","children":[{"label":"Marketing Reports","modId":"reports-marketing","href":"../reports-marketing/MarketingReports.html"}]},{"label":"Assets","modId":"reports-assets","href":"../reports-assets/AssetReports.html"}]}
+    ];
+
+    function getAllSidebarKeys() {
+      const k = [];
+      const walk = arr => arr.forEach(n => { if (n.key) k.push(n.key); if (n.children) walk(n.children); });
+      walk(SIDEBAR_TREE);
+      return k;
+    }
+    function toggleAllSidebarGroups() {
+      const any = SIDEBAR_TREE.some(g => !!expandedGroups[g.key]);
+      if (any) expandedGroups = {}; else getAllSidebarKeys().forEach(k => { expandedGroups[k] = true; });
+      renderSidebar();
+    }
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      if (!nav) return;
+      const any = SIDEBAR_TREE.some(g => !!expandedGroups[g.key]);
+      const activeId = 'hr-task-allocation';
+      let html = '<div class="flex items-center justify-between px-gutter-sm pb-gutter-sm mb-gutter-xs border-b border-light-on-primary-container/15 dark:border-dark-outline-variant"><span class="font-label text-label-sm uppercase tracking-wider text-light-on-primary-container/75 dark:text-dark-on-surface-variant">Modules</span><button type="button" onclick="toggleAllSidebarGroups()" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-on-primary-container/90 dark:text-dark-on-surface-variant hover:bg-light-primary/60 dark:hover:bg-dark-primary/40"><span class="material-symbols-outlined text-body-md">' + (any ? 'unfold_less' : 'unfold_more') + '</span><span>' + (any ? 'Collapse All' : 'Expand All') + '</span></button></div>';
+      const leaf = (it) => '<a href="' + it.href + '" class="w-full flex items-center gap-gutter-sm pl-gutter-lg pr-gutter-md py-gutter-xs rounded text-left transition-colors ' + (it.modId === activeId ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md' : 'text-light-on-primary-container/90 dark:text-dark-on-primary-container/90 hover:bg-light-primary/50 dark:hover:bg-dark-primary/40 font-body text-body-sm') + '"><span class="truncate">' + it.label + '</span></a>';
+      const renderNodes = (nodes, depth) => nodes.map(n => {
+        if (!n.children) return leaf(n);
+        const exp = !!expandedGroups[n.key];
+        const cls = depth === 0
+          ? 'w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left font-label text-label-md ' + (exp ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'text-light-on-primary-container/90 hover:bg-light-primary/50')
+          : 'w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left font-body text-body-sm text-light-on-primary-container/90 hover:bg-light-primary/50';
+        let out = '<button type="button" onclick="toggleSidebarGroup(\'' + n.key + '\')" aria-expanded="' + exp + '" class="' + cls + '"><span class="material-symbols-outlined text-body-lg shrink-0">' + (exp ? 'expand_more' : 'chevron_right') + '</span><span class="truncate">' + n.label + '</span></button>';
+        if (exp) out += '<div class="ml-gutter-md pl-gutter-sm border-l border-light-on-primary-container/20 dark:border-dark-outline-variant flex flex-col gap-gutter-xs my-gutter-xs">' + renderNodes(n.children, depth + 1) + '</div>';
+        return out;
+      }).join('');
+      nav.innerHTML = html + renderNodes(SIDEBAR_TREE, 0);
+    }
+    function toggleMobileSidebar(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden', !open);
+    }
+    function applyTheme(t) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      const i = document.getElementById('theme-icon'); if (i) i.textContent = t === 'dark' ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('complete_erp_theme', t); } catch (e) {}
+    }
+    function toggleTheme() { applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'); }
+
+    let tasks = [
+      { id: 'TSK-1048', title: 'December Payroll & TDS Reconciliation', module: 'HR • Payroll Cycle', staff: 'Meera Iyer', empId: 'EMP-006', initials: 'MI', dept: 'People & HR Ops', priority: 'High', due: '2026-12-26', status: 'In Progress' },
+      { id: 'TSK-1047', title: 'Enterprise Proposal Deck — Pride Hills School', module: 'Marketing • Proposals', staff: 'Sneha Kulkarni', empId: 'EMP-002', initials: 'SK', dept: 'Enterprise Sales', priority: 'High', due: '2026-12-25', status: 'In Review' },
+      { id: 'TSK-1046', title: 'Vendor GST Invoice Audit (Q4 Batch)', module: 'Finance • Purchase Bills', staff: 'Aarav Mehta', empId: 'EMP-001', initials: 'AM', dept: 'Finance & Accounts', priority: 'Medium', due: '2026-12-28', status: 'Assigned' },
+      { id: 'TSK-1045', title: 'Campus ERP Onboarding & Data Migration', module: 'Implementation • Client Setup', staff: 'Arjun Menon', empId: 'EMP-005', initials: 'AM', dept: 'Product Engineering', priority: 'High', due: '2026-12-23', status: 'Overdue' },
+      { id: 'TSK-1044', title: 'Fixed Asset Physical Verification & Tagging', module: 'Assets • Annual Audit', staff: 'Rohan Verma', empId: 'EMP-003', initials: 'RV', dept: 'Campus Implementation', priority: 'Medium', due: '2026-12-29', status: 'In Progress' },
+      { id: 'TSK-1043', title: 'New Hire Induction & Portal Provisioning', module: 'HR • Onboarding', staff: 'Kavita Joshi', empId: 'EMP-004', initials: 'KJ', dept: 'People & HR Ops', priority: 'Low', due: '2026-12-22', status: 'Completed' },
+      { id: 'TSK-1042', title: 'Sales Order Fulfillment & Dispatch Sign-off', module: 'Finance • Sales Order', staff: 'Sneha Kulkarni', empId: 'EMP-002', initials: 'SK', dept: 'Enterprise Sales', priority: 'Medium', due: '2026-12-21', status: 'Completed' }
+    ];
+
+    let activeStatus = 'All';
+    let activeDept = 'All Departments';
+    let searchQuery = '';
+    let toastMsg = '';
+
+    function openAllocateModal() {
+      document.getElementById('allocate-task-modal').classList.remove('hidden');
+      document.getElementById('f-task-title')?.focus();
+    }
+    function closeAllocateModal() {
+      document.getElementById('allocate-task-modal').classList.add('hidden');
+    }
+    function saveNewTask() {
+      const title = document.getElementById('f-task-title').value.trim();
+      const staffRaw = document.getElementById('f-task-staff').value.split('|');
+      const dept = document.getElementById('f-task-dept').value;
+      const priority = document.getElementById('f-task-priority').value;
+      const due = document.getElementById('f-task-due').value;
+      const moduleNote = document.getElementById('f-task-module').value.trim() || 'Operations • Assigned Task';
+      if (!title || !due) return;
+      const nextNum = 1049 + tasks.length - 7;
+      tasks.unshift({
+        id: 'TSK-' + nextNum,
+        title,
+        module: moduleNote,
+        staff: staffRaw[0],
+        empId: staffRaw[1],
+        initials: staffRaw[2],
+        dept,
+        priority,
+        due,
+        status: 'Assigned'
+      });
+      document.getElementById('f-task-title').value = '';
+      document.getElementById('f-task-module').value = '';
+      closeAllocateModal();
+      toastMsg = `Task "${title}" assigned to ${staffRaw[0]}.`;
+      renderPage();
+    }
+
+    function advanceStatus(id) {
+      const order = ['Assigned', 'In Progress', 'In Review', 'Completed'];
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      const idx = order.indexOf(task.status);
+      task.status = idx === -1 ? 'In Progress' : order[(idx + 1) % order.length];
+      toastMsg = `${task.id} updated to "${task.status}".`;
+      renderPage();
+    }
+
+    function priorityBadge(p) {
+      if (p === 'High') return 'bg-light-error-container/50 text-light-error dark:text-dark-error';
+      if (p === 'Medium') return 'bg-light-surface-container-high text-light-on-surface dark:bg-dark-surface-container-high dark:text-dark-on-surface';
+      return 'bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container';
+    }
+
+    function statusBadge(s) {
+      if (s === 'Completed') return 'bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container';
+      if (s === 'Overdue') return 'bg-light-error-container/50 text-light-error dark:text-dark-error';
+      return 'bg-light-surface-container-high text-light-on-surface dark:bg-dark-surface-container-high dark:text-dark-on-surface';
+    }
+
+    function renderPage() {
+      const root = document.getElementById('page-root');
+      if (!root) return;
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = tasks.filter(t => {
+        const ms = activeStatus === 'All' || t.status === activeStatus;
+        const md = activeDept === 'All Departments' || t.dept === activeDept;
+        const mq = !q || [t.id, t.title, t.module, t.staff, t.empId, t.dept].some(v => v.toLowerCase().includes(q));
+        return ms && md && mq;
+      });
+
+      const totalCount = tasks.length;
+      const inProgressCount = tasks.filter(t => t.status === 'In Progress').length;
+      const reviewCount = tasks.filter(t => t.status === 'In Review' || t.status === 'Assigned').length;
+      const completedCount = tasks.filter(t => t.status === 'Completed').length;
+
+      const statuses = ['All', 'Assigned', 'In Progress', 'In Review', 'Completed', 'Overdue'];
+      const depts = ['All Departments', 'Finance & Accounts', 'Product Engineering', 'Enterprise Sales', 'Campus Implementation', 'People & HR Ops'];
+
+      root.innerHTML = `
+        <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Staff Task Allocation</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Assign operational tasks, balance department workloads, and track due dates across Casbiro ERP.</p>
+          </div>
+          <a href="../hr-task-allocation-create/AllocateTask.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Allocate Task</span>
+          </a>
+        </section>
+
+        ${toastMsg ? `<div class="rounded-md bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md"><div class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span class="font-label text-label-md">${toastMsg}</span></div><button type="button" onclick="toastMsg='';renderPage();" class="font-label text-label-sm underline">Dismiss</button></div>` : ''}
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">Total Tasks</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">assignment</span>
+            </div>
+            <div class="font-headline text-headline-md tabular-nums">${totalCount}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Across 5 departments</div>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">In Progress</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">pending_actions</span>
+            </div>
+            <div class="font-headline text-headline-md tabular-nums">${inProgressCount}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active staff assignments</div>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">Assigned / Review</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">rate_review</span>
+            </div>
+            <div class="font-headline text-headline-md tabular-nums">${reviewCount}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Queued or awaiting sign-off</div>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="font-label text-label-sm">Completed</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">task_alt</span>
+            </div>
+            <div class="font-headline text-headline-md tabular-nums">${completedCount}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Closed deliverables</div>
+          </div>
+        </section>
+
+        <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              ${statuses.map(s => `
+                <button type="button" onclick="activeStatus='${s}';renderPage();" class="px-gutter-md py-1 rounded font-label text-label-sm ${activeStatus===s ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high'}">${s}</button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <select onchange="activeDept=this.value;renderPage();" aria-label="Filter by department" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-xs font-label text-label-sm">
+                ${depts.map(d => `<option value="${d}" ${activeDept===d ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+              <div class="relative w-full sm:w-64">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input value="${searchQuery.replace(/"/g, '&quot;')}" oninput="searchQuery=this.value;renderPage();" placeholder="Search task, staff, ID..." class="w-full rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-transparent pl-9 pr-gutter-md py-gutter-xs text-body-sm">
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Task ID</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Task &amp; Module</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Assigned Staff</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Priority</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Due Date</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                ${filtered.length ? filtered.map(t => `
+                  <tr class="hover:bg-light-surface-container-low/70 dark:hover:bg-dark-surface-container/50">
+                    <td class="px-gutter-lg py-gutter-md font-mono text-body-sm tabular-nums whitespace-nowrap">${t.id}</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">${t.title}</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.module}</div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="w-8 h-8 rounded-full bg-light-primary-container/15 dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-sm shrink-0">${t.initials}</span>
+                        <div>
+                          <div class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">${t.staff}</div>
+                          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.empId} • ${t.dept}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full font-label text-label-sm ${priorityBadge(t.priority)}">${t.priority}</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-body-sm tabular-nums whitespace-nowrap">${t.due}</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full font-label text-label-sm whitespace-nowrap ${statusBadge(t.status)}">${t.status}</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <button type="button" onclick="advanceStatus('${t.id}')" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync_alt</span>
+                        <span>Update Status</span>
+                      </button>
+                    </td>
+                  </tr>
+                `).join('') : '<tr><td colspan="7" class="px-gutter-lg py-gutter-xl text-center text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No matching task allocations found.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    try {
+      const saved = localStorage.getItem('complete_erp_theme');
+      if (saved === 'dark' || saved === 'light') applyTheme(saved);
+    } catch (e) {}
+    renderSidebar();
+    renderPage();
+  </script>
+
+
+</body></html>

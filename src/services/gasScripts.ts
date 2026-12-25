@@ -283,31 +283,31 @@ function sendFollowUpEmailReminder(notif) {
 }
 
 function buildFollowUpHtmlEmail(n) {
-  return '<div style="font-family: sans-serif; background-color: #F7FAF8; padding: 20px; color: #1F2937;">' +
-    '<div style="max-width: 600px; margin: 0 auto; background: #fff; border-radius: 12px; border: 1px solid #D9E5DD; overflow: hidden;">' +
-      '<div style="background-color: #168A45; color: #fff; padding: 20px; text-align: center;">' +
+  return '<div style="font-family: sans-serif; background-color: #F4F6F5; padding: 20px; color: #1F2937;">' +
+    '<div style="max-width: 600px; margin: 0 auto; background: #fff; border-radius: 12px; border: 1px solid #D5E2DE; overflow: hidden;">' +
+      '<div style="background-color: #19866E; color: #fff; padding: 20px; text-align: center;">' +
         '<h2 style="margin: 0; font-size: 20px;">MYSAR Follow-up Alert</h2>' +
-        '<p style="margin: 4px 0 0 0; font-size: 12px; color: #EAF7EF;">Casbiro Solutions Private Limited</p>' +
+        '<p style="margin: 4px 0 0 0; font-size: 12px; color: #E6F4F0;">Casbiro Solutions Private Limited</p>' +
       '</div>' +
       '<div style="padding: 24px;">' +
         '<p style="font-size: 15px; font-weight: bold; margin-top: 0;">Hello ' + (n.salespersonName || 'Sales Rep') + ',</p>' +
         '<p style="font-size: 13px; color: #4B5563;">You have a scheduled follow-up pending action with <strong>' + n.instituteName + '</strong>.</p>' +
-        '<div style="background-color: #F7FAF8; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px; margin: 16px 0;">' +
-          '<div style="font-size: 11px; font-weight: bold; color: #0B5D2A; text-transform: uppercase; margin-bottom: 6px;">Client Profile</div>' +
+        '<div style="background-color: #F4F6F5; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px; margin: 16px 0;">' +
+          '<div style="font-size: 11px; font-weight: bold; color: #0E4D40; text-transform: uppercase; margin-bottom: 6px;">Client Profile</div>' +
           '<div style="font-size: 13px; margin-bottom: 4px;"><strong>Institute:</strong> ' + n.instituteName + '</div>' +
           '<div style="font-size: 13px; margin-bottom: 4px;"><strong>Contact Person:</strong> ' + (n.contactPerson || 'N/A') + '</div>' +
-          '<div style="font-size: 13px; margin-bottom: 4px;"><strong>Mobile:</strong> <a href="tel:' + n.mobile + '" style="color: #168A45;">' + (n.mobile || 'N/A') + '</a></div>' +
+          '<div style="font-size: 13px; margin-bottom: 4px;"><strong>Mobile:</strong> <a href="tel:' + n.mobile + '" style="color: #19866E;">' + (n.mobile || 'N/A') + '</a></div>' +
           '<div style="font-size: 13px;"><strong>Students:</strong> ' + (n.studentCount || 'N/A') + '</div>' +
         '</div>' +
-        '<div style="background-color: #F7FAF8; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px; margin-bottom: 16px;">' +
-          '<div style="font-size: 11px; font-weight: bold; color: #0B5D2A; text-transform: uppercase; margin-bottom: 6px;">Follow-up Schedule</div>' +
+        '<div style="background-color: #F4F6F5; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px; margin-bottom: 16px;">' +
+          '<div style="font-size: 11px; font-weight: bold; color: #0E4D40; text-transform: uppercase; margin-bottom: 6px;">Follow-up Schedule</div>' +
           '<div style="font-size: 13px; margin-bottom: 4px;"><strong>Date:</strong> ' + (n.followUpDate || 'Today') + '</div>' +
           '<div style="font-size: 13px; margin-bottom: 4px;"><strong>Mode:</strong> ' + (n.followUpType || 'Call') + '</div>' +
           '<div style="font-size: 12px; margin-top: 8px; color: #374151;"><strong>Discussion Notes:</strong></div>' +
-          '<div style="font-size: 12px; background: #fff; border-left: 3px solid #168A45; padding: 8px; margin-top: 4px;">' + (n.discussion || 'Institutional follow-up') + '</div>' +
+          '<div style="font-size: 12px; background: #fff; border-left: 3px solid #19866E; padding: 8px; margin-top: 4px;">' + (n.discussion || 'Institutional follow-up') + '</div>' +
         '</div>' +
       '</div>' +
-      '<div style="background-color: #F7FAF8; border-top: 1px solid #E5E7EB; padding: 12px; text-align: center; font-size: 11px; color: #9CA3AF;">' +
+      '<div style="background-color: #F4F6F5; border-top: 1px solid #E5E7EB; padding: 12px; text-align: center; font-size: 11px; color: #9CA3AF;">' +
         'Casbiro Solutions Private Limited &bull; sales@mysar.in' +
       '</div>' +
     '</div>' +
@@ -421,7 +421,7 @@ function setupSheetHeaders(ss, sheetName, headers) {
   if (sheet.getLastRow() === 0) {
     var headerRange = sheet.getRange(1, 1, 1, headers.length);
     headerRange.setValues([headers]);
-    headerRange.setBackground('#168A45');
+    headerRange.setBackground('#19866E');
     headerRange.setFontColor('#FFFFFF');
     headerRange.setFontWeight('bold');
     sheet.setFrozenRows(1);
@@ -868,11 +868,11 @@ function getDashboardStats() {
           extend: {
             colors: {
               mysar: {
-                primary: '#168A45',
-                dark: '#0B5D2A',
-                light: '#EAF7EF',
-                bg: '#F7FAF8',
-                border: '#D9E5DD',
+                primary: '#19866E',
+                dark: '#0E4D40',
+                light: '#E6F4F0',
+                bg: '#F4F6F5',
+                border: '#D5E2DE',
                 text: '#1F2937',
                 muted: '#667085'
               }
@@ -883,11 +883,11 @@ function getDashboardStats() {
     </script>
     <?!= include('CSS'); ?>
   </head>
-  <body class="bg-[#F7FAF8] text-[#1F2937] font-sans antialiased min-h-screen">
+  <body class="bg-[#F4F6F5] text-[#1F2937] font-sans antialiased min-h-screen">
     <div id="app" class="flex flex-col min-h-screen">
-      <header class="bg-white border-b border-[#D9E5DD] px-6 py-4 flex items-center justify-between shadow-xs sticky top-0 z-30">
+      <header class="bg-white border-b border-[#D5E2DE] px-6 py-4 flex items-center justify-between shadow-xs sticky top-0 z-30">
         <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-lg bg-[#168A45] flex items-center justify-center text-white font-bold text-lg shadow-sm">
+          <div class="w-10 h-10 rounded-lg bg-[#19866E] flex items-center justify-center text-white font-bold text-lg shadow-sm">
             M
           </div>
           <div>
@@ -896,14 +896,14 @@ function getDashboardStats() {
           </div>
         </div>
         <div class="flex items-center space-x-3">
-          <button onclick="openNewLeadModal()" class="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors shadow-xs flex items-center space-x-1">
+          <button onclick="openNewLeadModal()" class="bg-[#19866E] hover:bg-[#0E4D40] text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors shadow-xs flex items-center space-x-1">
             <span>+ New Lead</span>
           </button>
         </div>
       </header>
 
       <div class="flex flex-1 overflow-hidden">
-        <aside class="w-64 bg-white border-r border-[#D9E5DD] p-4 hidden md:flex flex-col space-y-1">
+        <aside class="w-64 bg-white border-r border-[#D5E2DE] p-4 hidden md:flex flex-col space-y-1">
           <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
             <span>📊 Dashboard</span>
           </button>
@@ -918,7 +918,7 @@ function getDashboardStats() {
           </button>
         </aside>
 
-        <main class="flex-1 p-6 overflow-y-auto bg-[#F7FAF8]">
+        <main class="flex-1 p-6 overflow-y-auto bg-[#F4F6F5]">
           <div id="view-container"></div>
         </main>
       </div>
@@ -934,26 +934,26 @@ function getDashboardStats() {
     description: 'Custom styles & green brand styling rules for Google Apps Script UI',
     content: `<style>
   :root {
-    --primary-green: #168A45;
-    --dark-green: #0B5D2A;
-    --light-green: #EAF7EF;
-    --border-color: #D9E5DD;
+    --primary-green: #19866E;
+    --dark-green: #0E4D40;
+    --light-green: #E6F4F0;
+    --border-color: #D5E2DE;
   }
   .nav-item {
     color: #1F2937;
   }
   .nav-item:hover {
-    background-color: #F7FAF8;
-    color: #168A45;
+    background-color: #F4F6F5;
+    color: #19866E;
   }
   .nav-item.active {
-    background-color: #EAF7EF !important;
-    color: #0B5D2A !important;
+    background-color: #E6F4F0 !important;
+    color: #0E4D40 !important;
     font-weight: 600;
   }
   .input-green:focus {
     outline: none;
-    border-color: #168A45;
+    border-color: #19866E;
     box-shadow: 0 0 0 2px rgba(22, 138, 69, 0.2);
   }
 </style>
@@ -1004,17 +1004,17 @@ function getDashboardStats() {
     container.innerHTML = \`
       <h2 class="text-xl font-bold text-[#1F2937] mb-6">CRM Overview</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-        <div class="bg-white p-5 rounded-xl border border-[#D9E5DD] shadow-xs">
+        <div class="bg-white p-5 rounded-xl border border-[#D5E2DE] shadow-xs">
           <div class="text-sm font-medium text-[#667085]">Total Leads</div>
           <div class="text-3xl font-bold text-[#1F2937] mt-2">\${s.totalLeads}</div>
         </div>
-        <div class="bg-white p-5 rounded-xl border border-[#D9E5DD] shadow-xs">
+        <div class="bg-white p-5 rounded-xl border border-[#D5E2DE] shadow-xs">
           <div class="text-sm font-medium text-[#667085]">Follow-ups Today</div>
-          <div class="text-3xl font-bold text-[#168A45] mt-2">\${s.followUpsToday}</div>
+          <div class="text-3xl font-bold text-[#19866E] mt-2">\${s.followUpsToday}</div>
         </div>
-        <div class="bg-white p-5 rounded-xl border border-[#D9E5DD] shadow-xs">
+        <div class="bg-white p-5 rounded-xl border border-[#D5E2DE] shadow-xs">
           <div class="text-sm font-medium text-[#667085]">Proposals Pending</div>
-          <div class="text-3xl font-bold text-[#0B5D2A] mt-2">\${s.proposalsPending}</div>
+          <div class="text-3xl font-bold text-[#0E4D40] mt-2">\${s.proposalsPending}</div>
         </div>
       </div>
     \`;

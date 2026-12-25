@@ -485,7 +485,7 @@ export const FinanceReportCenterView: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-[#168A45]/10 text-[#168A45] rounded-xl">
+            <div className="p-2 bg-[#19866E]/10 text-[#19866E] rounded-xl">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
@@ -528,7 +528,7 @@ export const FinanceReportCenterView: React.FC = () => {
             </button>
             <button
               onClick={handleExportPDF}
-              className="flex items-center gap-1 px-3.5 py-1.5 bg-[#168A45] hover:bg-[#127038] text-white text-xs font-semibold rounded-xl shadow-2xs transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-3.5 py-1.5 bg-[#19866E] hover:bg-[#136B58] text-white text-xs font-semibold rounded-xl shadow-2xs transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>PDF / Print</span>
@@ -596,7 +596,7 @@ export const FinanceReportCenterView: React.FC = () => {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full pl-7 pr-3 py-1 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#168A45]"
+                className="w-full pl-7 pr-3 py-1 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#19866E]"
               />
             </div>
           </div>

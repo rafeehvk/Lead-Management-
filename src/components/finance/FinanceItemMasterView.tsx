@@ -36,7 +36,10 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
     code: '',
     name: '',
     isService: false,
+    group: '',
     category: 'Hardware & IT Goods',
+    sku: '',
+    barcode: '',
     hsnCode: '',
     baseUnit: 'NOS',
     purchasePrice: '',
@@ -143,6 +146,9 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
         return (
           item.code.toLowerCase().includes(q) ||
           item.name.toLowerCase().includes(q) ||
+          (item.sku || '').toLowerCase().includes(q) ||
+          (item.barcode || '').toLowerCase().includes(q) ||
+          (item.group || '').toLowerCase().includes(q) ||
           (item.hsnCode || '').toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q)
         );
@@ -174,11 +180,15 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
     const cess = parseFloat(newItemForm.cessPercent) || 0;
     const totalGst = parseFloat(newItemForm.taxRatePercent) || (igst + cess);
 
+    const resolvedCode = newItemForm.code.trim() || `ITM-${items.length + 101}`;
     erpFinanceStorage.saveItem({
-      code: newItemForm.code.trim() || `ITM-${items.length + 101}`,
+      code: resolvedCode,
       name: newItemForm.name.trim(),
       isService: newItemForm.isService,
-      category: newItemForm.category,
+      group: newItemForm.group.trim(),
+      category: newItemForm.category.trim() || 'General Supplies',
+      sku: newItemForm.sku.trim() || resolvedCode,
+      barcode: newItemForm.barcode.trim(),
       hsnCode: newItemForm.hsnCode.trim(),
       baseUnit: newItemForm.baseUnit,
       purchaseUnit: newItemForm.baseUnit,
@@ -215,7 +225,7 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Item Master & Inventory Valuation
               </h1>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE]">
                 Live Stock Reconciled
               </span>
             </div>
@@ -229,7 +239,7 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
             <button
               type="button"
               onClick={() => setIsNewItemOpen(true)}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Create Master Item</span>
@@ -247,7 +257,7 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
             <div className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">
               Total Stock Asset Valuation (GL 1300)
             </div>
-            <div className="text-base font-bold font-mono text-[#0B5D2A] mt-0.5">
+            <div className="text-base font-bold font-mono text-[#0E4D40] mt-0.5">
               {formatINR(inventoryMetrics.totalInventoryValue)}
             </div>
           </div>
@@ -278,7 +288,7 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search SKU code, name, HSN..."
+                placeholder="Search code, SKU, barcode, group, category, name..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-8 pr-3 py-1.5 bg-white border border-gray-200 rounded-xl text-xs placeholder:text-slate-400 focus:outline-none"
@@ -295,9 +305,9 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50 border-b border-gray-200 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
-                <th className="py-3 px-4">Item Code & Name</th>
-                <th className="py-3 px-4">Type & Category</th>
-                <th className="py-3 px-4">HSN / SAC</th>
+                <th className="py-3 px-4">Item Code, SKU &amp; Name</th>
+                <th className="py-3 px-4">Type, Group &amp; Category</th>
+                <th className="py-3 px-4">HSN / Barcode</th>
                 <th className="py-3 px-4">Base UOM</th>
                 <th className="py-3 px-4 text-right">Purchase Cost</th>
                 <th className="py-3 px-4 text-right">Selling Rate</th>
@@ -315,7 +325,14 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
                   <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-3 px-4">
                       <div className="font-bold text-slate-900">{item.name}</div>
-                      <div className="font-mono text-[11px] text-blue-700 font-semibold">{item.code}</div>
+                      <div className="flex items-center gap-2 flex-wrap mt-0.5">
+                        <span className="font-mono text-[11px] text-blue-700 font-semibold">{item.code}</span>
+                        {item.sku && item.sku !== item.code && (
+                          <span className="font-mono text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                            SKU: {item.sku}
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="py-3 px-4">
                       <span
@@ -327,13 +344,24 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
                       >
                         {item.isService ? 'Service' : 'Product / Goods'}
                       </span>
-                      <div className="text-[11px] text-slate-500 mt-0.5">{item.category}</div>
+                      <div className="text-[11px] text-slate-600 mt-0.5">
+                        {item.group ? (
+                          <span className="font-semibold text-slate-700">{item.group}</span>
+                        ) : null}
+                        {item.group && item.category ? ' • ' : ''}
+                        <span>{item.category}</span>
+                      </div>
                     </td>
                     <td className="py-3 px-4 font-mono text-slate-700">
-                      {item.hsnCode ? (
-                        item.hsnCode
-                      ) : (
-                        <span className="text-slate-400 italic text-[11px]">Optional / None</span>
+                      <div>
+                        {item.hsnCode ? (
+                          item.hsnCode
+                        ) : (
+                          <span className="text-slate-400 italic text-[11px]">Optional / None</span>
+                        )}
+                      </div>
+                      {item.barcode && (
+                        <div className="text-[10px] text-slate-500 mt-0.5">BC: {item.barcode}</div>
                       )}
                     </td>
                     <td className="py-3 px-4 font-semibold text-slate-600">{item.baseUnit}</td>
@@ -360,7 +388,7 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
                         <span className="text-slate-400">N/A</span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-[#0B5D2A]">
+                    <td className="py-3 px-4 text-right font-mono font-bold text-[#0E4D40]">
                       {!item.isService ? formatINR(stockVal) : '-'}
                     </td>
                     <td className="py-3 px-4 text-center">
@@ -431,6 +459,74 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
                   onChange={(e) => setNewItemForm({ ...newItemForm, name: e.target.value })}
                   className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-medium"
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Item Group</label>
+                  <input
+                    type="text"
+                    list="item-master-groups"
+                    placeholder="e.g. IT Equipment"
+                    value={newItemForm.group}
+                    onChange={(e) => setNewItemForm({ ...newItemForm, group: e.target.value })}
+                    className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs"
+                  />
+                  <datalist id="item-master-groups">
+                    <option value="IT Equipment" />
+                    <option value="Hardware" />
+                    <option value="Software & Licenses" />
+                    <option value="Stationery & Supplies" />
+                    <option value="Furniture" />
+                    <option value="Services" />
+                    <option value="Accessories" />
+                  </datalist>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                  <input
+                    type="text"
+                    list="item-master-categories"
+                    placeholder="e.g. Hardware & IT Goods"
+                    value={newItemForm.category}
+                    onChange={(e) => setNewItemForm({ ...newItemForm, category: e.target.value })}
+                    className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs"
+                  />
+                  <datalist id="item-master-categories">
+                    <option value="Hardware & IT Goods" />
+                    <option value="Networking" />
+                    <option value="Servers & Storage" />
+                    <option value="ID Cards & RFID" />
+                    <option value="Office Supplies" />
+                    <option value="Professional Services" />
+                    <option value="General Supplies" />
+                  </datalist>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">SKU</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. SKU-R750-BLK (auto if empty)"
+                    value={newItemForm.sku}
+                    onChange={(e) => setNewItemForm({ ...newItemForm, sku: e.target.value })}
+                    className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-mono placeholder:text-slate-400"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    Barcode <span className="text-slate-400 font-normal">(Optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 8901234567890"
+                    value={newItemForm.barcode}
+                    onChange={(e) => setNewItemForm({ ...newItemForm, barcode: e.target.value })}
+                    className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-mono placeholder:text-slate-400"
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -579,7 +675,7 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
                               onClick={() => handleGstPresetChange(slab)}
                               className={`py-1.5 px-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                                 isSelected
-                                  ? 'bg-[#168A45] text-white border-[#168A45] shadow-xs'
+                                  ? 'bg-[#19866E] text-white border-[#19866E] shadow-xs'
                                   : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
                               }`}
                             >
@@ -749,7 +845,7 @@ export const FinanceItemMasterView: React.FC<FinanceItemMasterViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer transition-colors"
+                  className="px-4 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-xl text-xs font-bold shadow-2xs cursor-pointer transition-colors"
                 >
                   Register Master Item
                 </button>

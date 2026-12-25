@@ -474,7 +474,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
   return (
     <div className="space-y-5 animate-in fade-in duration-200">
       {/* HEADER BANNER */}
-      <div className="bg-gradient-to-r from-[#0B5D2A] to-[#168A45] p-5 rounded-2xl text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#0E4D40] to-[#19866E] p-5 rounded-2xl text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-start space-x-3.5">
           <div className="p-2.5 bg-white/10 backdrop-blur-xs rounded-xl shrink-0 mt-0.5">
             <ShieldCheck className="w-6 h-6 text-white" />
@@ -499,7 +499,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
           <button
             type="button"
             onClick={handleOpenCreateSection}
-            className="px-3.5 py-2 bg-white hover:bg-emerald-50 text-[#0B5D2A] font-extrabold rounded-xl text-xs flex items-center space-x-1.5 shadow-xs transition-all cursor-pointer"
+            className="px-3.5 py-2 bg-white hover:bg-emerald-50 text-[#0E4D40] font-extrabold rounded-xl text-xs flex items-center space-x-1.5 shadow-xs transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>+ Add Department</span>
@@ -510,7 +510,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
       {/* FEEDBACK TOAST NOTICE */}
       {feedbackNotice && (
         <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs font-bold text-emerald-900 flex items-center space-x-2 animate-in fade-in">
-          <CheckCircle2 className="w-4 h-4 text-[#168A45] shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-[#19866E] shrink-0" />
           <span>{feedbackNotice}</span>
         </div>
       )}
@@ -524,11 +524,11 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
             onClick={() => setViewMode('matrix')}
             className={`px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all cursor-pointer ${
               viewMode === 'matrix'
-                ? 'bg-white text-[#0B5D2A] shadow-xs'
+                ? 'bg-white text-[#0E4D40] shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <TableProperties className="w-3.5 h-3.5 text-[#168A45]" />
+            <TableProperties className="w-3.5 h-3.5 text-[#19866E]" />
             <span>Full Matrix Grid</span>
           </button>
 
@@ -537,11 +537,11 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
             onClick={() => setViewMode('department-detail')}
             className={`px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all cursor-pointer ${
               viewMode === 'department-detail'
-                ? 'bg-white text-[#0B5D2A] shadow-xs'
+                ? 'bg-white text-[#0E4D40] shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#168A45]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#19866E]" />
             <span>Department Detailed Config</span>
           </button>
 
@@ -550,11 +550,11 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
             onClick={() => setViewMode('preview')}
             className={`px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all cursor-pointer ${
               viewMode === 'preview'
-                ? 'bg-white text-[#0B5D2A] shadow-xs'
+                ? 'bg-white text-[#0E4D40] shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Eye className="w-3.5 h-3.5 text-[#168A45]" />
+            <Eye className="w-3.5 h-3.5 text-[#19866E]" />
             <span>User Visibility Simulator</span>
           </button>
 
@@ -563,11 +563,11 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
             onClick={handleOpenCreateSection}
             className={`px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all cursor-pointer ${
               viewMode === 'create'
-                ? 'bg-white text-[#0B5D2A] shadow-xs'
+                ? 'bg-white text-[#0E4D40] shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Plus className="w-3.5 h-3.5 text-[#168A45]" />
+            <Plus className="w-3.5 h-3.5 text-[#19866E]" />
             <span>+ Add New Department</span>
           </button>
         </div>
@@ -575,13 +575,13 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
         {/* Live Simulator Department Dropdown */}
         <div className="flex items-center space-x-2 text-xs">
           <span className="text-slate-500 font-semibold flex items-center space-x-1">
-            <Filter className="w-3.5 h-3.5 text-[#168A45]" />
+            <Filter className="w-3.5 h-3.5 text-[#19866E]" />
             <span>Simulate User Department:</span>
           </span>
           <select
             value={simulatedDept}
             onChange={(e) => handleSetSimulatedDept(e.target.value)}
-            className="px-2.5 py-1.5 bg-[#F7FAF8] border border-emerald-300 text-emerald-900 font-bold rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+            className="px-2.5 py-1.5 bg-[#F4F6F5] border border-emerald-300 text-emerald-900 font-bold rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
           >
             <option value="All">All Modules Visible (Admin / Unrestricted)</option>
             {departments.map((d) => (
@@ -614,7 +614,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                 placeholder="Search menu tabs by name, code, path..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#168A45]"
+                className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#19866E]"
               />
               {searchQuery && (
                 <button
@@ -722,7 +722,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                           <button
                             type="button"
                             onClick={() => toggleCategoryCollapse(category)}
-                            className="flex items-center space-x-2 text-slate-800 text-xs hover:text-[#0B5D2A] cursor-pointer"
+                            className="flex items-center space-x-2 text-slate-800 text-xs hover:text-[#0E4D40] cursor-pointer"
                           >
                             {isCollapsed ? (
                               <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
@@ -801,7 +801,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                                     onClick={() => handleToggleMenuForDept(dept.id, menu.id)}
                                     className={`w-7 h-7 rounded-lg inline-flex items-center justify-center transition-all cursor-pointer ${
                                       isChecked
-                                        ? 'bg-[#168A45] hover:bg-[#0B5D2A] text-white shadow-2xs'
+                                        ? 'bg-[#19866E] hover:bg-[#0E4D40] text-white shadow-2xs'
                                         : 'bg-slate-100 hover:bg-slate-200 text-slate-400 hover:text-slate-600'
                                     }`}
                                     title={`${dept.departmentName}: ${menu.name} (${
@@ -857,7 +857,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                     onClick={() => setSelectedDeptId(dept.id)}
                     className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[#EAF7EF] border-[#168A45] shadow-xs'
+                        ? 'bg-[#E6F4F0] border-[#19866E] shadow-xs'
                         : 'bg-white hover:bg-slate-50 border-slate-200'
                     }`}
                   >
@@ -876,7 +876,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                         </p>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#0B5D2A] border border-emerald-200 shrink-0">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#0E4D40] border border-emerald-200 shrink-0">
                         {count} tabs
                       </span>
                     </div>
@@ -970,7 +970,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                   placeholder="Filter menus for this department..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#168A45]"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#19866E]"
                 />
               </div>
 
@@ -1020,7 +1020,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                               key={menu.id}
                               className={`flex items-start space-x-2.5 p-2 rounded-xl border transition-all cursor-pointer ${
                                 isChecked
-                                  ? 'bg-[#EAF7EF]/60 border-[#168A45] shadow-2xs'
+                                  ? 'bg-[#E6F4F0]/60 border-[#19866E] shadow-2xs'
                                   : 'bg-white hover:bg-slate-50 border-slate-200'
                               }`}
                             >
@@ -1028,7 +1028,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                                 type="checkbox"
                                 checked={isChecked}
                                 onChange={() => handleToggleMenuForDept(activeDepartment.id, menu.id)}
-                                className="mt-0.5 rounded text-[#168A45] focus:ring-[#168A45] w-4 h-4 cursor-pointer shrink-0"
+                                className="mt-0.5 rounded text-[#19866E] focus:ring-[#19866E] w-4 h-4 cursor-pointer shrink-0"
                               />
                               <div className="min-w-0 flex-1">
                                 <div className="font-bold text-slate-900 text-xs leading-tight">
@@ -1056,7 +1056,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
         <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-5">
           <div>
             <h3 className="font-extrabold text-sm text-slate-900 flex items-center space-x-2">
-              <Eye className="w-4 h-4 text-[#168A45]" />
+              <Eye className="w-4 h-4 text-[#19866E]" />
               <span>Department Visibility Simulator</span>
             </h3>
             <p className="text-xs text-slate-500 mt-1">
@@ -1072,7 +1072,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                 onClick={() => setSelectedDeptId(dept.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
                   dept.id === activeDepartment.id
-                    ? 'bg-[#168A45] text-white shadow-xs'
+                    ? 'bg-[#19866E] text-white shadow-xs'
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                 }`}
               >
@@ -1092,7 +1092,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
               <button
                 type="button"
                 onClick={() => handleSetSimulatedDept(activeDepartment.departmentCode)}
-                className="px-3 py-1 bg-[#168A45] hover:bg-[#0B5D2A] text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                className="px-3 py-1 bg-[#19866E] hover:bg-[#0E4D40] text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
               >
                 Apply to Current App Session
               </button>
@@ -1123,8 +1123,8 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
         <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden p-5 sm:p-6 space-y-5 animate-in fade-in duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-3">
-              <div className="p-2.5 bg-emerald-50 text-[#0B5D2A] rounded-xl border border-emerald-200">
-                <Building2 className="w-5 h-5 text-[#168A45]" />
+              <div className="p-2.5 bg-emerald-50 text-[#0E4D40] rounded-xl border border-emerald-200">
+                <Building2 className="w-5 h-5 text-[#19866E]" />
               </div>
               <div>
                 <h3 className="font-extrabold text-base text-slate-900">
@@ -1224,7 +1224,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div className="flex items-center space-x-2">
-                  <span className="p-1.5 rounded-lg bg-[#0B5D2A] text-white">
+                  <span className="p-1.5 rounded-lg bg-[#0E4D40] text-white">
                     <ShieldCheck className="w-4 h-4" />
                   </span>
                   <div>
@@ -1238,7 +1238,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-[#0B5D2A] border border-emerald-300">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-[#0E4D40] border border-emerald-300">
                     {formAllowedMenus.length} of {SIDE_MENU_DEFINITIONS.length} Selected
                   </span>
                   <button
@@ -1273,7 +1273,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                         onClick={() => setFormAllowedMenus(p.menuIds)}
                         className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
                           isMatch
-                            ? 'bg-[#0B5D2A] text-white border-[#0B5D2A] shadow-xs'
+                            ? 'bg-[#0E4D40] text-white border-[#0E4D40] shadow-xs'
                             : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
                         }`}
                         title={p.description}
@@ -1328,7 +1328,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                               key={menu.id}
                               className={`flex items-start space-x-2 p-2 rounded-lg border text-xs cursor-pointer transition-all ${
                                 isChecked
-                                  ? 'bg-[#EAF7EF]/50 border-emerald-300 text-slate-900 shadow-2xs font-semibold'
+                                  ? 'bg-[#E6F4F0]/50 border-emerald-300 text-slate-900 shadow-2xs font-semibold'
                                   : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                               }`}
                             >
@@ -1342,7 +1342,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                                       : [...prev, menu.id]
                                   );
                                 }}
-                                className="rounded text-[#168A45] focus:ring-[#168A45] w-4 h-4 mt-0.5 cursor-pointer shrink-0"
+                                className="rounded text-[#19866E] focus:ring-[#19866E] w-4 h-4 mt-0.5 cursor-pointer shrink-0"
                               />
                               <div className="min-w-0">
                                 <div className="truncate font-bold text-xs">{menu.name}</div>
@@ -1368,7 +1368,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
               </button>
               <button
                 type="submit"
-                className="px-6 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-extrabold rounded-xl text-xs shadow-xs cursor-pointer flex items-center space-x-1.5"
+                className="px-6 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-extrabold rounded-xl text-xs shadow-xs cursor-pointer flex items-center space-x-1.5"
               >
                 <Check className="w-4 h-4" />
                 <span>{editingDept ? 'Update Department & Permissions' : 'Save Department & Apply Permissions'}</span>
@@ -1383,7 +1383,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
           <div className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col text-xs max-h-[92vh]">
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#0B5D2A] to-[#168A45] px-5 py-4 text-white flex items-center justify-between shrink-0 shadow-xs">
+            <div className="bg-gradient-to-r from-[#0E4D40] to-[#19866E] px-5 py-4 text-white flex items-center justify-between shrink-0 shadow-xs">
               <div className="flex items-center space-x-3">
                 <div className="p-2 bg-white/10 rounded-xl">
                   <Building2 className="w-5 h-5 text-white" />
@@ -1548,7 +1548,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                                 key={menu.id}
                                 className={`flex items-center space-x-2 p-1.5 rounded-lg border text-xs cursor-pointer ${
                                   isChecked
-                                    ? 'bg-white border-[#168A45] text-slate-900 shadow-2xs font-semibold'
+                                    ? 'bg-white border-[#19866E] text-slate-900 shadow-2xs font-semibold'
                                     : 'bg-white/60 border-slate-200 text-slate-600'
                                 }`}
                               >
@@ -1562,7 +1562,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                                         : [...prev, menu.id]
                                     );
                                   }}
-                                  className="rounded text-[#168A45] focus:ring-[#168A45] w-3.5 h-3.5 cursor-pointer"
+                                  className="rounded text-[#19866E] focus:ring-[#19866E] w-3.5 h-3.5 cursor-pointer"
                                 />
                                 <span className="truncate">{menu.name}</span>
                               </label>
@@ -1586,7 +1586,7 @@ export const DepartmentAccessMatrixView: React.FC<DepartmentAccessMatrixViewProp
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white font-extrabold rounded-xl text-xs shadow-xs cursor-pointer"
+                  className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white font-extrabold rounded-xl text-xs shadow-xs cursor-pointer"
                 >
                   {editingDept ? 'Update Department' : 'Save Department'}
                 </button>

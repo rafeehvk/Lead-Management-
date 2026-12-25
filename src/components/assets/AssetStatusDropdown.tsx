@@ -40,8 +40,8 @@ export const getAssetStatusBadgeStyle = (
     case 'Deployed':
     case 'Allocated':
       return {
-        badgeStyles: 'bg-[#EAF7EF] text-[#0B5D2A] border-[#D9E5DD] hover:border-[#168A45]',
-        dotColor: 'bg-[#168A45]',
+        badgeStyles: 'bg-[#E6F4F0] text-[#0E4D40] border-[#D5E2DE] hover:border-[#19866E]',
+        dotColor: 'bg-[#19866E]',
       };
     case 'In Maintenance':
     case 'Under Maintenance':
@@ -119,7 +119,7 @@ export const AssetStatusDropdown: React.FC<AssetStatusDropdownProps> = ({
           e.stopPropagation();
           onChange(e.target.value as AssetStatus);
         }}
-        className={`appearance-none cursor-pointer border rounded-full font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#168A45]/30 active:scale-98 shadow-2xs pr-5.5 ${
+        className={`appearance-none cursor-pointer border rounded-full font-bold transition-all focus:outline-none focus:ring-2 focus:ring-[#19866E]/30 active:scale-98 shadow-2xs pr-5.5 ${
           isSmall ? 'text-[11px] pl-5 py-0.5' : 'text-xs pl-5.5 py-1'
         } ${badgeStyles}`}
         title={`Current status: ${status}. Click to change asset status in registry`}

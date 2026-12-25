@@ -28,7 +28,7 @@ import { QuickReportModal } from './QuickReportModal';
 import { RenewalModal } from '../documentExpiry/RenewalModal';
 import { DocumentDetailsModal } from '../documentExpiry/DocumentDetailsModal';
 import { cloudSync } from '../../services/cloudSyncService';
-import { CheckCircle2, AlertCircle, Cloud, RefreshCw } from 'lucide-react';
+import { CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 
 interface ErpManagementDashboardProps {
   currentUser: User;
@@ -617,7 +617,7 @@ export const ErpManagementDashboard: React.FC<ErpManagementDashboardProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-16">
+    <div className="min-h-screen bg-[#F4F6F5] dark:bg-[#0F1412] pb-16">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 px-4 py-3 bg-slate-900 text-white rounded-xl shadow-xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200">
@@ -630,33 +630,46 @@ export const ErpManagementDashboard: React.FC<ErpManagementDashboardProps> = ({
         </div>
       )}
 
-      {/* 0. FIREBASE BACKEND DATABASE STATUS & MULTI-DEVICE SYNC BAR */}
-      <div className="mx-4 md:mx-6 mt-4 mb-2 p-3 bg-white rounded-xl border border-slate-200 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
-            <Cloud className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <span className="text-xs font-bold text-slate-800">Firebase Backend Database</span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                Live Connected & Synced
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500">
-              Multi-Device Cloud Sync Active • Leads: <span className="font-semibold text-slate-700">{leads.length}</span> • Staff: <span className="font-semibold text-slate-700">{staff.length}</span> • Attendance: <span className="font-semibold text-slate-700">{attendance.length}</span> • Documents: <span className="font-semibold text-slate-700">{documents.length}</span>
-            </p>
-          </div>
+      {/* 0. QUICK ACTIONS SHORTCUT BAR */}
+      <div className="mx-4 md:mx-6 pt-4">
+        <QuickActionsBar
+          onCreateLead={() => {
+            if (onOpenNewLeadModal) onOpenNewLeadModal();
+            else onNavigateToTab('leads');
+          }}
+          onAddEmployee={() => onNavigateToTab('hr-staff')}
+          onMarkAttendance={() => onNavigateToTab('hr-attendance')}
+          onCreateLeaveRequest={() => onNavigateToTab('hr-staff')}
+          onUploadDocument={() => onNavigateToTab('doc-registry')}
+          onRenewDocument={() => {
+            if (expiredDocuments.length > 0) setSelectedRenewDoc(expiredDocuments[0]);
+            else onNavigateToTab('doc-renewals');
+          }}
+          onScheduleFollowUp={() => onNavigateToTab('followups')}
+          onGenerateReport={() => setIsReportModalOpen(true)}
+          onAllocateTask={() => onNavigateToTab('task-allocation')}
+        />
+      </div>
+
+      {/* 1. CLEAN WORKSPACE OVERVIEW & SYNC ACTION */}
+      <div className="mx-4 md:mx-6 mt-1 mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-base font-bold text-[#17211F] dark:text-[#E6F4F0]">
+            Executive Overview
+          </h2>
+          <p className="text-xs text-[#4D5C58] dark:text-[#9FB5AE] tabular-nums">
+            {leads.length} Leads · {staff.length} Staff · {attendance.length} Attendance · {documents.length} Documents
+          </p>
         </div>
 
         <button
+          type="button"
           onClick={handleTriggerCloudSync}
           disabled={isCloudSyncing}
-          className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#EAF7EF] text-[#0B5D2A] hover:bg-[#168A45] hover:text-white border border-[#168A45]/30 rounded-lg text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white dark:bg-[#1B2421] text-[#0E4D40] dark:text-[#6EE7C8] hover:bg-[#E6F4F0] dark:hover:bg-[#1F352F] border border-[#D5E2DE] dark:border-[#2A3B37] rounded-lg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isCloudSyncing ? 'animate-spin' : ''}`} />
-          <span>{isCloudSyncing ? 'Syncing Firebase...' : 'Sync Database Now'}</span>
+          <RefreshCw className={`w-3.5 h-3.5 text-[#19866E] ${isCloudSyncing ? 'animate-spin' : ''}`} />
+          <span>{isCloudSyncing ? 'Syncing...' : 'Sync Data'}</span>
         </button>
       </div>
 
@@ -666,82 +679,65 @@ export const ErpManagementDashboard: React.FC<ErpManagementDashboardProps> = ({
       {/* 2. EXECUTIVE KPI CARDS */}
       <ExecutiveKpiCards kpiData={executiveKpiData} onCardClick={handleCardClick} />
 
-      {/* 4. UNIFIED "ACTION REQUIRED" SECTION */}
-      <ActionRequiredSection
-        overdueFollowUps={overdueFollowUps}
-        todayFollowUps={todayFollowUps}
-        unassignedLeads={unassignedLeads}
-        pendingLeaveRequests={pendingLeaveRequests}
-        unmarkedAttendanceStaff={unmarkedAttendanceStaff}
-        expiredDocuments={expiredDocuments}
-        expiring7dDocuments={expiring7dDocuments}
-        onApproveLeave={handleApproveLeave}
-        onRejectLeave={handleRejectLeave}
-        onOpenRenewModal={(doc) => setSelectedRenewDoc(doc)}
-        onOpenDocumentDetails={(doc) => setSelectedDetailsDoc(doc)}
-        onNavigateToLead={(leadId) => {
-          if (onNavigateToLeadDetail) onNavigateToLeadDetail(leadId);
-          else onNavigateToTab('leads');
-        }}
-        onNavigateToStaff={(staffId) => onNavigateToTab('hr-staff')}
-        onNavigateToAttendance={() => onNavigateToTab('hr-attendance')}
-      />
+      <div className="mx-4 md:mx-6 space-y-6 pb-8">
+        {/* 4. UNIFIED "ACTION REQUIRED" SECTION */}
+        <ActionRequiredSection
+          overdueFollowUps={overdueFollowUps}
+          todayFollowUps={todayFollowUps}
+          unassignedLeads={unassignedLeads}
+          pendingLeaveRequests={pendingLeaveRequests}
+          unmarkedAttendanceStaff={unmarkedAttendanceStaff}
+          expiredDocuments={expiredDocuments}
+          expiring7dDocuments={expiring7dDocuments}
+          onApproveLeave={handleApproveLeave}
+          onRejectLeave={handleRejectLeave}
+          onOpenRenewModal={(doc) => setSelectedRenewDoc(doc)}
+          onOpenDocumentDetails={(doc) => setSelectedDetailsDoc(doc)}
+          onNavigateToLead={(leadId) => {
+            if (onNavigateToLeadDetail) onNavigateToLeadDetail(leadId);
+            else onNavigateToTab('leads');
+          }}
+          onNavigateToStaff={(staffId) => onNavigateToTab('hr-staff')}
+          onNavigateToAttendance={() => onNavigateToTab('hr-attendance')}
+        />
 
-      {/* 5. QUICK ACTIONS SHORTCUT BAR */}
-      <QuickActionsBar
-        onCreateLead={() => {
-          if (onOpenNewLeadModal) onOpenNewLeadModal();
-          else onNavigateToTab('leads');
-        }}
-        onAddEmployee={() => onNavigateToTab('hr-staff')}
-        onMarkAttendance={() => onNavigateToTab('hr-attendance')}
-        onCreateLeaveRequest={() => onNavigateToTab('hr-staff')}
-        onUploadDocument={() => onNavigateToTab('doc-registry')}
-        onRenewDocument={() => {
-          if (expiredDocuments.length > 0) setSelectedRenewDoc(expiredDocuments[0]);
-          else onNavigateToTab('doc-renewals');
-        }}
-        onScheduleFollowUp={() => onNavigateToTab('followups')}
-        onGenerateReport={() => setIsReportModalOpen(true)}
-        onAllocateTask={() => onNavigateToTab('task-allocation')}
-      />
+        {/* 5b. COMMERCIAL & SUPPLY CHAIN OPERATIONS (SALES, PURCHASE & INVENTORY) */}
+        <OperationsCommercialSection onNavigateToTab={onNavigateToTab} />
 
-      {/* 5b. COMMERCIAL & SUPPLY CHAIN OPERATIONS (SALES, PURCHASE & INVENTORY) */}
-      <OperationsCommercialSection onNavigateToTab={onNavigateToTab} />
+        {/* 6. MODULE 1: LEAD MANAGEMENT SECTION */}
+        <LeadManagementSection
+          leads={filteredLeads}
+          followUps={followUps}
+          users={users}
+          onNavigateToLead={(leadId) => {
+            if (onNavigateToLeadDetail) onNavigateToLeadDetail(leadId);
+            else onNavigateToTab('leads');
+          }}
+          onNavigateToFollowUpsTab={() => onNavigateToTab('followups')}
+          onNavigateToFullLeads={() => onNavigateToTab('lead-overview')}
+        />
 
-      {/* 6. MODULE 1: LEAD MANAGEMENT SECTION */}
-      <LeadManagementSection
-        leads={filteredLeads}
-        followUps={followUps}
-        users={users}
-        onNavigateToLead={(leadId) => {
-          if (onNavigateToLeadDetail) onNavigateToLeadDetail(leadId);
-          else onNavigateToTab('leads');
-        }}
-        onNavigateToFollowUpsTab={() => onNavigateToTab('followups')}
-        onNavigateToFullLeads={() => onNavigateToTab('lead-overview')}
-      />
+        {/* 7. MODULE 2: HR MANAGEMENT SECTION */}
+        <HrManagementSection
+          staff={filteredStaff}
+          attendance={attendance}
+          leaveRequests={leaveRequests}
+          onApproveLeave={handleApproveLeave}
+          onRejectLeave={handleRejectLeave}
+          onNavigateToStaffDirectory={() => onNavigateToTab('hr-staff')}
+          onNavigateToAttendance={() => onNavigateToTab('hr-attendance')}
+          onNavigateToLeaveManagement={() => onNavigateToTab('hr-staff')}
+          onNavigateToTaskAllocation={() => onNavigateToTab('task-allocation')}
+        />
 
-      {/* 7. MODULE 2: HR MANAGEMENT SECTION */}
-      <HrManagementSection
-        staff={filteredStaff}
-        attendance={attendance}
-        leaveRequests={leaveRequests}
-        onApproveLeave={handleApproveLeave}
-        onRejectLeave={handleRejectLeave}
-        onNavigateToStaffDirectory={() => onNavigateToTab('hr-staff')}
-        onNavigateToAttendance={() => onNavigateToTab('hr-attendance')}
-        onNavigateToLeaveManagement={() => onNavigateToTab('hr-staff')}
-        onNavigateToTaskAllocation={() => onNavigateToTab('task-allocation')}
-      />
-
-      {/* 8. MODULE 3: DOCUMENT EXPIRY MANAGEMENT SECTION */}
-      <DocumentExpirySection
-        documents={filteredDocuments}
-        onOpenRenewModal={(doc) => setSelectedRenewDoc(doc)}
-        onOpenDetailsModal={(doc) => setSelectedDetailsDoc(doc)}
-        onNavigateToDocumentRegistry={() => onNavigateToTab('doc-registry')}
-      />
+        {/* 8. MODULE 3: DOCUMENT EXPIRY MANAGEMENT SECTION */}
+        <DocumentExpirySection
+          documents={filteredDocuments}
+          onOpenRenewModal={(doc) => setSelectedRenewDoc(doc)}
+          onOpenDetailsModal={(doc) => setSelectedDetailsDoc(doc)}
+          onNavigateToDocumentRegistry={() => onNavigateToTab('doc-registry')}
+        />
+      </div>
 
       {/* Modals & Drawers */}
       <AlertNotificationDrawer

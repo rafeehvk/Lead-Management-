@@ -63,7 +63,7 @@ function getStatusBadgeClass(status: string): string {
     case 'Completed':
     case 'Resolved':
     case 'Issued':
-      return 'bg-[#EAF7EF] text-[#0E4D40] border-[#B8D8C6]';
+      return 'bg-[#E6F4F0] text-[#0E4D40] border-[#B8D8C6]';
     case 'Dispatched':
     case 'In Progress':
       return 'bg-sky-50 text-sky-800 border-sky-200';
@@ -86,7 +86,7 @@ function getPriorityBadgeClass(priority: RequestPriority): string {
     case 'High':
       return 'bg-amber-50 text-amber-700 border-amber-200';
     case 'Normal':
-      return 'bg-[#F0F5F1] text-[#0E4D40] border-[#C0C9C0]';
+      return 'bg-[#E6F4F0] text-[#0E4D40] border-[#D5E2DE]';
     case 'Low':
     default:
       return 'bg-slate-50 text-slate-600 border-slate-200';
@@ -681,7 +681,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
         <div
           className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-sm font-medium ${
             toast.type === 'success'
-              ? 'bg-[#EAF7EF] border-[#B8D8C6] text-[#0E4D40]'
+              ? 'bg-[#E6F4F0] border-[#B8D8C6] text-[#0E4D40]'
               : 'bg-rose-50 border-rose-200 text-rose-800'
           }`}
         >
@@ -712,14 +712,14 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
       )}
 
       {/* Header card */}
-      <div className="bg-white rounded-2xl border border-[#C0C9C0]/80 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xs">
+      <div className="bg-white rounded-2xl border border-[#D5E2DE]/80 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xs">
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#F0F5F1] border border-[#C0C9C0] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#E6F4F0] border border-[#D5E2DE] flex items-center justify-center shrink-0">
             <HeaderIcon className="w-5 h-5 text-[#0E4D40]" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-[#181D1B] tracking-tight">{headerConfig.title}</h1>
-            <p className="text-sm text-[#404942] mt-0.5">{headerConfig.subtitle}</p>
+            <h1 className="text-xl font-bold text-[#17211F] tracking-tight">{headerConfig.title}</h1>
+            <p className="text-sm text-[#4D5C58] mt-0.5">{headerConfig.subtitle}</p>
           </div>
         </div>
 
@@ -740,13 +740,13 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
         {kpiCards.map((card) => (
           <div
             key={card.label}
-            className="bg-white rounded-2xl border border-[#C0C9C0]/80 p-4 shadow-2xs flex flex-col justify-between"
+            className="bg-white rounded-2xl border border-[#D5E2DE]/80 p-4 shadow-2xs flex flex-col justify-between"
           >
-            <span className="text-xs font-semibold text-[#404942] uppercase tracking-wider">
+            <span className="text-xs font-semibold text-[#4D5C58] uppercase tracking-wider">
               {card.label}
             </span>
             <div className="mt-2.5 flex items-baseline justify-between gap-2">
-              <span className="text-2xl font-bold text-[#181D1B] tabular-nums">{card.value}</span>
+              <span className="text-2xl font-bold text-[#17211F] tabular-nums">{card.value}</span>
               <span className="text-xs text-slate-500">{card.helper}</span>
             </div>
           </div>
@@ -754,9 +754,9 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
       </div>
 
       {/* Main Table Card */}
-      <div className="bg-white rounded-2xl border border-[#C0C9C0]/80 shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#D5E2DE]/80 shadow-2xs overflow-hidden">
         {/* Filter tabs & search bar */}
-        <div className="p-4 border-b border-[#C0C9C0]/70 flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-[#F8FAF8]">
+        <div className="p-4 border-b border-[#D5E2DE]/70 flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-[#F4F6F5]">
           <div className="flex flex-wrap items-center gap-1.5">
             {headerConfig.filters.map((tab) => {
               const active = filterTab === tab;
@@ -768,7 +768,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer border ${
                     active
                       ? 'bg-[#0E4D40] text-white border-[#0E4D40]'
-                      : 'bg-white text-[#404942] border-[#C0C9C0] hover:bg-[#F0F5F1]'
+                      : 'bg-white text-[#4D5C58] border-[#D5E2DE] hover:bg-[#E6F4F0]'
                   }`}
                 >
                   {tab}
@@ -784,7 +784,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${headerConfig.title.toLowerCase()}s...`}
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white text-[#181D1B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white text-[#17211F] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
             />
           </div>
         </div>
@@ -792,14 +792,14 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
         {/* Table content */}
         <div className="overflow-x-auto">
           {isLoading ? (
-            <div className="p-12 text-center text-sm text-[#404942]">Loading requests...</div>
+            <div className="p-12 text-center text-sm text-[#4D5C58]">Loading requests...</div>
           ) : activeRowsCount === 0 ? (
             <div className="p-12 text-center space-y-3">
-              <div className="w-12 h-12 mx-auto rounded-xl bg-[#F0F5F1] border border-[#C0C9C0] flex items-center justify-center">
+              <div className="w-12 h-12 mx-auto rounded-xl bg-[#E6F4F0] border border-[#D5E2DE] flex items-center justify-center">
                 <HeaderIcon className="w-6 h-6 text-[#0E4D40]" />
               </div>
-              <div className="text-base font-semibold text-[#181D1B]">No requests found</div>
-              <p className="text-sm text-[#404942] max-w-md mx-auto">
+              <div className="text-base font-semibold text-[#17211F]">No requests found</div>
+              <p className="text-sm text-[#4D5C58] max-w-md mx-auto">
                 {searchQuery || filterTab !== 'All'
                   ? 'Try adjusting your search or filter selection.'
                   : `No ${headerConfig.title.toLowerCase()}s have been submitted yet.`}
@@ -818,7 +818,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
           ) : activeType === 'transportation' ? (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F0F5F1] border-b border-[#C0C9C0] text-[11px] font-bold text-[#404942] uppercase tracking-wider">
+                <tr className="bg-[#E6F4F0] border-b border-[#D5E2DE] text-[11px] font-bold text-[#4D5C58] uppercase tracking-wider">
                   <th className="py-3 px-4">Trip ID</th>
                   <th className="py-3 px-4">Requester</th>
                   <th className="py-3 px-4">Purpose</th>
@@ -830,18 +830,18 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredTransport.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#F8FAF8] transition-colors">
+                  <tr key={row.id} className="hover:bg-[#F4F6F5] transition-colors">
                     <td className="py-3 px-4 font-mono text-xs font-semibold text-[#0E4D40] tabular-nums whitespace-nowrap">
                       {row.tripId}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-semibold text-[#181D1B]">{row.requester}</div>
+                      <div className="font-semibold text-[#17211F]">{row.requester}</div>
                       {row.vehicle && (
                         <div className="text-xs text-slate-500">Vehicle: {row.vehicle}</div>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-[#404942] whitespace-nowrap">{row.purpose}</td>
-                    <td className="py-3 px-4 text-[#181D1B]">
+                    <td className="py-3 px-4 text-[#4D5C58] whitespace-nowrap">{row.purpose}</td>
+                    <td className="py-3 px-4 text-[#17211F]">
                       <div className="flex items-center gap-1.5">
                         <MapPin className="w-3.5 h-3.5 text-[#0E4D40] shrink-0" />
                         <span>{row.route}</span>
@@ -852,7 +852,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         </div>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-xs text-[#404942] tabular-nums whitespace-nowrap">
+                    <td className="py-3 px-4 text-xs text-[#4D5C58] tabular-nums whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         <span>{formatDateTime(row.dateTime)}</span>
@@ -890,7 +890,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                             type="button"
                             onClick={() => openEditTransport(row)}
                             title="Edit request"
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#0E4D40] hover:bg-[#F0F5F1] cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#0E4D40] hover:bg-[#E6F4F0] cursor-pointer"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
@@ -916,7 +916,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
           ) : activeType === 'maintenance' ? (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F0F5F1] border-b border-[#C0C9C0] text-[11px] font-bold text-[#404942] uppercase tracking-wider">
+                <tr className="bg-[#E6F4F0] border-b border-[#D5E2DE] text-[11px] font-bold text-[#4D5C58] uppercase tracking-wider">
                   <th className="py-3 px-4">Ticket ID</th>
                   <th className="py-3 px-4">Location / Asset</th>
                   <th className="py-3 px-4">Category</th>
@@ -928,12 +928,12 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredMaintenance.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#F8FAF8] transition-colors">
+                  <tr key={row.id} className="hover:bg-[#F4F6F5] transition-colors">
                     <td className="py-3 px-4 font-mono text-xs font-semibold text-[#0E4D40] tabular-nums whitespace-nowrap">
                       {row.ticketId}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-semibold text-[#181D1B]">{row.locationAsset}</div>
+                      <div className="font-semibold text-[#17211F]">{row.locationAsset}</div>
                       <div className="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
                         {row.estimatedCost !== undefined && row.estimatedCost > 0 && (
                           <span className="tabular-nums font-medium text-[#0E4D40]">
@@ -943,8 +943,8 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         {row.notes && <span className="truncate max-w-xs">{row.notes}</span>}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-[#404942] whitespace-nowrap">{row.category}</td>
-                    <td className="py-3 px-4 text-[#181D1B] whitespace-nowrap">{row.reportedBy}</td>
+                    <td className="py-3 px-4 text-[#4D5C58] whitespace-nowrap">{row.category}</td>
+                    <td className="py-3 px-4 text-[#17211F] whitespace-nowrap">{row.reportedBy}</td>
                     <td className="py-3 px-4 whitespace-nowrap">
                       <span
                         className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-md border ${getPriorityBadgeClass(
@@ -986,7 +986,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                             type="button"
                             onClick={() => openEditMaintenance(row)}
                             title="Edit ticket"
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#0E4D40] hover:bg-[#F0F5F1] cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#0E4D40] hover:bg-[#E6F4F0] cursor-pointer"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
@@ -1016,7 +1016,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
           ) : (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F0F5F1] border-b border-[#C0C9C0] text-[11px] font-bold text-[#404942] uppercase tracking-wider">
+                <tr className="bg-[#E6F4F0] border-b border-[#D5E2DE] text-[11px] font-bold text-[#4D5C58] uppercase tracking-wider">
                   <th className="py-3 px-4">Request ID</th>
                   <th className="py-3 px-4">Requester</th>
                   <th className="py-3 px-4">Requested Item</th>
@@ -1028,15 +1028,15 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredAssets.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#F8FAF8] transition-colors">
+                  <tr key={row.id} className="hover:bg-[#F4F6F5] transition-colors">
                     <td className="py-3 px-4 font-mono text-xs font-semibold text-[#0E4D40] tabular-nums whitespace-nowrap">
                       {row.requestId}
                     </td>
-                    <td className="py-3 px-4 font-semibold text-[#181D1B] whitespace-nowrap">
+                    <td className="py-3 px-4 font-semibold text-[#17211F] whitespace-nowrap">
                       {row.requester}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="flex items-center gap-1.5 font-medium text-[#181D1B]">
+                      <div className="flex items-center gap-1.5 font-medium text-[#17211F]">
                         <Package className="w-3.5 h-3.5 text-[#0E4D40] shrink-0" />
                         <span>{row.requestedItem}</span>
                       </div>
@@ -1058,7 +1058,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         {row.priority}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-xs text-[#404942] tabular-nums whitespace-nowrap">
+                    <td className="py-3 px-4 text-xs text-[#4D5C58] tabular-nums whitespace-nowrap">
                       {formatDateOnly(row.neededBy)}
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
@@ -1093,7 +1093,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                             type="button"
                             onClick={() => openEditAsset(row)}
                             title="Edit request"
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#0E4D40] hover:bg-[#F0F5F1] cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#0E4D40] hover:bg-[#E6F4F0] cursor-pointer"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
@@ -1127,11 +1127,11 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
       {/* Create / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="bg-white rounded-2xl border border-[#C0C9C0] shadow-xl w-full max-w-lg overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#C0C9C0]/70 bg-[#F0F5F1] flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-[#D5E2DE] shadow-xl w-full max-w-lg overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#D5E2DE]/70 bg-[#E6F4F0] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <HeaderIcon className="w-5 h-5 text-[#0E4D40]" />
-                <h2 className="text-base font-bold text-[#181D1B]">
+                <h2 className="text-base font-bold text-[#17211F]">
                   {editingId ? `Edit ${headerConfig.title}` : headerConfig.buttonLabel}
                 </h2>
               </div>
@@ -1156,7 +1156,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Requester *
                       </label>
                       <input
@@ -1164,17 +1164,17 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         required
                         value={tRequester}
                         onChange={(e) => setTRequester(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Purpose *
                       </label>
                       <select
                         value={tPurpose}
                         onChange={(e) => setTPurpose(e.target.value as TransportationPurpose)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       >
                         {TRANSPORTATION_PURPOSES.map((p) => (
                           <option key={p} value={p}>
@@ -1185,7 +1185,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Route (Pickup → Drop) *
                     </label>
                     <input
@@ -1194,12 +1194,12 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                       placeholder="e.g., HQ Office → Client Campus, Calicut"
                       value={tRoute}
                       onChange={(e) => setTRoute(e.target.value)}
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Date &amp; Time *
                       </label>
                       <input
@@ -1207,11 +1207,11 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         required
                         value={tDateTime}
                         onChange={(e) => setTDateTime(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Vehicle (Optional)
                       </label>
                       <input
@@ -1219,19 +1219,19 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         placeholder="e.g., Innova KL-11-AB-1234"
                         value={tVehicle}
                         onChange={(e) => setTVehicle(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       />
                     </div>
                   </div>
                   {editingId && (
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Status
                       </label>
                       <select
                         value={tStatus}
                         onChange={(e) => setTStatus(e.target.value as TransportationStatus)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       >
                         {TRANSPORTATION_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -1242,7 +1242,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                     </div>
                   )}
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Notes
                     </label>
                     <textarea
@@ -1250,7 +1250,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                       value={tNotes}
                       onChange={(e) => setTNotes(e.target.value)}
                       placeholder="Passengers, luggage, or special instructions..."
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                     />
                   </div>
                 </>
@@ -1259,7 +1259,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
               {activeType === 'maintenance' && (
                 <>
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Location / Asset *
                     </label>
                     <input
@@ -1268,18 +1268,18 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                       placeholder="e.g., Floor 2 Conference Room AC"
                       value={mLocationAsset}
                       onChange={(e) => setMLocationAsset(e.target.value)}
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Category *
                       </label>
                       <select
                         value={mCategory}
                         onChange={(e) => setMCategory(e.target.value as MaintenanceCategory)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       >
                         {MAINTENANCE_CATEGORIES.map((c) => (
                           <option key={c} value={c}>
@@ -1289,13 +1289,13 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Priority *
                       </label>
                       <select
                         value={mPriority}
                         onChange={(e) => setMPriority(e.target.value as RequestPriority)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       >
                         {PRIORITIES.map((p) => (
                           <option key={p} value={p}>
@@ -1307,7 +1307,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Reported By *
                       </label>
                       <input
@@ -1315,11 +1315,11 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         required
                         value={mReportedBy}
                         onChange={(e) => setMReportedBy(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Estimated Cost (₹)
                       </label>
                       <input
@@ -1329,19 +1329,19 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         placeholder="0"
                         value={mEstimatedCost}
                         onChange={(e) => setMEstimatedCost(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       />
                     </div>
                   </div>
                   {editingId && (
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Status
                       </label>
                       <select
                         value={mStatus}
                         onChange={(e) => setMStatus(e.target.value as MaintenanceStatus)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       >
                         {MAINTENANCE_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -1352,7 +1352,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                     </div>
                   )}
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Issue Details / Notes
                     </label>
                     <textarea
@@ -1360,7 +1360,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                       value={mNotes}
                       onChange={(e) => setMNotes(e.target.value)}
                       placeholder="Describe the issue and any safety concerns..."
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                     />
                   </div>
                 </>
@@ -1370,7 +1370,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Requester *
                       </label>
                       <input
@@ -1378,17 +1378,17 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         required
                         value={aRequester}
                         onChange={(e) => setARequester(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Priority *
                       </label>
                       <select
                         value={aPriority}
                         onChange={(e) => setAPriority(e.target.value as RequestPriority)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       >
                         {PRIORITIES.map((p) => (
                           <option key={p} value={p}>
@@ -1399,7 +1399,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Requested Item *
                     </label>
                     <input
@@ -1408,12 +1408,12 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                       placeholder="e.g., 14-inch Laptop (16GB RAM)"
                       value={aRequestedItem}
                       onChange={(e) => setARequestedItem(e.target.value)}
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Needed By *
                       </label>
                       <input
@@ -1421,11 +1421,11 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         required
                         value={aNeededBy}
                         onChange={(e) => setANeededBy(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Estimated Value (₹)
                       </label>
                       <input
@@ -1435,19 +1435,19 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                         placeholder="0"
                         value={aEstimatedValue}
                         onChange={(e) => setAEstimatedValue(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       />
                     </div>
                   </div>
                   {editingId && (
                     <div>
-                      <label className="block text-xs font-semibold text-[#404942] mb-1">
+                      <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                         Status
                       </label>
                       <select
                         value={aStatus}
                         onChange={(e) => setAStatus(e.target.value as AssetRequestStatus)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] bg-white focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                       >
                         {ASSET_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -1458,7 +1458,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                     </div>
                   )}
                   <div>
-                    <label className="block text-xs font-semibold text-[#404942] mb-1">
+                    <label className="block text-xs font-semibold text-[#4D5C58] mb-1">
                       Justification / Notes
                     </label>
                     <textarea
@@ -1466,7 +1466,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                       value={aNotes}
                       onChange={(e) => setANotes(e.target.value)}
                       placeholder="Explain why this asset is needed..."
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#C0C9C0] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-[#D5E2DE] focus:outline-none focus:ring-2 focus:ring-[#0E4D40]/20 focus:border-[#0E4D40]"
                     />
                   </div>
                 </>
@@ -1476,7 +1476,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg border border-[#C0C9C0] text-sm font-semibold text-[#404942] hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#D5E2DE] text-sm font-semibold text-[#4D5C58] hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1496,14 +1496,14 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
       {/* Delete confirmation modal */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4">
-          <div className="bg-white rounded-2xl border border-[#C0C9C0] shadow-xl w-full max-w-sm p-5 space-y-4">
+          <div className="bg-white rounded-2xl border border-[#D5E2DE] shadow-xl w-full max-w-sm p-5 space-y-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0">
                 <Trash2 className="w-5 h-5 text-rose-600" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#181D1B]">Delete {deleteTarget.code}?</h3>
-                <p className="text-sm text-[#404942] mt-1">
+                <h3 className="text-base font-bold text-[#17211F]">Delete {deleteTarget.code}?</h3>
+                <p className="text-sm text-[#4D5C58] mt-1">
                   This will permanently remove <span className="font-semibold">{deleteTarget.label}</span>.
                 </p>
               </div>
@@ -1512,7 +1512,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 rounded-lg border border-[#C0C9C0] text-sm font-semibold text-[#404942] hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-[#D5E2DE] text-sm font-semibold text-[#4D5C58] hover:bg-slate-50 cursor-pointer"
               >
                 Cancel
               </button>

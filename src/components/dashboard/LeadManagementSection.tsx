@@ -83,7 +83,7 @@ export const LeadManagementSection: React.FC<LeadManagementSectionProps> = ({
       id: 'Won',
       label: 'Won (Converted)',
       statuses: ['Won'],
-      color: '#168a45',
+      color: '#19866E',
       bgClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
       barClass: 'bg-emerald-600',
     },
@@ -172,7 +172,7 @@ export const LeadManagementSection: React.FC<LeadManagementSectionProps> = ({
 
         <button
           onClick={() => onNavigateToFullLeads()}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#EAF7EF] hover:bg-[#D9E5DD] text-[#0B5D2A] text-xs font-bold transition-all cursor-pointer shadow-2xs self-start sm:self-auto"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#E6F4F0] hover:bg-[#D5E2DE] text-[#0E4D40] text-xs font-bold transition-all cursor-pointer shadow-2xs self-start sm:self-auto"
         >
           <span>Open Full Lead Overview</span>
           <ChevronRight className="w-4 h-4" />
@@ -428,7 +428,7 @@ export const LeadManagementSection: React.FC<LeadManagementSectionProps> = ({
             {onNavigateToFollowUpsTab && (
               <button
                 onClick={() => onNavigateToFollowUpsTab(followUpTab)}
-                className="font-bold text-[#0B5D2A] hover:text-[#168A45] flex items-center space-x-1 cursor-pointer"
+                className="font-bold text-[#0E4D40] hover:text-[#19866E] flex items-center space-x-1 cursor-pointer"
               >
                 <span>Manage Follow-ups Calendar</span>
                 <ArrowRight className="w-3 h-3" />

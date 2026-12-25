@@ -216,7 +216,7 @@ export const SEED_EXPENSE_CATEGORIES: ExpenseCategoryMaster[] = [
     description: 'Corporate and operational staff remuneration and allowances',
     allocatedBudget: 17500000,
     actualSpend: 1450000,
-    color: '#0B5D2A',
+    color: '#0E4D40',
     isSystem: true,
     createdAt: '2026-04-01',
   },

@@ -227,12 +227,12 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
         <div
           className={`px-4 py-3 rounded-xl border text-xs font-bold flex items-center justify-between shadow-sm animate-in fade-in duration-200 ${
             notification.type === 'success'
-              ? 'bg-[#EAF7EF] border-[#168A45] text-[#0B5D2A]'
+              ? 'bg-[#E6F4F0] border-[#19866E] text-[#0E4D40]'
               : 'bg-red-50 border-red-300 text-red-700'
           }`}
         >
           <div className="flex items-center space-x-2">
-            <CheckCircle2 className="w-4 h-4 text-[#168A45]" />
+            <CheckCircle2 className="w-4 h-4 text-[#19866E]" />
             <span>{notification.message}</span>
           </div>
           <button onClick={() => setNotification(null)} className="text-slate-400 hover:text-slate-700">
@@ -245,7 +245,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-gray-100">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-[#168A45] text-white flex items-center justify-center font-bold shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-[#19866E] text-white flex items-center justify-center font-bold shadow-xs">
               <Layers className="w-5 h-5" />
             </div>
             <div>
@@ -253,7 +253,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                 <h3 className="text-sm font-bold text-slate-800">
                   Pricing Types & Commercial Plans Master
                 </h3>
-                <span className="text-[10px] bg-[#EAF7EF] text-[#0B5D2A] px-2 py-0.5 rounded-full font-bold border border-[#D9E5DD]">
+                <span className="text-[10px] bg-[#E6F4F0] text-[#0E4D40] px-2 py-0.5 rounded-full font-bold border border-[#D5E2DE]">
                   {plans.filter((p) => p.isActive).length} Active Plans
                 </span>
               </div>
@@ -279,7 +279,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                 <button
                   type="button"
                   onClick={handleOpenAdd}
-                  className="bg-[#168A45] hover:bg-[#0B5D2A] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs active:scale-98"
+                  className="bg-[#19866E] hover:bg-[#0E4D40] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs active:scale-98"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Pricing Plan</span>
@@ -308,7 +308,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
               placeholder="Search by plan name, code, or description..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 bg-[#F7FAF8] border border-gray-200 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#168A45]"
+              className="w-full pl-8 pr-3 py-1.5 bg-[#F4F6F5] border border-gray-200 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#19866E]"
             />
           </div>
 
@@ -321,8 +321,8 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                 onClick={() => setStatusFilter(filter)}
                 className={`px-2.5 py-1 rounded-md text-xs font-bold transition-colors ${
                   statusFilter === filter
-                    ? 'bg-[#168A45] text-white shadow-2xs'
-                    : 'bg-[#F7FAF8] text-slate-600 hover:bg-slate-200 border border-gray-200'
+                    ? 'bg-[#19866E] text-white shadow-2xs'
+                    : 'bg-[#F4F6F5] text-slate-600 hover:bg-slate-200 border border-gray-200'
                 }`}
               >
                 {filter}
@@ -359,7 +359,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                 filteredPlans.map((p) => (
                   <tr
                     key={p.id}
-                    className={`hover:bg-[#F7FAF8] transition-colors ${
+                    className={`hover:bg-[#F4F6F5] transition-colors ${
                       !p.isActive ? 'opacity-60 bg-gray-50/50' : ''
                     }`}
                   >
@@ -380,7 +380,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
 
                     {/* Default Rate */}
                     <td className="py-3.5 px-3.5">
-                      <div className="font-extrabold text-[#0B5D2A] text-sm">
+                      <div className="font-extrabold text-[#0E4D40] text-sm">
                         ₹{p.defaultPrice}
                         <span className="text-[10px] text-slate-500 font-normal ml-1">/ student</span>
                       </div>
@@ -391,7 +391,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
 
                     {/* Billing Cycle */}
                     <td className="py-3.5 px-3.5">
-                      <span className="bg-[#EAF7EF] text-[#0B5D2A] font-semibold text-[11px] px-2 py-0.5 rounded border border-[#D9E5DD]">
+                      <span className="bg-[#E6F4F0] text-[#0E4D40] font-semibold text-[11px] px-2 py-0.5 rounded border border-[#D5E2DE]">
                         {p.billingCycle || 'Per Student / Year'}
                       </span>
                     </td>
@@ -422,8 +422,8 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                     {/* Is Preset */}
                     <td className="py-3.5 px-3.5 text-center">
                       {p.isPreset ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#0B5D2A] bg-[#EAF7EF] px-2 py-0.5 rounded-full border border-[#D9E5DD]">
-                          <Sparkles className="w-2.5 h-2.5 text-[#168A45]" />
+                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#0E4D40] bg-[#E6F4F0] px-2 py-0.5 rounded-full border border-[#D5E2DE]">
+                          <Sparkles className="w-2.5 h-2.5 text-[#19866E]" />
                           Preset
                         </span>
                       ) : (
@@ -465,7 +465,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(p)}
-                            className="p-1 text-slate-400 hover:text-[#168A45] hover:bg-[#EAF7EF] rounded transition-colors"
+                            className="p-1 text-slate-400 hover:text-[#19866E] hover:bg-[#E6F4F0] rounded transition-colors"
                             title="Edit plan details"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -497,7 +497,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
             {/* Modal Header */}
             <div className="bg-slate-50 border-b border-gray-200 px-6 py-4 flex items-center justify-between shrink-0">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#168A45] text-white flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-[#19866E] text-white flex items-center justify-center font-bold">
                   <Layers className="w-4 h-4" />
                 </div>
                 <div>
@@ -532,7 +532,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                     placeholder="e.g. Enterprise School Cloud Plus"
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
 
@@ -546,7 +546,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                     placeholder="e.g. SCH-ENT"
                     value={formCode}
                     onChange={(e) => setFormCode(e.target.value.toUpperCase())}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-mono focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-mono focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
 
@@ -556,7 +556,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                     Default Rate / Student (₹) <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#168A45]">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#19866E]">
                       ₹
                     </span>
                     <input
@@ -566,7 +566,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                       required
                       value={formDefaultPrice || ''}
                       onChange={(e) => setFormDefaultPrice(Number(e.target.value))}
-                      className="w-full pl-7 pr-3 py-2 bg-[#F7FAF8] border border-gray-200 rounded-lg text-slate-800 font-bold focus:outline-none focus:bg-white focus:border-[#168A45]"
+                      className="w-full pl-7 pr-3 py-2 bg-[#F4F6F5] border border-gray-200 rounded-lg text-slate-800 font-bold focus:outline-none focus:bg-white focus:border-[#19866E]"
                     />
                   </div>
                 </div>
@@ -579,7 +579,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                   <select
                     value={formBillingCycle}
                     onChange={(e) => setFormBillingCycle(e.target.value)}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                   >
                     <option value="Per Student / Year">Per Student / Year</option>
                     <option value="Per Student / Term">Per Student / Term</option>
@@ -598,7 +598,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                     min="1"
                     value={formMinStudents || ''}
                     onChange={(e) => setFormMinStudents(Number(e.target.value))}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 font-medium focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
 
@@ -612,7 +612,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                     placeholder="Brief description of the package scope and deliverables..."
                     value={formDescription}
                     onChange={(e) => setFormDescription(e.target.value)}
-                    className="w-full bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                    className="w-full bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                   />
                 </div>
 
@@ -633,12 +633,12 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                           handleAddFeature();
                         }
                       }}
-                      className="flex-1 bg-[#F7FAF8] border border-gray-200 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:bg-white focus:border-[#168A45]"
+                      className="flex-1 bg-[#F4F6F5] border border-gray-200 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:bg-white focus:border-[#19866E]"
                     />
                     <button
                       type="button"
                       onClick={handleAddFeature}
-                      className="bg-[#EAF7EF] text-[#0B5D2A] border border-[#D9E5DD] px-3 py-1.5 rounded-lg font-bold hover:bg-[#168A45] hover:text-white transition-colors"
+                      className="bg-[#E6F4F0] text-[#0E4D40] border border-[#D5E2DE] px-3 py-1.5 rounded-lg font-bold hover:bg-[#19866E] hover:text-white transition-colors"
                     >
                       Add Feature
                     </button>
@@ -670,7 +670,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                       type="checkbox"
                       checked={formIsActive}
                       onChange={(e) => setFormIsActive(e.target.checked)}
-                      className="w-4 h-4 text-[#168A45] rounded focus:ring-[#168A45]"
+                      className="w-4 h-4 text-[#19866E] rounded focus:ring-[#19866E]"
                     />
                     <span className="font-bold text-slate-700">Plan is Active & Available in Proposals</span>
                   </label>
@@ -680,9 +680,9 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                       type="checkbox"
                       checked={formIsPreset}
                       onChange={(e) => setFormIsPreset(e.target.checked)}
-                      className="w-4 h-4 text-[#168A45] rounded focus:ring-[#168A45]"
+                      className="w-4 h-4 text-[#19866E] rounded focus:ring-[#19866E]"
                     />
-                    <span className="font-bold text-[#0B5D2A]">Include in 3-Tier Quick Preset</span>
+                    <span className="font-bold text-[#0E4D40]">Include in 3-Tier Quick Preset</span>
                   </label>
                 </div>
               </div>
@@ -698,7 +698,7 @@ export const PricingMasterManager: React.FC<PricingMasterManagerProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#168A45] hover:bg-[#0B5D2A] text-white text-xs font-bold rounded-lg shadow-xs transition-all active:scale-98"
+                  className="px-5 py-2 bg-[#19866E] hover:bg-[#0E4D40] text-white text-xs font-bold rounded-lg shadow-xs transition-all active:scale-98"
                 >
                   {editingPlan ? 'Update Plan' : 'Create Pricing Plan'}
                 </button>
